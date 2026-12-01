@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-01 · Shared print renderer
+
+- Scoped PR-008 and added Adobe Source Sans 3 Regular from the [upstream 3.052R release](https://github.com/adobe-fonts/source-sans/releases/tag/3.052R), with its SIL Open Font License. Antigravity implemented the browser-compatible PDF renderer and tests in job `735924143f334e02891e453135dee559`. Codex generated and reviewed the npm lockfile.
+- Initial automated checks passed, while independent extraction found a footer below the 36 pt text margin and clipping with a wide optional ID. Antigravity fixed both cases and grouped the grid with its word list in correction `e7245ab7bd564723bae4cbdc770f9f79`.
+- Codex checked all 33 automated tests. Poppler rendered both pages for all six configurations. Independent extraction confirmed embedded fonts, text-size minima, identical grid positions, five exact answer strokes on page two only, and printable bounds. A wrapped long title also stayed in bounds. Browser download controls and physical device tests remain in PR-009.
+
 ## 2026-12-01 · Word search gameplay
 
 - Antigravity implemented pure word selection and solution geometry in job `9e6c576eada445faa7d9e5a225314e25`. Codex reproduced a valid puzzle where opposite words sharing endpoints could prevent completion. Antigravity prioritized the declared direction and added a regression test in correction `68590e52ce1c470eb15dc839a8853e23`.

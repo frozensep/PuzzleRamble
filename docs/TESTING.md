@@ -12,6 +12,8 @@ The validator fixtures cover placements in all directions, overlap, ambiguity, m
 
 Run all engine tests with `rtk proxy npm.cmd run test:engine`. For the browser page, build with `rtk proxy npm.cmd run build` and use the preview command in the README. Verify that the grid and instructions are present without JavaScript, that keyboard and pointer paths match, and that reveal and restart leave the correct progress state. Check touch at narrow widths in Chromium and WebKit, then verify on physical devices before milestone signoff.
 
+The PDF engine suite checks Letter and A4 across standard, large, and extra-large print sizes. It also verifies two-page output and rejection of invalid inputs, corrupt fonts, oversized grids, and overflowing footers. For print review, render both pages with Poppler and verify matching text positions, answer segment coordinates, printable bounds, and the embedded font.
+
 ## First slice release checks
 
 Verify seeded generator repeatability and bounded failures. Verify page content in built HTML, keyboard/touch/mouse interaction, solution, and local privacy. Inspect both PDF pages, all six paper and text-size combinations, font embedding, and matching solution coordinates. Record physical iOS Safari and Android Chrome results before first-slice signoff. Record actual command output or device evidence in the development log. The task board is the authority for acceptance status.
