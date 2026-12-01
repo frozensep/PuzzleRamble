@@ -10,6 +10,8 @@ rtk proxy node --test packages/puzzle-engine/test/generate.test.mts packages/puz
 
 The validator fixtures cover placements in all directions, overlap, ambiguity, malformed inputs, and reversed palindrome paths. Generator tests pin a version 1 puzzle, verify deterministic output at seed boundaries, and distinguish invalid inputs from exhausted placement. Codex also verifies independent cases before integration.
 
+Run all engine tests with `rtk proxy npm.cmd run test:engine`. For the browser page, build with `rtk proxy npm.cmd run build` and use the preview command in the README. Verify that the grid and instructions are present without JavaScript, that keyboard and pointer paths match, and that reveal and restart leave the correct progress state. Check touch at narrow widths in Chromium and WebKit, then verify on physical devices before milestone signoff.
+
 ## First slice release checks
 
 Verify seeded generator repeatability and bounded failures. Verify page content in built HTML, keyboard/touch/mouse interaction, solution, and local privacy. Inspect both PDF pages, all six paper and text-size combinations, font embedding, and matching solution coordinates. Record physical iOS Safari and Android Chrome results before first-slice signoff. Record actual command output or device evidence in the development log. The task board is the authority for acceptance status.

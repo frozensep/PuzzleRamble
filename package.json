@@ -1,0 +1,13 @@
+{
+  "name": "puzzleramble",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/site"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=apps/site",
+    "preview": "npm run preview --workspace=apps/site",
+    "test:engine": "node --test packages/puzzle-engine/test/*.test.mts"
+  }
+}

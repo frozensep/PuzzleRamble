@@ -4,6 +4,8 @@
 
 - Antigravity implemented pure word selection and solution geometry in job `9e6c576eada445faa7d9e5a225314e25`. Codex reproduced a valid puzzle where opposite words sharing endpoints could prevent completion. Antigravity prioritized the declared direction and added a regression test in correction `68590e52ce1c470eb15dc839a8853e23`.
 - Codex reviewed the scoped changes and ran 23 checks, including an independent set of 64 generated puzzles covering reverse selection, completion, stale progress, and solution geometry. All passed.
+- Antigravity built the Astro page in job `bebb9fdb643146e0a9ea78cea989f24a`. Codex reviewed dependencies and generated the npm lockfile. Correction `c07d9d83cb2b4eccb7f22bf224788185` added text coordinates for revealed paths and cancelled a drag released outside the grid. Codex declared ES modules at the package root during integration to remove Node's module inference warnings.
+- Codex built the static route and verified it in headless Chrome with JavaScript disabled, then checked roving keyboard focus, drag cancellation, valid drag, saved and stale progress, solution text, and restart. Touch taps passed at 320 CSS pixels in Chromium and WebKit. A synthesized Chromium touch drag passed. Codex visually inspected desktop and narrow screenshots. Physical Android and iOS tests remain pending.
 
 ## 2026-12-01 · Deterministic word search generation
 

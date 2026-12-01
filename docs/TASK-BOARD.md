@@ -6,11 +6,12 @@
 | PR-001 | Agree on the project source and architecture direction | First | Codex and product owner | PR-000 | DONE | Owner confirmed the directory and selected static-first |
 | PR-002 | Record requirements and architecture and obtain approval | First | Codex | PR-001 | DONE | [Written design](superpowers/specs/2026-11-30-static-first-design.md) approved 2026-12-01 |
 | PR-003 | Establish a committed baseline and verify live delegation | First | Codex | PR-002 and confirmed source | DONE | Clean baseline `dfcc73e` and successful project read-only probe |
-| PR-004 | Implement and verify one word search vertical slice | First delivery | Antigravity | PR-002 and PR-003 or working shared handoff | IMPLEMENTING | Validator and seeded generator integrated. Gameplay, PDF, and mobile verification remain |
+| PR-004 | Implement and verify one word search vertical slice | First delivery | Antigravity | PR-002 and PR-003 or working shared handoff | IMPLEMENTING | Engine and playable landing page integrated. PDF and physical mobile verification remain |
 | PR-005 | Implement the independently testable word search validator | First delivery | Antigravity | PR-003 | DONE | Correction reviewed. 15 passing checks, including an independent 256-case corpus |
 | PR-006 | Implement deterministic word search generation | First delivery | Antigravity | PR-005 | DONE | 22 checks passed, including the version 1 fixture and 256 repeatable puzzles |
-| PR-007 | Implement gameplay and the prebuilt landing page | First delivery | Antigravity | PR-006 | BACKLOG | Dependency met. Define bounded engine and website assignments before delegation |
+| PR-007 | Implement gameplay and the prebuilt landing page | First delivery | Antigravity | PR-006 | DONE | PR-007A and PR-007B independently verified |
 | PR-007A | Implement pure word selection and solution geometry | First delivery | Antigravity | PR-006 | DONE | Independent verification passed after fixing opposite words on the same path |
-| PR-007B | Build the interactive Astro landing page | First delivery | Antigravity | PR-007A | READY | [Static page and browser scope](superpowers/plans/2026-12-01-word-search.md#pr-007b--prebuilt-woodland-word-search) |
+| PR-007B | Build the interactive Astro landing page | First delivery | Antigravity | PR-007A | DONE | Static build, keyboard, mouse, touch emulation, and local persistence verified |
+| PR-008 | Produce matching puzzle and answer sheet PDFs | First delivery | Antigravity | PR-006 | BACKLOG | Scope the shared renderer and six print variants before assignment |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.
