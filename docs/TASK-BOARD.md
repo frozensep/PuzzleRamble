@@ -12,6 +12,6 @@
 | PR-007 | Implement gameplay and the prebuilt landing page | First delivery | Antigravity | PR-006 | DONE | PR-007A and PR-007B independently verified |
 | PR-007A | Implement pure word selection and solution geometry | First delivery | Antigravity | PR-006 | DONE | Independent verification passed after fixing opposite words on the same path |
 | PR-007B | Build the interactive Astro landing page | First delivery | Antigravity | PR-007A | DONE | Static build, keyboard, mouse, touch emulation, and local persistence verified |
-| PR-008 | Produce matching puzzle and answer sheet PDFs | First delivery | Antigravity | PR-006 | BACKLOG | Scope the shared renderer and six print variants before assignment |
+| PR-008 | Produce matching puzzle and answer sheet PDFs | First delivery | Antigravity | PR-006 and PR-007A | READY | [Renderer contract and six variants](superpowers/plans/2026-12-01-word-search.md#pr-008--shared-puzzle-and-answer-pdf) |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.

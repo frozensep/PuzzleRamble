@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "apps/site"
+    "apps/site",
+    "packages/puzzle-engine"
   ],
   "scripts": {
     "build": "npm run build --workspace=apps/site",
