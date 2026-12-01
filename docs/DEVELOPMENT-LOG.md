@@ -2,6 +2,7 @@
 
 ## 2026-12-01 · Physical Android follow-up
 
+- A later Samsung rerun kept Chrome's native download settings. Touch selection, solution reveal, custom preview, and PDF generation passed again. Save PDF wrote a 12,929-byte file to Android Downloads. Codex pulled that exact file and verified a two-page US Letter puzzle and answer sheet. The Android download gate passed. Native viewer opening was not separately verified.
 - On the USB-connected Samsung Galaxy A53, Android 16 and Chrome 158, Codex verified touch selection, solution reveal, custom preview, and generation of valid PDF bytes on the device.
 - The Save PDF action started a download that Chrome reported as cancelled under automation. The Open PDF action opened a target that closed before Codex could verify the viewer. Native save or open remains unverified. Codex removed the temporary USB port mappings. Physical iOS Safari verification is also outstanding.
 
