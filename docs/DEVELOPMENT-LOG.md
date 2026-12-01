@@ -5,6 +5,12 @@
 - Antigravity added the static endpoints, studio build helper, and printables links in job `97856d2f5f9d45788a650f9dade4beb9`. In review correction `ace8a345a4a24cc3af04179a05390674` it pinned the approved font filename and removed an unused helper.
 - Codex built all six files, confirmed browser retrieval and a download click with JavaScript disabled, and independently checked the embedded font, page geometry, matching grid, and all five answer paths in each built PDF.
 
+## 2026-12-01 · On-device custom generation
+
+- Antigravity added the form, preview, and worker in `182dc9f697664cd58f4aa2aa10180c5d`. Correction `f68b9dac95c749f885340c00974afa64` prevented input changes from racing an active job and removed native form serialization. Correction `bf2164cbcb59418983eff6aeff71835e` split the PDF code out of the generation worker. The uncompressed generation worker went from about 1.16 MB to 11.7 KB.
+- Codex ran the static build and engine suite, checked the existing game and six prepared downloads, and tested the custom preview and PDF flow in Chrome and WebKit. Independent PDF extraction matched both grids and all custom answer paths to the browser. Browser checks covered repeatability, cancelled generation and export, invalid words, print overflow, stale downloads, and custom inputs staying out of network requests and local storage.
+- A physical Samsung Galaxy A53 running Android 16 and Chrome 158 loaded the local test page. Interaction did not complete while the phone was dozing. The shell rejected the wake command, and Codex removed the temporary USB port mappings. No physical iOS device was detected. Full mobile signoff remains open.
+
 ## 2026-12-01 · Shared print renderer
 
 - Scoped PR-008 and added Adobe Source Sans 3 Regular from the [upstream 3.052R release](https://github.com/adobe-fonts/source-sans/releases/tag/3.052R), with its SIL Open Font License. Antigravity implemented the browser-compatible PDF renderer and tests in job `735924143f334e02891e453135dee559`. Codex generated and reviewed the npm lockfile.

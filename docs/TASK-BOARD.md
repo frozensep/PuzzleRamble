@@ -6,15 +6,16 @@
 | PR-001 | Agree on the project source and architecture direction | First | Codex and product owner | PR-000 | DONE | Owner confirmed the directory and selected static-first |
 | PR-002 | Record requirements and architecture and obtain approval | First | Codex | PR-001 | DONE | [Written design](superpowers/specs/2026-11-30-static-first-design.md) approved 2026-12-01 |
 | PR-003 | Establish a committed baseline and verify live delegation | First | Codex | PR-002 and confirmed source | DONE | Clean baseline `dfcc73e` and successful project read-only probe |
-| PR-004 | Implement and verify one word search vertical slice | First delivery | Antigravity | PR-002 and PR-003 or working shared handoff | IMPLEMENTING | Engine, playable landing page, and shared PDF renderer integrated. Browser downloads and physical mobile verification remain |
+| PR-004 | Implement and verify one word search vertical slice | First delivery | Antigravity | PR-002 and PR-003 or working shared handoff | TESTING | Engine, page, and both PDF flows integrated. Physical mobile verification remains |
 | PR-005 | Implement the independently testable word search validator | First delivery | Antigravity | PR-003 | DONE | Correction reviewed. 15 passing checks, including an independent 256-case corpus |
 | PR-006 | Implement deterministic word search generation | First delivery | Antigravity | PR-005 | DONE | 22 checks passed, including the version 1 fixture and 256 repeatable puzzles |
 | PR-007 | Implement gameplay and the prebuilt landing page | First delivery | Antigravity | PR-006 | DONE | PR-007A and PR-007B independently verified |
 | PR-007A | Implement pure word selection and solution geometry | First delivery | Antigravity | PR-006 | DONE | Independent verification passed after fixing opposite words on the same path |
 | PR-007B | Build the interactive Astro landing page | First delivery | Antigravity | PR-007A | DONE | Static build, keyboard, mouse, touch emulation, and local persistence verified |
 | PR-008 | Produce matching puzzle and answer sheet PDFs | First delivery | Antigravity | PR-006 and PR-007A | DONE | All six print combinations and answer strokes independently verified |
-| PR-009 | Connect browser-generated downloads and vetted publication | First delivery | Antigravity | PR-007B and PR-008 | IMPLEMENTING | Prepared downloads, custom worker and physical mobile evidence |
+| PR-009 | Connect browser-generated downloads and vetted publication | First delivery | Antigravity | PR-007B and PR-008 | TESTING | Prepared PDFs and custom worker verified in desktop browsers. Physical evidence outstanding |
 | PR-009A | Build six prepared Woodland downloads | First delivery | Antigravity | PR-007B and PR-008 | DONE | Verified six static download responses and PDF parity |
-| PR-009B | Connect browser-generated custom puzzles and downloads | First delivery | Antigravity | PR-009A | READY | [Worker, privacy, cancellation, and save/open scope](superpowers/plans/2026-12-01-word-search.md#pr-009b--private-browser-generation-and-pdf) |
+| PR-009B | Connect browser-generated custom puzzles and downloads | First delivery | Antigravity | PR-009A | DONE | Chrome/WebKit generation and PDF parity, cancellation, fit errors and privacy verified |
+| PR-009C | Verify the complete flow on physical devices | First delivery | Codex | PR-009A and PR-009B | TESTING | Android Chrome page load verified. Full interaction needs an awake device. No physical iOS evidence yet |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.

@@ -8,4 +8,9 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
+  vite: {
+    worker: {
+      format: 'es',
+    },
+  },
 });

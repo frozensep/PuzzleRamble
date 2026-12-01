@@ -1,6 +1,7 @@
 ---
 import { revealSolution } from '../../../../../packages/puzzle-engine/src/word-search/gameplay.ts';
 import { WOODLAND_PRINT_GROUPS } from '../../../../../tools/studio/woodland-print.ts';
+import CustomWordSearch from '../../components/CustomWordSearch.astro';
 import { WOODLAND_PUZZLE } from '../../content/woodland';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
@@ -173,6 +174,8 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
           }
         </div>
       </section>
+
+      <CustomWordSearch />
     </main>
 
     <script>
