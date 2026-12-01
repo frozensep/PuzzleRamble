@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · Woodland printable collection
+
+- Antigravity added the Woodland catalog and prebuilt collection page in `0ae007b7ca1f463cac6b13e1a3d5fd0d`. Correction `3c5e9cd331d24677b995d9063d4de3a9` validated the filename-safe puzzle ID format, reported malformed catalog entries explicitly, and eliminated hard-coded collection counts. The original playable page and its six PDF URLs remain valid.
+- Codex regenerated all three fixtures from their recorded seeds, tested seven malformed or duplicate catalog cases, and verified all 18 PDF responses and collection navigation with JavaScript disabled at 320 CSS pixels. Independent PDF extraction confirmed 36 pages and 90 correctly placed answer strokes. Codex inspected the narrow layout screenshot.
+
 ## 2026-12-01 · First-slice signoff
 
 - The product owner confirmed that the requested physical iPhone Safari checks worked on the local Wi-Fi preview of the first slice. The iPhone model and iOS version were not supplied. This is owner-reported evidence. Codex independently verified the physical Android Chrome flow and native PDF saving on Samsung and Redmi.
