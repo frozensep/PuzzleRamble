@@ -23,11 +23,20 @@ Custom inputs stay on-device. Public output works while the owner’s PC is offl
 - [ ] Validate structure, nonempty distinct allowed directions, uppercase A–Z rows and words, minimum two characters per word, all placement coordinates and matches, and exactly one occurrence per word within allowed directions. Scan the finished grid without generator dependencies. Treat reversed traversal of the same physical palindrome as one occurrence. Test corrupt inputs without throwing.
 - [ ] Verify with the same test command and inspect the full change. Codex integrates and commits the tested change.
 
+## PR-006 · Deterministic word search generation
+
+- **Scope:** Add `packages/puzzle-engine/src/word-search/generate.ts` and `packages/puzzle-engine/test/generate.test.mts`. The existing validator and model files are outside scope.
+- **Contract:** Export `generateWordSearch(request: GenerationRequest): GenerationResult`. Request fields are `seed` (unsigned 32-bit integer, including zero), `rows`, `columns`, `words`, and `allowedDirections`. Success is `{ ok: true, puzzle }`, where puzzle extends the existing Puzzle with `id`, `seed`, and `generatorVersion: 1`. Failure is `{ ok: false, reason: 'invalid-input' | 'placement-limit', message }`. Invalid requests and exhausted search must return without throwing for ordinary malformed data. Use readonly arrays in the request contract.
+- **Limits:** Start with 2–20 rows/columns and 1–20 words. Trim and fold ASCII case. Reject non-ASCII letters, internal whitespace, duplicates after normalization, invalid or duplicate directions, and words too long to fit any allowed direction. These are provisional engine caps for this milestone. Browser limits will be verified on devices.
+- **Algorithm:** Use a documented seeded integer PRNG and deterministic iteration. Place longest words first with stable ties. Track a fixed maximum number of attempts or placement checks. Fill blank cells from the PRNG and require the existing independent validator to accept every returned puzzle. Give the same request the same result across runs. Derive the ID deterministically from the version and normalized request. Avoid wall-clock, platform locale, global randomness, and dependencies.
+- [ ] Add tests that cover exact repeatability and a pinned version-1 golden fixture, seed zero and the maximum seed, validation for a fixed corpus of seeds and direction sets, normalization and invalid input, and an infeasible puzzle such as a 2×2 east-only grid with three disjoint two-letter words.
+- [ ] Run `node --test packages/puzzle-engine/test/*.test.mts` in the supervisor-selected runtime. Review returned puzzles with the existing validator and verify termination on tightly constrained fixtures.
+- [ ] Codex reviews the full changed-file scope and commits passing output. Preserve the generator version and fixtures together.
+
 ## Later tasks and acceptance gates
 
 | Task | Dependency | Deliverable and verification |
 | --- | --- | --- |
-| PR-006 | PR-005 | Add a seeded generator and stable generation request/result versions to the engine. Check repeatable output on fixed fixtures, validator success across a grid of seeds and directions, and controlled failure on infeasible input. |
 | PR-007 | PR-006 | Add pure gameplay selection and reveal logic and the Astro landing page with vetted fixture, pointer and keyboard control, status announcements, local progress, and meaningful HTML before hydration. Verify built HTML and interaction. |
 | PR-008 | PR-006 | Build shared vector PDF rendering and print geometry for six paper/type combinations. Test all layouts, embedded font, bounds, and matching answer coordinates. |
 | PR-009 | PR-007 and PR-008 | Connect the generation and PDF worker, browser save/open UI, and minimal studio publication command. Verify limits and cancellation, matching artifacts, bundle privacy, and the complete flow on desktop plus physical Android Chrome and iOS Safari. |

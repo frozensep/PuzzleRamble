@@ -8,6 +8,6 @@
 | PR-003 | Establish a committed baseline and verify live delegation | First | Codex | PR-002 and confirmed source | DONE | Clean baseline `dfcc73e` and successful project read-only probe |
 | PR-004 | Implement and verify one word search vertical slice | First delivery | Antigravity | PR-002 and PR-003 or working shared handoff | IMPLEMENTING | Validator integrated. Generator, gameplay, PDF, and mobile verification remain |
 | PR-005 | Implement the independently testable word search validator | First delivery | Antigravity | PR-003 | DONE | Correction reviewed. 15 passing checks, including an independent 256-case corpus |
-| PR-006 | Implement deterministic word search generation | First delivery | Antigravity | PR-005 | BACKLOG | Dependency met. Document exact scope, input contract, and fixtures before assignment |
+| PR-006 | Implement deterministic word search generation | First delivery | Antigravity | PR-005 | READY | [Scope, input contract, and verification](superpowers/plans/2026-12-01-word-search.md#pr-006--deterministic-word-search-generation) |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.
