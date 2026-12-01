@@ -25,6 +25,8 @@
 | PR-014A | Render a pack with a combined answer section | Puzzle packs | Antigravity | PR-013 | DONE | 52 tests passed and sample page order and numbering verified |
 | PR-014B | Add six prepared Woodland pack downloads | Puzzle packs | Antigravity | PR-014A | DONE | Six prebuilt downloads and static landing page verified |
 
-| PR-015 | Scope browser-customizable word search packs | Puzzle packs | Antigravity and Codex | PR-014 | BACKLOG | Define batch limits, print options and browser verification |
+| PR-015 | Build browser-customizable word search packs | Puzzle packs | Antigravity and Codex | PR-014 | IMPLEMENTING | [Approved design and implementation plan](superpowers/plans/2026-12-01-custom-word-search-pack.md) |
+| PR-015A | Add optional answers to pack PDFs | Puzzle packs | Antigravity | PR-014 | READY | Verify page counts, numbering and defaults |
+| PR-015B | Build the browser pack generator | Puzzle packs | Antigravity | PR-015A | BACKLOG | Verify private inputs, downloads and mobile limits |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.
