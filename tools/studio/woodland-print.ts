@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { GARDEN_COLLECTION } from '../../apps/site/src/content/garden-collection.ts';
 import {
   WOODLAND_COLLECTION,
   type WoodlandCollectionEntry,
@@ -58,7 +59,10 @@ const PROFILE_DEFINITIONS: readonly {
   { profile: 'extra-large', profileLabel: 'Extra-large print' },
 ];
 
-function buildPrintGroupsForEntry(entry: WoodlandCollectionEntry): readonly WoodlandPrintGroup[] {
+function buildPrintGroupsForEntry(
+  entry: WoodlandCollectionEntry,
+  downloadBasePath: string,
+): readonly WoodlandPrintGroup[] {
   return PAPER_DEFINITIONS.map(({ paper, paperLabel }) => ({
     paper,
     paperLabel,
@@ -68,7 +72,7 @@ function buildPrintGroupsForEntry(entry: WoodlandCollectionEntry): readonly Wood
       return {
         variant,
         filename,
-        href: `/downloads/woodland/${filename}`,
+        href: `${downloadBasePath}/${filename}`,
         paper,
         paperLabel,
         profile,
@@ -79,9 +83,12 @@ function buildPrintGroupsForEntry(entry: WoodlandCollectionEntry): readonly Wood
   }));
 }
 
-export const WOODLAND_COLLECTION_PRINT_ENTRIES: readonly WoodlandCollectionPrintEntry[] =
-  WOODLAND_COLLECTION.map((entry) => {
-    const groups = buildPrintGroupsForEntry(entry);
+export function buildCollectionPrintEntries(
+  collection: readonly WoodlandCollectionEntry[],
+  downloadBasePath: string,
+): readonly WoodlandCollectionPrintEntry[] {
+  return collection.map((entry) => {
+    const groups = buildPrintGroupsForEntry(entry, downloadBasePath);
     return {
       slug: entry.slug,
       title: entry.title,
@@ -91,6 +98,13 @@ export const WOODLAND_COLLECTION_PRINT_ENTRIES: readonly WoodlandCollectionPrint
       variants: groups.flatMap((group) => group.variants),
     };
   });
+}
+
+export const WOODLAND_COLLECTION_PRINT_ENTRIES: readonly WoodlandCollectionPrintEntry[] =
+  buildCollectionPrintEntries(WOODLAND_COLLECTION, '/downloads/woodland');
+
+export const GARDEN_COLLECTION_PRINT_ENTRIES: readonly WoodlandCollectionPrintEntry[] =
+  buildCollectionPrintEntries(GARDEN_COLLECTION, '/downloads/garden');
 
 const ORIGINAL_PRINT_ENTRY = WOODLAND_COLLECTION_PRINT_ENTRIES.find(
   (entry) => entry.puzzleId === WOODLAND_PUZZLE.id,
@@ -107,13 +121,24 @@ export const WOODLAND_PRINT_GROUPS: readonly WoodlandPrintGroup[] = ORIGINAL_PRI
 export const WOODLAND_PRINT_VARIANTS: readonly WoodlandPrintVariant[] =
   WOODLAND_COLLECTION_PRINT_ENTRIES.flatMap((entry) => entry.variants);
 
-const VARIANT_BY_ID = new Map<string, WoodlandPrintVariant>(
+export const GARDEN_PRINT_VARIANTS: readonly WoodlandPrintVariant[] =
+  GARDEN_COLLECTION_PRINT_ENTRIES.flatMap((entry) => entry.variants);
+
+const WOODLAND_VARIANT_BY_ID = new Map<string, WoodlandPrintVariant>(
   WOODLAND_PRINT_VARIANTS.map((entry) => [entry.variant, entry]),
 );
 
-const COLLECTION_ENTRY_BY_PUZZLE_ID = new Map<string, WoodlandCollectionEntry>(
-  WOODLAND_COLLECTION.map((entry) => [entry.puzzle.id, entry]),
+const GARDEN_VARIANT_BY_ID = new Map<string, WoodlandPrintVariant>(
+  GARDEN_PRINT_VARIANTS.map((entry) => [entry.variant, entry]),
 );
+
+const COLLECTION_ENTRY_BY_PUZZLE_ID = new Map<string, WoodlandCollectionEntry>();
+for (const entry of [...WOODLAND_COLLECTION, ...GARDEN_COLLECTION]) {
+  if (COLLECTION_ENTRY_BY_PUZZLE_ID.has(entry.puzzle.id)) {
+    throw new Error(`Duplicate puzzle id "${entry.puzzle.id}" across published collections.`);
+  }
+  COLLECTION_ENTRY_BY_PUZZLE_ID.set(entry.puzzle.id, entry);
+}
 
 const APPROVED_FONT_FILENAME = 'SourceSans3-Regular.ttf';
 
@@ -153,7 +178,29 @@ function loadApprovedFontBytes(): Uint8Array {
 }
 
 export function getWoodlandPrintVariant(variant: string): WoodlandPrintVariant | undefined {
-  return VARIANT_BY_ID.get(variant);
+  return WOODLAND_VARIANT_BY_ID.get(variant);
+}
+
+export function getGardenPrintVariant(variant: string): WoodlandPrintVariant | undefined {
+  return GARDEN_VARIANT_BY_ID.get(variant);
+}
+
+async function renderPrintVariantPdf(
+  entry: WoodlandPrintVariant,
+  collectionLabel: string,
+): Promise<Uint8Array> {
+  const collectionEntry = COLLECTION_ENTRY_BY_PUZZLE_ID.get(entry.puzzleId);
+  if (!collectionEntry) {
+    throw new Error(`Unknown ${collectionLabel} puzzle id for print variant: ${entry.puzzleId}`);
+  }
+
+  const fontBytes = loadApprovedFontBytes();
+  return renderWordSearchPdf(collectionEntry.puzzle, {
+    title: collectionEntry.title,
+    paper: entry.paper,
+    profile: entry.profile,
+    fontBytes,
+  });
 }
 
 export async function renderWoodlandPrintPdf(
@@ -166,16 +213,18 @@ export async function renderWoodlandPrintPdf(
     throw new Error(`Unknown woodland print variant: ${String(variantOrEntry)}`);
   }
 
-  const collectionEntry = COLLECTION_ENTRY_BY_PUZZLE_ID.get(entry.puzzleId);
-  if (!collectionEntry) {
-    throw new Error(`Unknown woodland puzzle id for print variant: ${entry.puzzleId}`);
+  return renderPrintVariantPdf(entry, 'woodland');
+}
+
+export async function renderGardenPrintPdf(
+  variantOrEntry: string | WoodlandPrintVariant,
+): Promise<Uint8Array> {
+  const entry =
+    typeof variantOrEntry === 'string' ? getGardenPrintVariant(variantOrEntry) : variantOrEntry;
+
+  if (!entry) {
+    throw new Error(`Unknown garden print variant: ${String(variantOrEntry)}`);
   }
 
-  const fontBytes = loadApprovedFontBytes();
-  return renderWordSearchPdf(collectionEntry.puzzle, {
-    title: collectionEntry.title,
-    paper: entry.paper,
-    profile: entry.profile,
-    fontBytes,
-  });
+  return renderPrintVariantPdf(entry, 'garden');
 }

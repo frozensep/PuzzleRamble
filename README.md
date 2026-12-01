@@ -16,4 +16,6 @@ Open [Woodland Word Search](http://127.0.0.1:4327/play/word-search/). The curren
 
 The [Woodland Printable Collection](http://127.0.0.1:4327/printables/woodland/) contains three puzzles. The static build validates the catalog and produces six two-page PDFs per puzzle.
 
+The [Garden Printable Collection](http://127.0.0.1:4327/printables/garden/) adds three more puzzles. [Large-Print Word Searches](http://127.0.0.1:4327/large-print/word-search/) groups the large and extra-large versions from both collections.
+
 Start with the [project status](docs/PROJECT-STATUS.md), [task board](docs/TASK-BOARD.md), and [approved requirements and architecture](docs/superpowers/specs/2026-11-30-static-first-design.md). [Agent instructions](AGENTS.md) describe supervision and handoff. See [testing](docs/TESTING.md) for commands and evidence requirements.

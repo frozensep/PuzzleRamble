@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · Garden and large-print collections
+
+- Antigravity added three vetted Garden fixtures, a shared static printables template, and the dedicated large-print page in job `719551e5b4fd4fb7b5cd083ab6a13849`. Both catalogs use the same engine and print renderer. Existing Woodland URLs remain available.
+- Codex verified 36 PDF responses and 180 answer coordinates across both catalogs. The large-print page reused exactly 24 existing download URLs. With JavaScript disabled at 320 CSS pixels, navigation, page metadata, focus visibility, and layout passed. The next proposed task is the daily schedule and play route.
+
 ## 2026-12-01 · Woodland printable collection
 
 - Antigravity added the Woodland catalog and prebuilt collection page in `0ae007b7ca1f463cac6b13e1a3d5fd0d`. Correction `3c5e9cd331d24677b995d9063d4de3a9` validated the filename-safe puzzle ID format, reported malformed catalog entries explicitly, and eliminated hard-coded collection counts. The original playable page and its six PDF URLs remain valid.

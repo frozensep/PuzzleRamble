@@ -1,4 +1,5 @@
 ---
+import PrintableCollection from '../../components/PrintableCollection.astro';
 import { WOODLAND_COLLECTION_PRINT_ENTRIES } from '../../../../../tools/studio/woodland-print.ts';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
@@ -7,246 +8,22 @@ const puzzleLabel = puzzleCount === 1 ? 'puzzle' : 'puzzles';
 const pageTitle = 'Woodland Printable Word Search Collection — PuzzleRamble';
 const pageDescription =
   `Download ${puzzleCount} vetted 7×7 woodland word search printables in US Letter and A4 across standard, large, and extra-large print sizes. Each PDF includes the puzzle on page 1 and answer sheet on page 2.`;
+const intro =
+  `${puzzleCount} reviewed 7×7 woodland word search ${puzzleLabel} ready for home printing in US Letter and A4. Every PDF includes the puzzle on page 1 and the matching answer sheet on page 2.`;
+const navLinks = [
+  { href: '/play/word-search/', label: 'Play Woodland Word Search online' },
+  { href: '/printables/garden/', label: 'Browse Garden Printable Collection' },
+  { href: '/large-print/word-search/', label: 'Browse Large-Print Word Searches' },
+] as const;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={pageDescription} />
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-  </head>
-  <body>
-    <main class="page">
-      <header class="page-header">
-        <p class="site-name">PuzzleRamble</p>
-        <h1>Woodland Printable Collection</h1>
-        <p class="intro">
-          {puzzleCount} reviewed 7×7 woodland word search {puzzleLabel} ready for home printing in US Letter and
-          A4. Every PDF includes the puzzle on page 1 and the matching answer sheet on page 2.
-        </p>
-        <nav class="header-nav" aria-label="Related pages">
-          <a class="nav-link" href="/play/word-search/">Play Woodland Word Search online</a>
-        </nav>
-      </header>
-
-      <section class="collection-list" aria-label="Printable woodland puzzles">
-        {
-          WOODLAND_COLLECTION_PRINT_ENTRIES.map((entry) => (
-            <article class="card puzzle-card" id={entry.slug} aria-labelledby={`heading-${entry.slug}`}>
-              <header class="puzzle-header">
-                <h2 id={`heading-${entry.slug}`}>{entry.title}</h2>
-                <p class="puzzle-description">{entry.description}</p>
-              </header>
-
-              <div class="printables-groups">
-                {entry.groups.map((group) => (
-                  <div class="printables-group">
-                    <h3>{group.paperLabel}</h3>
-                    <ul class="printables-list">
-                      {group.variants.map((item) => (
-                        <li>
-                          <a
-                            class="printables-link"
-                            href={item.href}
-                            download={item.filename}
-                            aria-label={`${entry.title}, ${item.profileLabel}, ${group.paperLabel} PDF (puzzle on page 1, answer sheet on page 2)`}
-                          >
-                            {item.profileLabel} (PDF)
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </article>
-          ))
-        }
-      </section>
-    </main>
-
-    <style>
-      :root {
-        --bg-paper: #f6f2e9;
-        --bg-card: #fbf9f3;
-        --bg-cell: #fffdf8;
-        --ink-primary: #1b3022;
-        --ink-muted: #4b5d50;
-        --border-stone: #d5ccb9;
-        --border-strong: #6e7d6c;
-        --accent-moss: #2f5a3d;
-        --accent-moss-soft: #e0ece2;
-        --focus-ring: #1d4e89;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background-color: var(--bg-paper);
-        color: var(--ink-primary);
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.5;
-        -webkit-text-size-adjust: 100%;
-      }
-
-      .page {
-        max-width: 60rem;
-        margin: 0 auto;
-        padding: 1.25rem 0.75rem 2.5rem;
-      }
-
-      .page-header {
-        margin-bottom: 1.5rem;
-        border-bottom: 1px solid var(--border-stone);
-        padding-bottom: 1rem;
-      }
-
-      .site-name {
-        margin: 0 0 0.25rem;
-        font-size: 0.875rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--accent-moss);
-      }
-
-      h1,
-      h2,
-      h3 {
-        font-family: Georgia, 'Times New Roman', Times, serif;
-        color: var(--ink-primary);
-        margin-top: 0;
-      }
-
-      h1 {
-        font-size: clamp(1.75rem, 4vw, 2.35rem);
-        line-height: 1.15;
-        margin-bottom: 0.5rem;
-      }
-
-      h2 {
-        font-size: 1.25rem;
-        margin-bottom: 0.4rem;
-      }
-
-      h3 {
-        font-size: 1rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .intro {
-        margin: 0;
-        max-width: 44rem;
-        color: var(--ink-muted);
-      }
-
-      .header-nav {
-        margin-top: 0.9rem;
-      }
-
-      .nav-link {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.45rem 0.85rem;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
-        border: 1.5px solid var(--border-strong);
-        border-radius: 0.375rem;
-        font-size: 0.92rem;
-        font-weight: 600;
-        text-decoration: none;
-      }
-
-      .collection-list {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.25rem;
-      }
-
-      .card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-stone);
-        border-radius: 0.5rem;
-        padding: 1rem;
-      }
-
-      .puzzle-header {
-        margin-bottom: 0.9rem;
-      }
-
-      .puzzle-description {
-        margin: 0;
-        color: var(--ink-muted);
-        font-size: 0.95rem;
-      }
-
-      .printables-groups {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1rem;
-      }
-
-      .printables-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        gap: 0.5rem;
-      }
-
-      .printables-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 0.5rem 0.75rem;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
-        border: 1.5px solid var(--border-strong);
-        border-radius: 0.375rem;
-        font-size: 0.92rem;
-        font-weight: 600;
-        text-decoration: none;
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        .nav-link:hover,
-        .printables-link:hover {
-          background: var(--accent-moss-soft);
-          border-color: var(--accent-moss);
-        }
-      }
-
-      .nav-link:focus-visible,
-      .printables-link:focus-visible {
-        outline: 3px solid var(--focus-ring);
-        outline-offset: 2px;
-      }
-
-      @media (min-width: 768px) {
-        .page {
-          padding: 2rem 1.5rem 3rem;
-        }
-
-        .card {
-          padding: 1.25rem;
-        }
-
-        .printables-groups {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1.25rem;
-        }
-      }
-    </style>
-  </body>
-</html>
+<PrintableCollection
+  pageTitle={pageTitle}
+  pageDescription={pageDescription}
+  canonicalUrl={canonicalUrl}
+  heading="Woodland Printable Collection"
+  intro={intro}
+  navLinks={navLinks}
+  collectionAriaLabel="Printable woodland puzzles"
+  entries={WOODLAND_COLLECTION_PRINT_ENTRIES}
+/>

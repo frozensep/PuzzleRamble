@@ -1,0 +1,336 @@
+---
+import {
+  GARDEN_COLLECTION_PRINT_ENTRIES,
+  WOODLAND_COLLECTION_PRINT_ENTRIES,
+  type WoodlandCollectionPrintEntry,
+} from '../../../../../tools/studio/woodland-print.ts';
+
+const LARGE_PRINT_PROFILES = new Set(['large', 'extra-large']);
+
+function filterLargePrintEntries(
+  entries: readonly WoodlandCollectionPrintEntry[],
+): readonly WoodlandCollectionPrintEntry[] {
+  return entries.map((entry) => {
+    const groups = entry.groups.map((group) => ({
+      ...group,
+      variants: group.variants.filter((variant) => LARGE_PRINT_PROFILES.has(variant.profile)),
+    }));
+    return {
+      ...entry,
+      groups,
+      variants: groups.flatMap((group) => group.variants),
+    };
+  });
+}
+
+const collections = [
+  {
+    id: 'woodland',
+    title: 'Woodland',
+    href: '/printables/woodland/',
+    entries: filterLargePrintEntries(WOODLAND_COLLECTION_PRINT_ENTRIES),
+  },
+  {
+    id: 'garden',
+    title: 'Garden',
+    href: '/printables/garden/',
+    entries: filterLargePrintEntries(GARDEN_COLLECTION_PRINT_ENTRIES),
+  },
+] as const;
+
+const totalPuzzles = collections.reduce((sum, group) => sum + group.entries.length, 0);
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
+const pageTitle = 'Large-Print Word Search Printables — PuzzleRamble';
+const pageDescription =
+  `Browse ${totalPuzzles} vetted 7×7 word search puzzles from the Woodland and Garden collections in large and extra-large print sizes for US Letter and A4. Each PDF includes the puzzle on page 1 and answer sheet on page 2.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="site-name">PuzzleRamble</p>
+        <h1>Large-Print Word Searches</h1>
+        <p class="intro">
+          {totalPuzzles} reviewed 7×7 word search puzzles grouped by Woodland and Garden, linking directly
+          to the large and extra-large print PDFs for US Letter and A4. Every PDF includes the puzzle on
+          page 1 and the matching answer sheet on page 2.
+        </p>
+        <nav class="header-nav" aria-label="Related pages">
+          <a class="nav-link" href="/play/word-search/">Play Woodland Word Search online</a>
+          <a class="nav-link" href="/printables/woodland/">Woodland Printable Collection</a>
+          <a class="nav-link" href="/printables/garden/">Garden Printable Collection</a>
+        </nav>
+      </header>
+
+      <div class="collection-sections">
+        {
+          collections.map((collection) => (
+            <section
+              class="collection-section"
+              id={collection.id}
+              aria-labelledby={`collection-heading-${collection.id}`}
+            >
+              <header class="section-header">
+                <h2 id={`collection-heading-${collection.id}`}>{collection.title}</h2>
+                <a class="section-link" href={collection.href}>
+                  All {collection.title} sizes
+                </a>
+              </header>
+
+              <div class="collection-list">
+                {collection.entries.map((entry) => (
+                  <article class="card puzzle-card" id={entry.slug} aria-labelledby={`heading-${entry.slug}`}>
+                    <header class="puzzle-header">
+                      <h3 id={`heading-${entry.slug}`}>{entry.title}</h3>
+                      <p class="puzzle-description">{entry.description}</p>
+                    </header>
+
+                    <div class="printables-groups">
+                      {entry.groups.map((group) => (
+                        <div class="printables-group">
+                          <h4>{group.paperLabel}</h4>
+                          <ul class="printables-list">
+                            {group.variants.map((item) => (
+                              <li>
+                                <a
+                                  class="printables-link"
+                                  href={item.href}
+                                  download={item.filename}
+                                  aria-label={`${entry.title}, ${item.profileLabel}, ${group.paperLabel} PDF (puzzle on page 1, answer sheet on page 2)`}
+                                >
+                                  {item.profileLabel} (PDF)
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </main>
+
+    <style>
+      :root {
+        --bg-paper: #f6f2e9;
+        --bg-card: #fbf9f3;
+        --bg-cell: #fffdf8;
+        --ink-primary: #1b3022;
+        --ink-muted: #4b5d50;
+        --border-stone: #d5ccb9;
+        --border-strong: #6e7d6c;
+        --accent-moss: #2f5a3d;
+        --accent-moss-soft: #e0ece2;
+        --focus-ring: #1d4e89;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-paper);
+        color: var(--ink-primary);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .page {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 1.25rem 0.75rem 2.5rem;
+      }
+
+      .page-header {
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border-stone);
+        padding-bottom: 1rem;
+      }
+
+      .site-name {
+        margin: 0 0 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-moss);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        color: var(--ink-primary);
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(1.75rem, 4vw, 2.35rem);
+        line-height: 1.15;
+        margin-bottom: 0.5rem;
+      }
+
+      h2 {
+        font-size: 1.45rem;
+        margin-bottom: 0;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.4rem;
+      }
+
+      h4 {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .intro {
+        margin: 0;
+        max-width: 44rem;
+        color: var(--ink-muted);
+      }
+
+      .header-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-top: 0.9rem;
+      }
+
+      .nav-link,
+      .section-link {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        padding: 0.45rem 0.85rem;
+        background: var(--bg-cell);
+        color: var(--ink-primary);
+        border: 1.5px solid var(--border-strong);
+        border-radius: 0.375rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .collection-sections {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .collection-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-stone);
+        border-radius: 0.5rem;
+        padding: 1rem;
+      }
+
+      .puzzle-header {
+        margin-bottom: 0.9rem;
+      }
+
+      .puzzle-description {
+        margin: 0;
+        color: var(--ink-muted);
+        font-size: 0.95rem;
+      }
+
+      .printables-groups {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+      }
+
+      .printables-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .printables-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        background: var(--bg-cell);
+        color: var(--ink-primary);
+        border: 1.5px solid var(--border-strong);
+        border-radius: 0.375rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .nav-link:hover,
+        .section-link:hover,
+        .printables-link:hover {
+          background: var(--accent-moss-soft);
+          border-color: var(--accent-moss);
+        }
+      }
+
+      .nav-link:focus-visible,
+      .section-link:focus-visible,
+      .printables-link:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      @media (min-width: 768px) {
+        .page {
+          padding: 2rem 1.5rem 3rem;
+        }
+
+        .card {
+          padding: 1.25rem;
+        }
+
+        .printables-groups {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
+      }
+    </style>
+  </body>
+</html>
