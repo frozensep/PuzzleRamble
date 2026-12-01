@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · Thirty-day daily inventory
+
+- Antigravity built the recipe preparation command and schedule integration in `f90840af27824c76bb6059b27e26a561`. Correction `ad20110167f04ae8860461d18b618bfc` validates seed and generator version metadata and writes a temporary sibling file before replacing prepared output.
+- Codex regenerated identical prepared JSON from two working directories, independently scanned 120 answer paths in 24 new grids, and verified 30 consecutive dates and stable IDs for the initial six dates. Browser checks verified every prebuilt game without JavaScript, the December 6–7 New York midnight transition, and the latest-puzzle fallback after December 30.
+
 ## 2026-12-01 · Daily word search pilot
 
 - Antigravity built the six dated pages, static archive, New York date selector, and shared gameplay board in `dce57bbd266c4c58b8d87e5e9104e209`. In correction `e51765bbac05400e84290a0e254b1259` it suppressed identical screen-reader announcements and labeled only an exact match as the current date.

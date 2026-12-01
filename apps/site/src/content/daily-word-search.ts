@@ -1,6 +1,7 @@
 import type { GeneratedPuzzle } from '../../../../packages/puzzle-engine/src/word-search/generate.ts';
 import { isValidCalendarDate } from '../lib/daily-date.ts';
-import { GARDEN_COLLECTION } from './garden-collection.ts';
+import preparedDailyInventory from './daily-prepared.json' with { type: 'json' };
+import { GARDEN_COLLECTION, validatePublishedCatalog } from './garden-collection.ts';
 import {
   WOODLAND_COLLECTION,
   type WoodlandCollectionEntry,
@@ -18,6 +19,19 @@ export interface DailyWordSearchEntry {
   readonly description: string;
   readonly puzzle: GeneratedPuzzle;
   readonly progressId: string;
+}
+
+export interface PreparedDailyEntry {
+  readonly date: string;
+  readonly slug: string;
+  readonly title: string;
+  readonly description: string;
+  readonly puzzle: GeneratedPuzzle;
+}
+
+export interface PreparedDailyInventory {
+  readonly schemaVersion: 1;
+  readonly entries: readonly PreparedDailyEntry[];
 }
 
 export const DAILY_WORD_SEARCH_SCHEDULE_SPECS: readonly DailyScheduleSpec[] = [
@@ -77,8 +91,155 @@ export function buildDailyWordSearchSchedule(
   return resolved;
 }
 
+const MAX_UINT32_SEED = 0xffffffff;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isUnsignedUint32(value: unknown): value is number {
+  return (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= MAX_UINT32_SEED
+  );
+}
+
+export function parsePreparedDailyInventory(raw: unknown): readonly DailyWordSearchEntry[] {
+  if (!isRecord(raw)) {
+    throw new Error('Prepared daily inventory must be a JSON object.');
+  }
+
+  if (raw.schemaVersion !== 1) {
+    throw new Error(
+      `Unsupported prepared daily inventory schemaVersion "${String(raw.schemaVersion)}".`,
+    );
+  }
+
+  if (!Array.isArray(raw.entries) || raw.entries.length === 0) {
+    throw new Error('Prepared daily inventory must contain a nonempty entries array.');
+  }
+
+  const seenDates = new Set<string>();
+  const catalogEntries: WoodlandCollectionEntry[] = [];
+  const preparedDates: string[] = [];
+
+  for (let index = 0; index < raw.entries.length; index += 1) {
+    const item = raw.entries[index];
+    if (!isRecord(item)) {
+      throw new Error(`Prepared daily entry at index ${index} must be an object.`);
+    }
+
+    const date = item.date;
+    if (typeof date !== 'string' || !isValidCalendarDate(date)) {
+      throw new Error(`Invalid prepared daily date "${String(date)}" at index ${index}.`);
+    }
+    if (seenDates.has(date)) {
+      throw new Error(`Duplicate prepared daily date "${date}".`);
+    }
+    seenDates.add(date);
+    preparedDates.push(date);
+
+    const puzzle = item.puzzle;
+    if (!isRecord(puzzle)) {
+      throw new Error(`Prepared daily entry "${date}" must include a puzzle object.`);
+    }
+    if (puzzle.generatorVersion !== 1) {
+      throw new Error(
+        `Invalid prepared daily puzzle generatorVersion "${String(puzzle.generatorVersion)}" for "${date}".`,
+      );
+    }
+    if (!isUnsignedUint32(puzzle.seed)) {
+      throw new Error(
+        `Invalid prepared daily puzzle seed "${String(puzzle.seed)}" for "${date}".`,
+      );
+    }
+
+    catalogEntries.push({
+      slug: item.slug as string,
+      title: item.title as string,
+      description: item.description as string,
+      puzzle: puzzle as unknown as GeneratedPuzzle,
+    });
+  }
+
+  const catalogValidation = validatePublishedCatalog(catalogEntries);
+  if (!catalogValidation.valid) {
+    throw new Error(
+      `Invalid prepared daily inventory catalog: ${catalogValidation.errors.join(' ')}`,
+    );
+  }
+
+  return catalogEntries.map((entry, index) => {
+    const date = preparedDates[index];
+    return {
+      date,
+      slug: entry.slug,
+      title: entry.title,
+      description: entry.description,
+      puzzle: entry.puzzle,
+      progressId: `daily-${date}-${entry.puzzle.id}`,
+    };
+  });
+}
+
+export function combineDailyWordSearchSchedules(
+  pilotEntries: readonly DailyWordSearchEntry[],
+  preparedEntries: readonly DailyWordSearchEntry[],
+): readonly DailyWordSearchEntry[] {
+  const combined = [...pilotEntries, ...preparedEntries];
+  const seenDates = new Set<string>();
+  const seenSlugs = new Set<string>();
+  const seenPuzzleIds = new Set<string>();
+  const seenProgressIds = new Set<string>();
+
+  for (const entry of combined) {
+    if (seenDates.has(entry.date)) {
+      throw new Error(`Duplicate daily schedule date "${entry.date}".`);
+    }
+    seenDates.add(entry.date);
+
+    if (seenSlugs.has(entry.slug)) {
+      throw new Error(`Duplicate daily schedule slug "${entry.slug}".`);
+    }
+    seenSlugs.add(entry.slug);
+
+    if (seenPuzzleIds.has(entry.puzzle.id)) {
+      throw new Error(`Duplicate daily schedule puzzle id "${entry.puzzle.id}".`);
+    }
+    seenPuzzleIds.add(entry.puzzle.id);
+
+    if (seenProgressIds.has(entry.progressId)) {
+      throw new Error(`Duplicate daily schedule progress id "${entry.progressId}".`);
+    }
+    seenProgressIds.add(entry.progressId);
+  }
+
+  const catalogValidation = validatePublishedCatalog(
+    combined.map((entry) => ({
+      slug: entry.slug,
+      title: entry.title,
+      description: entry.description,
+      puzzle: entry.puzzle,
+    })),
+  );
+  if (!catalogValidation.valid) {
+    throw new Error(
+      `Invalid combined daily word search catalog: ${catalogValidation.errors.join(' ')}`,
+    );
+  }
+
+  return combined;
+}
+
+const PILOT_DAILY_SCHEDULE = buildDailyWordSearchSchedule(DAILY_WORD_SEARCH_SCHEDULE_SPECS, [
+  ...WOODLAND_COLLECTION,
+  ...GARDEN_COLLECTION,
+]);
+
+export const PREPARED_DAILY_ENTRIES: readonly DailyWordSearchEntry[] =
+  parsePreparedDailyInventory(preparedDailyInventory);
+
 export const DAILY_WORD_SEARCH_SCHEDULE: readonly DailyWordSearchEntry[] =
-  buildDailyWordSearchSchedule(DAILY_WORD_SEARCH_SCHEDULE_SPECS, [
-    ...WOODLAND_COLLECTION,
-    ...GARDEN_COLLECTION,
-  ]);
+  combineDailyWordSearchSchedules(PILOT_DAILY_SCHEDULE, PREPARED_DAILY_ENTRIES);

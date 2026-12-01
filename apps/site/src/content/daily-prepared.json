@@ -1,0 +1,1709 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "date": "2026-12-07",
+      "slug": "autumn-walk",
+      "title": "Autumn Walk",
+      "description": "A crisp 7×7 autumn-stroll word search featuring ACORN, AMBER, LEAF, PATH, and OAK.",
+      "puzzle": {
+        "id": "ws-v1-960db5a87b2c25b2",
+        "seed": 100,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "MFXFZAD",
+          "WYALKCL",
+          "REBMAOA",
+          "LOSEPRO",
+          "NZVPANA",
+          "AYNYTLK",
+          "GOJYHCN"
+        ],
+        "words": [
+          "ACORN",
+          "AMBER",
+          "LEAF",
+          "PATH",
+          "OAK"
+        ],
+        "placements": [
+          {
+            "word": "ACORN",
+            "row": 0,
+            "column": 5,
+            "direction": "S"
+          },
+          {
+            "word": "AMBER",
+            "row": 2,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "LEAF",
+            "row": 3,
+            "column": 0,
+            "direction": "NE"
+          },
+          {
+            "word": "PATH",
+            "row": 3,
+            "column": 4,
+            "direction": "S"
+          },
+          {
+            "word": "OAK",
+            "row": 3,
+            "column": 6,
+            "direction": "S"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "slug": "night-sky",
+      "title": "Night Sky",
+      "description": "A stargazing 7×7 word search hiding MOON, COMET, STAR, ORBIT, and NOVA.",
+      "puzzle": {
+        "id": "ws-v1-513c6a528fcc7906",
+        "seed": 101,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "NTSZGAL",
+          "BEKTVUP",
+          "NMKOAOM",
+          "FONBRRO",
+          "ICKBTKO",
+          "RAIKYPN",
+          "UTHSKZN"
+        ],
+        "words": [
+          "MOON",
+          "COMET",
+          "STAR",
+          "ORBIT",
+          "NOVA"
+        ],
+        "placements": [
+          {
+            "word": "MOON",
+            "row": 2,
+            "column": 6,
+            "direction": "S"
+          },
+          {
+            "word": "COMET",
+            "row": 4,
+            "column": 1,
+            "direction": "N"
+          },
+          {
+            "word": "STAR",
+            "row": 0,
+            "column": 2,
+            "direction": "SE"
+          },
+          {
+            "word": "ORBIT",
+            "row": 2,
+            "column": 5,
+            "direction": "SW"
+          },
+          {
+            "word": "NOVA",
+            "row": 3,
+            "column": 2,
+            "direction": "NE"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "slug": "library-visit",
+      "title": "Library Visit",
+      "description": "A quiet 7×7 reading-room word search tucked with BOOK, INDEX, PAGE, SHELF, and NOVEL.",
+      "puzzle": {
+        "id": "ws-v1-444989d8866affb3",
+        "seed": 102,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "KXKFLHD",
+          "OQSHELF",
+          "OCEXVYZ",
+          "BJGEOPX",
+          "QAADNQZ",
+          "CTPNTWK",
+          "HKCIZBK"
+        ],
+        "words": [
+          "BOOK",
+          "INDEX",
+          "PAGE",
+          "SHELF",
+          "NOVEL"
+        ],
+        "placements": [
+          {
+            "word": "BOOK",
+            "row": 3,
+            "column": 0,
+            "direction": "N"
+          },
+          {
+            "word": "INDEX",
+            "row": 6,
+            "column": 3,
+            "direction": "N"
+          },
+          {
+            "word": "PAGE",
+            "row": 5,
+            "column": 2,
+            "direction": "N"
+          },
+          {
+            "word": "SHELF",
+            "row": 1,
+            "column": 2,
+            "direction": "E"
+          },
+          {
+            "word": "NOVEL",
+            "row": 4,
+            "column": 4,
+            "direction": "N"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "slug": "seaside-finds",
+      "title": "Seaside Finds",
+      "description": "A coastal 7×7 shoreline word search featuring SHELL, TIDE, SAND, KELP, and CRAB.",
+      "puzzle": {
+        "id": "ws-v1-c1a269174ddb1641",
+        "seed": 103,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "LDNASGI",
+          "ECJXSJT",
+          "DZXHAWC",
+          "IJERNDR",
+          "TLPOVKA",
+          "LVVTWHB",
+          "PLEKYNZ"
+        ],
+        "words": [
+          "SHELL",
+          "TIDE",
+          "SAND",
+          "KELP",
+          "CRAB"
+        ],
+        "placements": [
+          {
+            "word": "SHELL",
+            "row": 1,
+            "column": 4,
+            "direction": "SW"
+          },
+          {
+            "word": "TIDE",
+            "row": 4,
+            "column": 0,
+            "direction": "N"
+          },
+          {
+            "word": "SAND",
+            "row": 0,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "KELP",
+            "row": 6,
+            "column": 3,
+            "direction": "W"
+          },
+          {
+            "word": "CRAB",
+            "row": 2,
+            "column": 6,
+            "direction": "S"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "slug": "winter-weather",
+      "title": "Winter Weather",
+      "description": "A brisk 7×7 winter-forecast word search hiding SNOW, FROST, SLEET, ICE, and WIND.",
+      "puzzle": {
+        "id": "ws-v1-2f2bc5d5bf50c485",
+        "seed": 104,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "OIISBZT",
+          "SREAVPS",
+          "JSCFJYO",
+          "DLIYSKR",
+          "NEXSVIF",
+          "IESNOWN",
+          "WTBIDNJ"
+        ],
+        "words": [
+          "SNOW",
+          "FROST",
+          "SLEET",
+          "ICE",
+          "WIND"
+        ],
+        "placements": [
+          {
+            "word": "SNOW",
+            "row": 5,
+            "column": 2,
+            "direction": "E"
+          },
+          {
+            "word": "FROST",
+            "row": 4,
+            "column": 6,
+            "direction": "N"
+          },
+          {
+            "word": "SLEET",
+            "row": 2,
+            "column": 1,
+            "direction": "S"
+          },
+          {
+            "word": "ICE",
+            "row": 3,
+            "column": 2,
+            "direction": "N"
+          },
+          {
+            "word": "WIND",
+            "row": 6,
+            "column": 0,
+            "direction": "N"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "slug": "kitchen-baking",
+      "title": "Kitchen Baking",
+      "description": "A warm 7×7 bakery-bench word search featuring FLOUR, DOUGH, YEAST, OVEN, and CRUMB.",
+      "puzzle": {
+        "id": "ws-v1-6ba7d367ff552d20",
+        "seed": 105,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "PSNUDJY",
+          "CVFYIIE",
+          "REOLLTA",
+          "UXHVOJS",
+          "MANKEUT",
+          "BACKANR",
+          "GXDOUGH"
+        ],
+        "words": [
+          "FLOUR",
+          "DOUGH",
+          "YEAST",
+          "OVEN",
+          "CRUMB"
+        ],
+        "placements": [
+          {
+            "word": "FLOUR",
+            "row": 1,
+            "column": 2,
+            "direction": "SE"
+          },
+          {
+            "word": "DOUGH",
+            "row": 6,
+            "column": 2,
+            "direction": "E"
+          },
+          {
+            "word": "YEAST",
+            "row": 0,
+            "column": 6,
+            "direction": "S"
+          },
+          {
+            "word": "OVEN",
+            "row": 2,
+            "column": 2,
+            "direction": "SE"
+          },
+          {
+            "word": "CRUMB",
+            "row": 1,
+            "column": 0,
+            "direction": "S"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "slug": "mountain-trail",
+      "title": "Mountain Trail",
+      "description": "An alpine 7×7 hiking word search tucked with RIDGE, SUMMIT, ROCK, SLOPE, and PEAK.",
+      "puzzle": {
+        "id": "ws-v1-b3e9da695a1a228a",
+        "seed": 106,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "VLRIXKY",
+          "RKCORHW",
+          "IXWDPQW",
+          "DVVFKLG",
+          "GSUMMIT",
+          "ELKKAEP",
+          "ATEPOLS"
+        ],
+        "words": [
+          "RIDGE",
+          "SUMMIT",
+          "ROCK",
+          "SLOPE",
+          "PEAK"
+        ],
+        "placements": [
+          {
+            "word": "RIDGE",
+            "row": 1,
+            "column": 0,
+            "direction": "S"
+          },
+          {
+            "word": "SUMMIT",
+            "row": 4,
+            "column": 1,
+            "direction": "E"
+          },
+          {
+            "word": "ROCK",
+            "row": 1,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "SLOPE",
+            "row": 6,
+            "column": 6,
+            "direction": "W"
+          },
+          {
+            "word": "PEAK",
+            "row": 5,
+            "column": 6,
+            "direction": "W"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "slug": "morning-market",
+      "title": "Morning Market",
+      "description": "A fresh 7×7 produce-stand word search featuring APPLE, PEAR, PEACH, PLUM, and MELON.",
+      "puzzle": {
+        "id": "ws-v1-fa47056f26e3e768",
+        "seed": 107,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "ORYSDMZ",
+          "NHUXEEA",
+          "OCOPLUM",
+          "LADEHCI",
+          "EEYASJE",
+          "MPERNSB",
+          "ELPPAQE"
+        ],
+        "words": [
+          "APPLE",
+          "PEAR",
+          "PEACH",
+          "PLUM",
+          "MELON"
+        ],
+        "placements": [
+          {
+            "word": "APPLE",
+            "row": 6,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "PEAR",
+            "row": 2,
+            "column": 3,
+            "direction": "S"
+          },
+          {
+            "word": "PEACH",
+            "row": 5,
+            "column": 1,
+            "direction": "N"
+          },
+          {
+            "word": "PLUM",
+            "row": 2,
+            "column": 3,
+            "direction": "E"
+          },
+          {
+            "word": "MELON",
+            "row": 5,
+            "column": 0,
+            "direction": "N"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "slug": "pond-life",
+      "title": "Pond Life",
+      "description": "A calm 7×7 waterside word search hiding FROG, NEWT, REED, DUCK, and LOTUS.",
+      "puzzle": {
+        "id": "ws-v1-33397f8ed79b24ca",
+        "seed": 108,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "TFROGOB",
+          "LIKWMPB",
+          "LCXDUCK",
+          "OSVWSNZ",
+          "TYAREED",
+          "UKIWXIN",
+          "SLTUQHG"
+        ],
+        "words": [
+          "FROG",
+          "NEWT",
+          "REED",
+          "DUCK",
+          "LOTUS"
+        ],
+        "placements": [
+          {
+            "word": "FROG",
+            "row": 0,
+            "column": 1,
+            "direction": "E"
+          },
+          {
+            "word": "NEWT",
+            "row": 3,
+            "column": 5,
+            "direction": "SW"
+          },
+          {
+            "word": "REED",
+            "row": 4,
+            "column": 3,
+            "direction": "E"
+          },
+          {
+            "word": "DUCK",
+            "row": 2,
+            "column": 3,
+            "direction": "E"
+          },
+          {
+            "word": "LOTUS",
+            "row": 2,
+            "column": 0,
+            "direction": "S"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "slug": "music-room",
+      "title": "Music Room",
+      "description": "A melodic 7×7 instrument word search featuring PIANO, CELLO, DRUM, FLUTE, and HARP.",
+      "puzzle": {
+        "id": "ws-v1-bfb3752499776091",
+        "seed": 109,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "FOETULF",
+          "INJTYCJ",
+          "BATGYSF",
+          "AIDHIMQ",
+          "IPRAHUD",
+          "OLLECRS",
+          "DIWGBDF"
+        ],
+        "words": [
+          "PIANO",
+          "CELLO",
+          "DRUM",
+          "FLUTE",
+          "HARP"
+        ],
+        "placements": [
+          {
+            "word": "PIANO",
+            "row": 4,
+            "column": 1,
+            "direction": "N"
+          },
+          {
+            "word": "CELLO",
+            "row": 5,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "DRUM",
+            "row": 6,
+            "column": 5,
+            "direction": "N"
+          },
+          {
+            "word": "FLUTE",
+            "row": 0,
+            "column": 6,
+            "direction": "W"
+          },
+          {
+            "word": "HARP",
+            "row": 4,
+            "column": 4,
+            "direction": "W"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "slug": "cozy-evening",
+      "title": "Cozy Evening",
+      "description": "A fireside 7×7 comfort word search tucked with QUILT, LAMP, SOCKS, COCOA, and CHAIR.",
+      "puzzle": {
+        "id": "ws-v1-fe02a1c92932875e",
+        "seed": 110,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "QSCESTR",
+          "YCIOOMK",
+          "NRLFCMJ",
+          "DINHKOH",
+          "NALRSFA",
+          "JHTLIUQ",
+          "GCYLAMP"
+        ],
+        "words": [
+          "QUILT",
+          "LAMP",
+          "SOCKS",
+          "COCOA",
+          "CHAIR"
+        ],
+        "placements": [
+          {
+            "word": "QUILT",
+            "row": 5,
+            "column": 6,
+            "direction": "W"
+          },
+          {
+            "word": "LAMP",
+            "row": 6,
+            "column": 3,
+            "direction": "E"
+          },
+          {
+            "word": "SOCKS",
+            "row": 0,
+            "column": 4,
+            "direction": "S"
+          },
+          {
+            "word": "COCOA",
+            "row": 0,
+            "column": 2,
+            "direction": "SE"
+          },
+          {
+            "word": "CHAIR",
+            "row": 6,
+            "column": 1,
+            "direction": "N"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "slug": "desert-plants",
+      "title": "Desert Plants",
+      "description": "A sunlit 7×7 arid-garden word search featuring CACTUS, YUCCA, AGAVE, ALOE, and SOTOL.",
+      "puzzle": {
+        "id": "ws-v1-800e83d094bb868e",
+        "seed": 111,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "GEOLADT",
+          "KNYUCCA",
+          "SOTOLPB",
+          "CACTUSJ",
+          "QJWOAOT",
+          "LZVNMKF",
+          "AGAVEHI"
+        ],
+        "words": [
+          "CACTUS",
+          "YUCCA",
+          "AGAVE",
+          "ALOE",
+          "SOTOL"
+        ],
+        "placements": [
+          {
+            "word": "CACTUS",
+            "row": 3,
+            "column": 0,
+            "direction": "E"
+          },
+          {
+            "word": "YUCCA",
+            "row": 1,
+            "column": 2,
+            "direction": "E"
+          },
+          {
+            "word": "AGAVE",
+            "row": 6,
+            "column": 0,
+            "direction": "E"
+          },
+          {
+            "word": "ALOE",
+            "row": 0,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "SOTOL",
+            "row": 2,
+            "column": 0,
+            "direction": "E"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "slug": "train-journey",
+      "title": "Train Journey",
+      "description": "A scenic 7×7 railway word search hiding TRAIN, TRACK, CABIN, RAIL, and DEPOT.",
+      "puzzle": {
+        "id": "ws-v1-5faa2587113e2ce2",
+        "seed": 112,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "SJMHSTN",
+          "PHUZRUA",
+          "TKCARTY",
+          "OMIYYNS",
+          "PNNIBAC",
+          "EYUDTXS",
+          "DTWLIAR"
+        ],
+        "words": [
+          "TRAIN",
+          "TRACK",
+          "CABIN",
+          "RAIL",
+          "DEPOT"
+        ],
+        "placements": [
+          {
+            "word": "TRAIN",
+            "row": 0,
+            "column": 5,
+            "direction": "SW"
+          },
+          {
+            "word": "TRACK",
+            "row": 2,
+            "column": 5,
+            "direction": "W"
+          },
+          {
+            "word": "CABIN",
+            "row": 4,
+            "column": 6,
+            "direction": "W"
+          },
+          {
+            "word": "RAIL",
+            "row": 6,
+            "column": 6,
+            "direction": "W"
+          },
+          {
+            "word": "DEPOT",
+            "row": 6,
+            "column": 0,
+            "direction": "N"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "slug": "citrus-grove",
+      "title": "Citrus Grove",
+      "description": "A zesty 7×7 orchard word search featuring LEMON, LIME, ORANGE, POMELO, and ZEST.",
+      "puzzle": {
+        "id": "ws-v1-8d39e2ea605a04ba",
+        "seed": 113,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "FCLNEDF",
+          "XYHEQML",
+          "EHAZMIH",
+          "EAKMMOU",
+          "POMELON",
+          "EGNAROD",
+          "OTSEZTO"
+        ],
+        "words": [
+          "LEMON",
+          "LIME",
+          "ORANGE",
+          "POMELO",
+          "ZEST"
+        ],
+        "placements": [
+          {
+            "word": "LEMON",
+            "row": 0,
+            "column": 2,
+            "direction": "SE"
+          },
+          {
+            "word": "LIME",
+            "row": 1,
+            "column": 6,
+            "direction": "SW"
+          },
+          {
+            "word": "ORANGE",
+            "row": 5,
+            "column": 5,
+            "direction": "W"
+          },
+          {
+            "word": "POMELO",
+            "row": 4,
+            "column": 0,
+            "direction": "E"
+          },
+          {
+            "word": "ZEST",
+            "row": 6,
+            "column": 4,
+            "direction": "W"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "slug": "ocean-giants",
+      "title": "Ocean Giants",
+      "description": "A deep-sea 7×7 marine word search tucked with WHALE, ORCA, RAY, SHARK, and SQUID.",
+      "puzzle": {
+        "id": "ws-v1-aeb7d46ad702836e",
+        "seed": 114,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "HIMQKWS",
+          "DRAYOHZ",
+          "MWORCAM",
+          "XTPWKLU",
+          "BDZRWEQ",
+          "YKRAHSP",
+          "SQUIDWI"
+        ],
+        "words": [
+          "WHALE",
+          "ORCA",
+          "RAY",
+          "SHARK",
+          "SQUID"
+        ],
+        "placements": [
+          {
+            "word": "WHALE",
+            "row": 0,
+            "column": 5,
+            "direction": "S"
+          },
+          {
+            "word": "ORCA",
+            "row": 2,
+            "column": 2,
+            "direction": "E"
+          },
+          {
+            "word": "RAY",
+            "row": 1,
+            "column": 1,
+            "direction": "E"
+          },
+          {
+            "word": "SHARK",
+            "row": 5,
+            "column": 5,
+            "direction": "W"
+          },
+          {
+            "word": "SQUID",
+            "row": 6,
+            "column": 0,
+            "direction": "E"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "slug": "workshop-tools",
+      "title": "Workshop Tools",
+      "description": "A workbench 7×7 craft word search featuring HAMMER, SAW, DRILL, FILE, and CLAMP.",
+      "puzzle": {
+        "id": "ws-v1-9bed3a11a243355a",
+        "seed": 115,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "EAZOLSH",
+          "PLOZLAE",
+          "MEIAIWQ",
+          "AKNFRUI",
+          "LNZVDFS",
+          "CZQLJRS",
+          "VHAMMER"
+        ],
+        "words": [
+          "HAMMER",
+          "SAW",
+          "DRILL",
+          "FILE",
+          "CLAMP"
+        ],
+        "placements": [
+          {
+            "word": "HAMMER",
+            "row": 6,
+            "column": 1,
+            "direction": "E"
+          },
+          {
+            "word": "SAW",
+            "row": 0,
+            "column": 5,
+            "direction": "S"
+          },
+          {
+            "word": "DRILL",
+            "row": 4,
+            "column": 4,
+            "direction": "N"
+          },
+          {
+            "word": "FILE",
+            "row": 3,
+            "column": 3,
+            "direction": "NW"
+          },
+          {
+            "word": "CLAMP",
+            "row": 5,
+            "column": 0,
+            "direction": "N"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "country-picnic",
+      "title": "Country Picnic",
+      "description": "A meadow 7×7 lunch word search hiding BASKET, NAPKIN, JUICE, BREAD, and GRAPE.",
+      "puzzle": {
+        "id": "ws-v1-d1bec8abdf643910",
+        "seed": 116,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "JUICENZ",
+          "AUVFABH",
+          "ERRPDAG",
+          "CIKAKSR",
+          "WIEWRKA",
+          "NRVSZEP",
+          "BCKCBTE"
+        ],
+        "words": [
+          "BASKET",
+          "NAPKIN",
+          "JUICE",
+          "BREAD",
+          "GRAPE"
+        ],
+        "placements": [
+          {
+            "word": "BASKET",
+            "row": 1,
+            "column": 5,
+            "direction": "S"
+          },
+          {
+            "word": "NAPKIN",
+            "row": 0,
+            "column": 5,
+            "direction": "SW"
+          },
+          {
+            "word": "JUICE",
+            "row": 0,
+            "column": 0,
+            "direction": "E"
+          },
+          {
+            "word": "BREAD",
+            "row": 6,
+            "column": 0,
+            "direction": "NE"
+          },
+          {
+            "word": "GRAPE",
+            "row": 2,
+            "column": 6,
+            "direction": "S"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "slug": "wild-tracks",
+      "title": "Wild Tracks",
+      "description": "A woodland-trail 7×7 wildlife word search featuring FOX, DEER, OTTER, BADGER, and HARE.",
+      "puzzle": {
+        "id": "ws-v1-b3c34c8e40e305a4",
+        "seed": 117,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "RLOABTL",
+          "EBLIYXE",
+          "EOAEHRZ",
+          "DTRDAHL",
+          "FTJHGSC",
+          "MEXLKEV",
+          "WRXOFOR"
+        ],
+        "words": [
+          "FOX",
+          "DEER",
+          "OTTER",
+          "BADGER",
+          "HARE"
+        ],
+        "placements": [
+          {
+            "word": "FOX",
+            "row": 6,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "DEER",
+            "row": 3,
+            "column": 0,
+            "direction": "N"
+          },
+          {
+            "word": "OTTER",
+            "row": 2,
+            "column": 1,
+            "direction": "S"
+          },
+          {
+            "word": "BADGER",
+            "row": 1,
+            "column": 1,
+            "direction": "SE"
+          },
+          {
+            "word": "HARE",
+            "row": 4,
+            "column": 3,
+            "direction": "NE"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "slug": "studio-colors",
+      "title": "Studio Colors",
+      "description": "A painter-palette 7×7 color word search tucked with INDIGO, OCHRE, TEAL, CORAL, and MAUVE.",
+      "puzzle": {
+        "id": "ws-v1-9c9efa8dad35781d",
+        "seed": 118,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "NLDQCIB",
+          "AASMOFE",
+          "JEKIRJV",
+          "XTGFAFU",
+          "IBJFLWA",
+          "ERHCOFM",
+          "RINDIGO"
+        ],
+        "words": [
+          "INDIGO",
+          "OCHRE",
+          "TEAL",
+          "CORAL",
+          "MAUVE"
+        ],
+        "placements": [
+          {
+            "word": "INDIGO",
+            "row": 6,
+            "column": 1,
+            "direction": "E"
+          },
+          {
+            "word": "OCHRE",
+            "row": 5,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "TEAL",
+            "row": 3,
+            "column": 1,
+            "direction": "N"
+          },
+          {
+            "word": "CORAL",
+            "row": 0,
+            "column": 4,
+            "direction": "S"
+          },
+          {
+            "word": "MAUVE",
+            "row": 5,
+            "column": 6,
+            "direction": "N"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "evening-tea",
+      "title": "Evening Tea",
+      "description": "A soothing 7×7 teatime word search featuring KETTLE, STEEP, CUP, HONEY, and LEAVES.",
+      "puzzle": {
+        "id": "ws-v1-3bf4aae7adaf162f",
+        "seed": 119,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "CEFUITC",
+          "YENOHAZ",
+          "ZPPEETS",
+          "ELTTEKZ",
+          "PUCDECT",
+          "YPLAGIZ",
+          "LEAVESE"
+        ],
+        "words": [
+          "KETTLE",
+          "STEEP",
+          "CUP",
+          "HONEY",
+          "LEAVES"
+        ],
+        "placements": [
+          {
+            "word": "KETTLE",
+            "row": 3,
+            "column": 5,
+            "direction": "W"
+          },
+          {
+            "word": "STEEP",
+            "row": 2,
+            "column": 6,
+            "direction": "W"
+          },
+          {
+            "word": "CUP",
+            "row": 4,
+            "column": 2,
+            "direction": "W"
+          },
+          {
+            "word": "HONEY",
+            "row": 1,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "LEAVES",
+            "row": 6,
+            "column": 0,
+            "direction": "E"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "slug": "museum-visit",
+      "title": "Museum Visit",
+      "description": "A gallery 7×7 exhibit word search hiding FOSSIL, RELIC, STATUE, FRAME, and MURAL.",
+      "puzzle": {
+        "id": "ws-v1-6f901fe7d9e78f88",
+        "seed": 120,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "MIPRNMD",
+          "LSTATUE",
+          "LIWTCRF",
+          "KLSIQAR",
+          "UFLSXLA",
+          "WEZSOUM",
+          "RCTEJFE"
+        ],
+        "words": [
+          "FOSSIL",
+          "RELIC",
+          "STATUE",
+          "FRAME",
+          "MURAL"
+        ],
+        "placements": [
+          {
+            "word": "FOSSIL",
+            "row": 6,
+            "column": 5,
+            "direction": "NW"
+          },
+          {
+            "word": "RELIC",
+            "row": 6,
+            "column": 0,
+            "direction": "NE"
+          },
+          {
+            "word": "STATUE",
+            "row": 1,
+            "column": 1,
+            "direction": "E"
+          },
+          {
+            "word": "FRAME",
+            "row": 2,
+            "column": 6,
+            "direction": "S"
+          },
+          {
+            "word": "MURAL",
+            "row": 0,
+            "column": 5,
+            "direction": "S"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "slug": "riverbank",
+      "title": "Riverbank",
+      "description": "A meandering 7×7 streamside word search featuring PEBBLE, EDDY, BANK, CANOE, and SEDGE.",
+      "puzzle": {
+        "id": "ws-v1-8803fd758ae87cae",
+        "seed": 121,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "JOPZWAA",
+          "NLEDDYC",
+          "LUBUWAR",
+          "MCBLNKK",
+          "PELODZP",
+          "ZUEBANK",
+          "KUSEDGE"
+        ],
+        "words": [
+          "PEBBLE",
+          "EDDY",
+          "BANK",
+          "CANOE",
+          "SEDGE"
+        ],
+        "placements": [
+          {
+            "word": "PEBBLE",
+            "row": 0,
+            "column": 2,
+            "direction": "S"
+          },
+          {
+            "word": "EDDY",
+            "row": 1,
+            "column": 2,
+            "direction": "E"
+          },
+          {
+            "word": "BANK",
+            "row": 5,
+            "column": 3,
+            "direction": "E"
+          },
+          {
+            "word": "CANOE",
+            "row": 1,
+            "column": 6,
+            "direction": "SW"
+          },
+          {
+            "word": "SEDGE",
+            "row": 6,
+            "column": 2,
+            "direction": "E"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "slug": "weekend-crafts",
+      "title": "Weekend Crafts",
+      "description": "A tabletop 7×7 maker word search tucked with FELT, THREAD, BEADS, PAPER, and GLUE.",
+      "puzzle": {
+        "id": "ws-v1-36bafc6de6c83d30",
+        "seed": 122,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "AEULGED",
+          "SDAEBNA",
+          "CHFRUBE",
+          "BLOENBR",
+          "CAKPLYH",
+          "ERZARTT",
+          "LPNPJBG"
+        ],
+        "words": [
+          "FELT",
+          "THREAD",
+          "BEADS",
+          "PAPER",
+          "GLUE"
+        ],
+        "placements": [
+          {
+            "word": "FELT",
+            "row": 2,
+            "column": 2,
+            "direction": "SE"
+          },
+          {
+            "word": "THREAD",
+            "row": 5,
+            "column": 6,
+            "direction": "N"
+          },
+          {
+            "word": "BEADS",
+            "row": 1,
+            "column": 4,
+            "direction": "W"
+          },
+          {
+            "word": "PAPER",
+            "row": 6,
+            "column": 3,
+            "direction": "N"
+          },
+          {
+            "word": "GLUE",
+            "row": 0,
+            "column": 4,
+            "direction": "W"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "slug": "sunny-orchard",
+      "title": "Sunny Orchard",
+      "description": "A sunlit 7×7 fruit-tree word search featuring CHERRY, APRICOT, FIG, OLIVE, and GUAVA.",
+      "puzzle": {
+        "id": "ws-v1-5c7a1dade46c9997",
+        "seed": 123,
+        "generatorVersion": 1,
+        "rows": 7,
+        "columns": 7,
+        "allowedDirections": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "grid": [
+          "APRICOT",
+          "KFEMJCX",
+          "GFVFJHU",
+          "UVIQZEN",
+          "ANLGQRY",
+          "VYOOKRM",
+          "ACCIPYO"
+        ],
+        "words": [
+          "CHERRY",
+          "APRICOT",
+          "FIG",
+          "OLIVE",
+          "GUAVA"
+        ],
+        "placements": [
+          {
+            "word": "CHERRY",
+            "row": 1,
+            "column": 5,
+            "direction": "S"
+          },
+          {
+            "word": "APRICOT",
+            "row": 0,
+            "column": 0,
+            "direction": "E"
+          },
+          {
+            "word": "FIG",
+            "row": 2,
+            "column": 1,
+            "direction": "SE"
+          },
+          {
+            "word": "OLIVE",
+            "row": 5,
+            "column": 2,
+            "direction": "N"
+          },
+          {
+            "word": "GUAVA",
+            "row": 2,
+            "column": 0,
+            "direction": "S"
+          }
+        ]
+      }
+    }
+  ]
+}
