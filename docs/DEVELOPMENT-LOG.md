@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-01 · Deterministic word search generation
+
+- Scoped PR-006 in `02c3c4f`. The first bridge job `e8ec74d8bb2b4011b33e68cd53aa99e2` and its safe retry `0de477682ad147b2a35af6bc578649b8` both timed out without changes. Codex authored the contract tests and observed the expected missing-module failure before delegating the production file alone.
+- Antigravity completed the narrowed task in job `c51d6d60947547aba6460e03918ef6ff`. A temporary bridge instance used the CLI's lower reasoning setting and the original sandbox and tool permissions. The installed bridge was left intact. Antigravity did not run shell commands.
+- Codex reviewed the full source and file scope, pinned the version 1 fixture, and reran the engine and independent suites. All 22 checks passed. The independent generator corpus repeated and validated 256 inputs across four direction sets. A desktop Node smoke benchmark generated all 64 ordinary and all 64 short-word maximum-grid fixtures. All 64 infeasible fixtures terminated without returning a puzzle. The longest observed call in that run rounded to 3 ms. This is desktop evidence. Browser and mobile limits require separate tests.
+
 ## 2026-12-01 · Live onboarding and validator
 
 - Committed the approved design and scoped plan on `main` at `dfcc73e`. Enabled live onboarding on the installed bridge and restarted its server. The local MCP client got a correct, read-only result from project probe `84638395227247e2978032d04d614512` and confirmed its checkout stayed clean.

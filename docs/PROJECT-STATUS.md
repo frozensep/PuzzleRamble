@@ -20,6 +20,6 @@ If direct project delegation stays unavailable, use the same task ID in a shared
 
 The owner confirmed this directory and approved the [written requirements and architecture](superpowers/specs/2026-11-30-static-first-design.md) on 2026-12-01. Live onboarding was enabled after validation and a project probe passed against baseline `dfcc73e`. This chat's original MCP transport closed when the bridge restarted. A local MCP client used the same bridge for project delegation and corrections.
 
-The first slice is in development. PR-005, the independent validator, is integrated after a correction and independent testing. The seeded generator is next. Browser gameplay, PDF output, and mobile device signoff are later first-slice gates. See the [development log](DEVELOPMENT-LOG.md) for review evidence.
+The first slice is in development. The independent validator (PR-005) and deterministic generator (PR-006) are integrated. Gameplay and the prebuilt landing page come next. PDF output and mobile device signoff remain first-slice gates. See the [development log](DEVELOPMENT-LOG.md) for review evidence.
 
 The Superpowers plugin checkout under the local Codex plugin staging tree contains writing-plans, test-driven-development, systematic-debugging, verification-before-completion, and code review skills. Design review used the standalone brainstorming workflow. The first-slice plan uses writing-plans.

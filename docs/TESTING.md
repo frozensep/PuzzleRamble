@@ -1,14 +1,14 @@
 # Verification
 
-## Word search validator
+## Word search engine
 
 Use Node 24 and built-in TypeScript stripping. Run from the project root.
 
 ```powershell
-rtk proxy node --test packages/puzzle-engine/test/validate.test.mts
+rtk proxy node --test packages/puzzle-engine/test/generate.test.mts packages/puzzle-engine/test/validate.test.mts
 ```
 
-The validator fixtures cover correct placements across all directions, overlap, ambiguity, malformed inputs, and reversed palindrome paths. Codex also verifies independently generated cases before integration.
+The validator fixtures cover placements in all directions, overlap, ambiguity, malformed inputs, and reversed palindrome paths. Generator tests pin a version 1 puzzle, verify deterministic output at seed boundaries, and distinguish invalid inputs from exhausted placement. Codex also verifies independent cases before integration.
 
 ## First slice release checks
 
