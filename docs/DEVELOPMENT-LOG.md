@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-01 · Custom word search packs
+
+- The owner approved one word list per puzzle. Visitors can create two or three puzzles, preview them and choose Letter or A4, three print sizes and optional answers. Word lists stay in browser memory.
+- Antigravity supplied the renderer and browser changes in jobs `cb2ad374c0284cfdad227adc90a99f85` and `4d033a414cac4e77835038ec7fb739ec`. The renderer job record stayed in running state after its process exited. The browser job reached its time limit. Codex reviewed the scoped file snapshots and added the two targeted renderer regression tests. Antigravity correction `6f9b0026b52f4d3f95f498ecb07f0520` passed and fixed CSS rules that exposed inactive controls.
+- Codex verified 54 automated tests and independently extracted grids, page numbering, dimensions and answer paths from 25 browser-generated PDFs. Playwright covered Chromium and WebKit at 320 CSS pixels as well as keyboard controls, invalid lists, cancellation, stale worker messages, Blob cleanup, and privacy. On a Samsung A53, a three-puzzle fixture with 11×11 grids and eight words each took about 265 ms to preview and 894 ms to prepare as an A4 large-print PDF when activated programmatically in Chrome. Physical iPhone Safari Save and Open remain to be checked for this feature.
+
 ## 2026-12-01 · First Woodland word search pack
 
 - Antigravity implemented the pack renderer in job `49e9ec8064104abba8e5cb2edff6f9c8` and the static release in job `4c374b444cd945948d1e6373f0c6281e`. Codex requested correction `681ae0359422417295337c05db2e2947` to pin the edition to three puzzle IDs in a fixed order as the catalog grows.

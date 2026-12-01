@@ -237,3 +237,34 @@ test('rejects a pack containing an invalid puzzle with invalid-puzzle', async ()
       error instanceof WordSearchPdfError && error.code === 'invalid-puzzle',
   );
 });
+
+
+test('omits answer pages from a custom pack when requested', async () => {
+  for (const count of [2, 3]) {
+    const bytes = await renderWordSearchPackPdf(createPackItems(count), {
+      title: 'Custom Pack',
+      paper: 'letter',
+      profile: 'standard',
+      fontBytes: FONT_BYTES,
+      includeAnswers: false,
+    });
+    const doc = await PDFDocument.load(bytes);
+    assert.equal(doc.getPageCount(), count);
+    assert.equal(doc.getSubject(), 'Word Search Puzzle Pack');
+  }
+});
+
+test('rejects a non-boolean includeAnswers option', async () => {
+  const items = createPackItems(2);
+  const options = {
+    title: 'Custom Pack',
+    paper: 'letter' as const,
+    profile: 'standard' as const,
+    fontBytes: FONT_BYTES,
+    includeAnswers: 'false' as unknown as boolean,
+  };
+  const invalidOptions = (error: unknown) =>
+    error instanceof WordSearchPdfError && error.code === 'invalid-options';
+  await assert.rejects(() => renderWordSearchPackPdf(items, options), invalidOptions);
+  await assert.rejects(() => renderWordSearchPdf(items[0].puzzle, options), invalidOptions);
+});
