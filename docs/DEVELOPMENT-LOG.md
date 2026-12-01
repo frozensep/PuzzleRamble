@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · Prepared Woodland downloads
+
+- Antigravity added the static endpoints, studio build helper, and printables links in job `97856d2f5f9d45788a650f9dade4beb9`. In review correction `ace8a345a4a24cc3af04179a05390674` it pinned the approved font filename and removed an unused helper.
+- Codex built all six files, confirmed browser retrieval and a download click with JavaScript disabled, and independently checked the embedded font, page geometry, matching grid, and all five answer paths in each built PDF.
+
 ## 2026-12-01 · Shared print renderer
 
 - Scoped PR-008 and added Adobe Source Sans 3 Regular from the [upstream 3.052R release](https://github.com/adobe-fonts/source-sans/releases/tag/3.052R), with its SIL Open Font License. Antigravity implemented the browser-compatible PDF renderer and tests in job `735924143f334e02891e453135dee559`. Codex generated and reviewed the npm lockfile.

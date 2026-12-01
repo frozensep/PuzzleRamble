@@ -1,5 +1,6 @@
 ---
 import { revealSolution } from '../../../../../packages/puzzle-engine/src/word-search/gameplay.ts';
+import { WOODLAND_PRINT_GROUPS } from '../../../../../tools/studio/woodland-print.ts';
 import { WOODLAND_PUZZLE } from '../../content/woodland';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
@@ -140,6 +141,37 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
             </ul>
           </section>
         </aside>
+      </section>
+
+      <section class="card printables" aria-labelledby="ws-printables-heading">
+        <h2 id="ws-printables-heading">Printables</h2>
+        <p class="printables-note">
+          Download a ready-to-print PDF for this puzzle. Each file includes the puzzle on page 1 and
+          the answer sheet on page 2.
+        </p>
+        <div class="printables-groups">
+          {
+            WOODLAND_PRINT_GROUPS.map((group) => (
+              <div class="printables-group">
+                <h3>{group.paperLabel}</h3>
+                <ul class="printables-list">
+                  {group.variants.map((item) => (
+                    <li>
+                      <a
+                        class="printables-link"
+                        href={item.href}
+                        download={item.filename}
+                        aria-label={`${item.profileLabel}, ${group.paperLabel} PDF (puzzle on page 1, answer sheet on page 2)`}
+                      >
+                        {item.profileLabel} (PDF)
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
       </section>
     </main>
 
@@ -445,6 +477,64 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
         gap: 0.45rem;
       }
 
+      .printables {
+        margin-top: 1.25rem;
+      }
+
+      .printables-note {
+        margin: 0 0 0.9rem;
+        color: var(--ink-muted);
+        font-size: 0.92rem;
+      }
+
+      .printables-groups {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+      }
+
+      .printables-group h3 {
+        margin: 0 0 0.5rem;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 1rem;
+        color: var(--ink-primary);
+      }
+
+      .printables-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .printables-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        background: var(--bg-cell);
+        color: var(--ink-primary);
+        border: 1.5px solid var(--border-strong);
+        border-radius: 0.375rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .printables-link:hover {
+          background: var(--accent-moss-soft);
+          border-color: var(--accent-moss);
+        }
+      }
+
+      .printables-link:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
       @media (min-width: 768px) {
         .page {
           padding: 2rem 1.5rem 3rem;
@@ -453,6 +543,11 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
         .workspace {
           grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.9fr);
           gap: 1.5rem;
+        }
+
+        .printables-groups {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.25rem;
         }
 
         .board-panel {

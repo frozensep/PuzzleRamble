@@ -14,7 +14,7 @@
 | PR-007B | Build the interactive Astro landing page | First delivery | Antigravity | PR-007A | DONE | Static build, keyboard, mouse, touch emulation, and local persistence verified |
 | PR-008 | Produce matching puzzle and answer sheet PDFs | First delivery | Antigravity | PR-006 and PR-007A | DONE | All six print combinations and answer strokes independently verified |
 | PR-009 | Connect browser-generated downloads and vetted publication | First delivery | Antigravity | PR-007B and PR-008 | IMPLEMENTING | Prepared downloads, custom worker and physical mobile evidence |
-| PR-009A | Build six prepared Woodland downloads | First delivery | Antigravity | PR-007B and PR-008 | READY | [Exact build and page scope](superpowers/plans/2026-12-01-word-search.md#pr-009a--prepared-woodland-downloads) |
-| PR-009B | Connect browser-generated custom puzzles and downloads | First delivery | Antigravity | PR-009A | BACKLOG | Worker, privacy, cancellation, and save/open checks |
+| PR-009A | Build six prepared Woodland downloads | First delivery | Antigravity | PR-007B and PR-008 | DONE | Verified six static download responses and PDF parity |
+| PR-009B | Connect browser-generated custom puzzles and downloads | First delivery | Antigravity | PR-009A | READY | [Worker, privacy, cancellation, and save/open scope](superpowers/plans/2026-12-01-word-search.md#pr-009b--private-browser-generation-and-pdf) |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.

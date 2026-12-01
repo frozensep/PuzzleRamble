@@ -64,11 +64,19 @@ Custom inputs stay on-device. Public output works while the owner’s PC is offl
 - **Page:** Add one concise Printables section with two paper groups, three accessible download links per group, and clear note that page two is the answer sheet. Navigation and downloaded PDFs work with JavaScript disabled.
 - **Verification:** Inspect physical PDF geometry and answer paths, direct links and response headers on the preview, and unchanged game interaction.
 
+## PR-009B · Private browser generation and PDF
+
+- **Scope:** Add `apps/site/src/components/CustomWordSearch.astro`, `apps/site/src/scripts/custom-word-search.ts`, and `apps/site/src/scripts/custom-word-search.worker.ts`; modify `apps/site/src/pages/play/word-search.astro` to include the component outside the published gameplay panel. No dependencies or engine edits. This slice provides a custom preview. Full customizable gameplay remains in the word search platform plan.
+- **Inputs:** Provide title, comma/newline separated words, seed, grid size and print format. Default to seed 42 and a 7×7 grid, with a small fixed choice of 7, 9, and 11. Support 1–8 words at this UI milestone, validated by the shared generator. Use printable ASCII title, existing paper and profile enums, and full compass directions. Provide errors in a live status. Use labelled controls at minimum 16 px and no hidden overflow or zoom restrictions. Keep the form hidden until JS can initialize so submissions cannot send user inputs.
+- **Generate:** On the first action create a same-origin module worker via `new Worker(new URL('./custom-word-search.worker.ts', import.meta.url), {type:'module'})`. Pass only structured data to it, and call `generateWordSearch`. Render letters and word list from the generated puzzle using DOM text, without HTML injection. A regenerated puzzle invalidates a prior download. Input editing invalidates stale results or tells the player to regenerate. No network request includes any custom data. No local persistence of custom input.
+- **PDF:** In the worker lazy-import the renderer only when asked to prepare a PDF. Fetch the local versioned font asset inside the worker via a Vite-compatible URL import. Return bytes via transferable ArrayBuffer. On the page create a PDF Blob and show separate Save PDF and Open PDF links after preparation, so each action has a user gesture. Revoke object URLs on replacement/invalidation and cleanup. Use the exact generated puzzle, with answer page two. Make print fit and worker failures readable.
+- **Cancellation:** Keep a cancellation action during both operations. Terminate worker on cancel or at a bounded deadline and ignore stale responses. Recreate on demand. Maintain a reliable idle state after errors. No worker, PDF library, or font download on the landing page until the relevant action. Keep the published board, links and saved progress unchanged.
+- **Verification:** Browser tests cover worker generation and cancel, repeatability with fixed seed, custom submission remaining on device, exported grid and answer matching preview, fit errors, and Save/Open link state across surface changes. Physical device evidence is tracked in PR-009C.
+
 ## Later tasks and acceptance gates
 
 | Task | Dependency | Deliverable and verification |
 | --- | --- | --- |
-| PR-009B | PR-009A | Connect custom generation and PDF worker, browser save/open UI, and verify limits and cancellation, matching artifacts, and bundle privacy. |
 | PR-009C | PR-009A and PR-009B | Verify the complete flow on desktop plus physical Android Chrome and iOS Safari. |
 
 Expand each later milestone into a reviewed file-scoped brief before assignment. The MVP expansion, daily schedule, and private AI studio have separate planning gates after the slice.
