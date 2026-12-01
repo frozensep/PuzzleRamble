@@ -167,7 +167,7 @@ function resolveApprovedFontPath(): string {
   }
 }
 
-function loadApprovedFontBytes(): Uint8Array {
+export function loadApprovedFontBytes(): Uint8Array {
   if (cachedFontBytes !== null) {
     return cachedFontBytes;
   }

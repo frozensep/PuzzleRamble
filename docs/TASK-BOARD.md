@@ -21,8 +21,10 @@
 | PR-011 | Expand the catalog and add large-print browsing | Word search platform | Antigravity | PR-010 | DONE | Verified 36 PDF links and 24 reused large-print links |
 | PR-012 | Build the daily word search schedule and playable page | Word search platform | Antigravity | PR-011 | DONE | Six-playable-day pilot, New York rollover, and independent browser checks passed |
 | PR-013 | Prepare 30 days of launch-ready daily puzzles | Word search platform | Antigravity and Codex | PR-012 | DONE | 30 consecutive dates and 120 new answer paths verified |
-| PR-014 | Publish the first multi-puzzle Woodland pack locally | Puzzle packs | Antigravity and Codex | PR-013 | IMPLEMENTING | [Renderer and static release](superpowers/plans/2026-12-01-woodland-pack.md) |
+| PR-014 | Publish the first multi-puzzle Woodland pack locally | Puzzle packs | Antigravity and Codex | PR-013 | DONE | [Renderer and static release](superpowers/plans/2026-12-01-woodland-pack.md) |
 | PR-014A | Render a pack with a combined answer section | Puzzle packs | Antigravity | PR-013 | DONE | 52 tests passed and sample page order and numbering verified |
-| PR-014B | Add six prepared Woodland pack downloads | Puzzle packs | Antigravity | PR-014A | READY | Static route, page and collection link |
+| PR-014B | Add six prepared Woodland pack downloads | Puzzle packs | Antigravity | PR-014A | DONE | Six prebuilt downloads and static landing page verified |
+
+| PR-015 | Scope browser-customizable word search packs | Puzzle packs | Antigravity and Codex | PR-014 | BACKLOG | Define batch limits, print options and browser verification |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.

@@ -20,4 +20,6 @@ The [Garden Printable Collection](http://127.0.0.1:4327/printables/garden/) adds
 
 The [Daily Word Search](http://127.0.0.1:4327/daily/word-search/) has 30 puzzles scheduled from December 1–30, 2026. It updates on New York time and offers the latest scheduled puzzle after December 30.
 
+The [Woodland Word Search Pack](http://127.0.0.1:4327/printables/woodland-pack/) combines three puzzles and their answer sheets in one six-page PDF. Choose US Letter or A4 in standard, large, or extra-large print.
+
 Start with the [project status](docs/PROJECT-STATUS.md), [task board](docs/TASK-BOARD.md), and [approved requirements and architecture](docs/superpowers/specs/2026-11-30-static-first-design.md). [Agent instructions](AGENTS.md) describe supervision and handoff. See [testing](docs/TESTING.md) for commands and evidence requirements.

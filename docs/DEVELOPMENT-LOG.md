@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · First Woodland word search pack
+
+- Antigravity implemented the pack renderer in job `49e9ec8064104abba8e5cb2edff6f9c8` and the static release in job `4c374b444cd945948d1e6373f0c6281e`. Codex requested correction `681ae0359422417295337c05db2e2947` to pin the edition to three puzzle IDs in a fixed order as the catalog grows.
+- Codex independently checked all six build-generated PDFs across US Letter and A4 and all three print sizes. All 36 page numbers and 90 answer strokes matched. Each pack puts the puzzles first and lists their answers in the same order. The integrated static build and all 52 automated tests passed. Chrome verified all download links, a download click, keyboard navigation and a 320-pixel layout with JavaScript disabled.
+
 ## 2026-12-01 · Woodland pack renderer
 
 - Antigravity added continuous print numbering and shared pack assembly in `49e9ec8064104abba8e5cb2edff6f9c8`. Codex verified 52 automated checks and independently extracted 36 correctly numbered pages and 90 matching answer strokes across six pack samples.
