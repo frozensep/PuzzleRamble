@@ -17,6 +17,6 @@
 | PR-009A | Build six prepared Woodland downloads | First delivery | Antigravity | PR-007B and PR-008 | DONE | Verified six static download responses and PDF parity |
 | PR-009B | Connect browser-generated custom puzzles and downloads | First delivery | Antigravity | PR-009A | DONE | Chrome/WebKit generation and PDF parity, cancellation, fit errors and privacy verified |
 | PR-009C | Verify the complete flow on physical devices | First delivery | Codex | PR-009A and PR-009B | DONE | Codex verified Android Chrome on Samsung and Redmi. Owner reported physical iPhone Safari pass |
-| PR-010 | Build a reusable content manifest and first printable collection | Next milestone | Antigravity | PR-004 | BACKLOG | Proposed scope for the word search platform |
+| PR-010 | Build a reusable content manifest and first printable collection | Next milestone | Antigravity | PR-004 | READY | [Catalog, collection, and build verification](superpowers/plans/2026-12-01-woodland-collection.md) |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.
