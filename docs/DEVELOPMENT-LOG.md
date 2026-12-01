@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · Physical Android follow-up
+
+- On the USB-connected Samsung Galaxy A53, Android 16 and Chrome 158, Codex verified touch selection, solution reveal, custom preview, and generation of valid PDF bytes on the device.
+- The Save PDF action started a download that Chrome reported as cancelled under automation. The Open PDF action opened a target that closed before Codex could verify the viewer. Native save or open remains unverified. Codex removed the temporary USB port mappings. Physical iOS Safari verification is also outstanding.
+
 ## 2026-12-01 · Prepared Woodland downloads
 
 - Antigravity added the static endpoints, studio build helper, and printables links in job `97856d2f5f9d45788a650f9dade4beb9`. In review correction `ace8a345a4a24cc3af04179a05390674` it pinned the approved font filename and removed an unused helper.

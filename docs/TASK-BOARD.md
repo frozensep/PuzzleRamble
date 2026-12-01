@@ -16,6 +16,6 @@
 | PR-009 | Connect browser-generated downloads and vetted publication | First delivery | Antigravity | PR-007B and PR-008 | TESTING | Prepared PDFs and custom worker verified in desktop browsers. Physical evidence outstanding |
 | PR-009A | Build six prepared Woodland downloads | First delivery | Antigravity | PR-007B and PR-008 | DONE | Verified six static download responses and PDF parity |
 | PR-009B | Connect browser-generated custom puzzles and downloads | First delivery | Antigravity | PR-009A | DONE | Chrome/WebKit generation and PDF parity, cancellation, fit errors and privacy verified |
-| PR-009C | Verify the complete flow on physical devices | First delivery | Codex | PR-009A and PR-009B | TESTING | Android Chrome page load verified. Full interaction needs an awake device. No physical iOS evidence yet |
+| PR-009C | Verify the complete flow on physical devices | First delivery | Codex | PR-009A and PR-009B | TESTING | Android touch, reveal, custom preview and PDF generation passed. Native save/open and physical iOS Safari remain unverified |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.
