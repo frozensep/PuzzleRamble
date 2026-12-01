@@ -1,0 +1,23 @@
+# PuzzleRamble project status
+
+## Phase 0 · Audit and product design
+
+The supplied project directory was empty, including hidden entries, before these records were created. Git found no repository or branch. There were no project source files, tests, dependencies, configuration, or local instructions to review. The calculator files in the parent directory belong to a separate project. No application tests could run against this baseline.
+
+The product owner's handover remains the requirements source. The intended product is a free puzzle and activity site with accessible online play, printable downloads, custom puzzles, daily challenges, and word search packs. The first delivery is one complete word search experience with a matching printable and answer sheet. PuzzleRamble is a working name.
+
+The market validation workbook was not located in the project, the Antigravity parent tree, or the usual user Desktop, Documents, and Downloads folders. Search figures in the handover remain historical third-party estimates.
+
+## Antigravity coordination
+
+The Codex MCP bridge reports Antigravity CLI 1.5.20 with live-project onboarding disabled. Previous bridge verification recorded read-only delegation, isolated edits, diff inspection, a failed independent test, a correction, and a passing test. The existing older validation checkout contains the verification edit. A fresh clone from the designated validation source failed because that source path is absent.
+
+Read-only job `6953fc505a01472598645bf43f106ec8` passed in clean validation workspace `9f67bf715b544867a35152ec61775852`. Codex independently matched the returned marker against the file and confirmed the checkout remained clean at the same commit. This verifies the current connection in the validation workspace. Live PuzzleRamble delegation is pending.
+
+For approved live work, Codex records the task and acceptance criteria in TASK-BOARD.md, delegates to Antigravity in a managed clone at the committed baseline, and records the workspace and job IDs on the task. Antigravity supplies its report through the bridge. Codex inspects tracked and untracked changes, runs independent tests, and returns specific corrections when needed. Integration requires verified changes and a clean live checkout at the expected baseline.
+
+If direct project delegation stays unavailable, use the same task ID in a shared repository handoff. Codex writes the scoped task, Antigravity records its changes and test evidence, and Codex records the review and disposition. The task board remains authoritative. A written handoff does not establish delivery to Antigravity.
+
+The owner confirmed this directory and approved the [written requirements and architecture](superpowers/specs/2026-11-30-static-first-design.md) on 2026-12-01. The [first-slice implementation plan](superpowers/plans/2026-12-01-word-search.md) starts with an independently testable validator. Live onboarding still requires an enabled bridge and committed Git source.
+
+The Superpowers plugin checkout under the local Codex plugin staging tree contains writing-plans, test-driven-development, systematic-debugging, verification-before-completion, and code review skills. Design review used the standalone brainstorming workflow. The first-slice plan uses writing-plans.
