@@ -33,12 +33,19 @@ Custom inputs stay on-device. Public output works while the owner’s PC is offl
 - [ ] Run `node --test packages/puzzle-engine/test/*.test.mts` in the supervisor-selected runtime. Review returned puzzles with the existing validator and verify termination on tightly constrained fixtures.
 - [ ] Codex reviews the full changed-file scope and commits passing output. Preserve the generator version and fixtures together.
 
+## PR-007A · Pure word selection and solution geometry
+
+- **Scope:** Add `packages/puzzle-engine/src/word-search/gameplay.ts` and `packages/puzzle-engine/test/gameplay.test.mts`. Existing engine files are read-only.
+- Export `Cell` with readonly zero-based `row` and `column`, and `selectWord(puzzle: Puzzle, found: readonly string[], start: Cell, end: Cell)`. Return `{ status: 'found' | 'already-found' | 'miss', found: readonly string[], complete: boolean }`. Match endpoints of a verified placement in either order. Ignore hits that trace only part of a word or form a different path. Invalid endpoints miss. Use immutability and puzzle word order for new found lists. Treat found as possibly stale and count only distinct words actually in the puzzle.
+- Export `revealSolution(puzzle: Puzzle): { word: string; cells: Cell[] }[]`. Return paths in puzzle word order, in the declared placement direction. Return fresh geometry and never modify playback state. The input puzzle has already passed independent validation.
+- Test crossing words, reverse selection, diagonal and vertical geometry, partial and out-of-bounds selection, stale progress, idempotent replay, completion, and reveal. Run the full engine tests independently.
+
 ## Later tasks and acceptance gates
 
 | Task | Dependency | Deliverable and verification |
 | --- | --- | --- |
-| PR-007 | PR-006 | Add pure gameplay selection and reveal logic and the Astro landing page with vetted fixture, pointer and keyboard control, status announcements, local progress, and meaningful HTML before hydration. Verify built HTML and interaction. |
+| PR-007B | PR-007A | Add the Astro landing page with vetted fixture, pointer and keyboard control, status announcements, local progress, and meaningful HTML before hydration. Verify built HTML and interaction. |
 | PR-008 | PR-006 | Build shared vector PDF rendering and print geometry for six paper/type combinations. Test all layouts, embedded font, bounds, and matching answer coordinates. |
-| PR-009 | PR-007 and PR-008 | Connect the generation and PDF worker, browser save/open UI, and minimal studio publication command. Verify limits and cancellation, matching artifacts, bundle privacy, and the complete flow on desktop plus physical Android Chrome and iOS Safari. |
+| PR-009 | PR-007B and PR-008 | Connect the generation and PDF worker, browser save/open UI, and minimal studio publication command. Verify limits and cancellation, matching artifacts, bundle privacy, and the complete flow on desktop plus physical Android Chrome and iOS Safari. |
 
 Expand each later milestone into a reviewed file-scoped brief before assignment. The MVP expansion, daily schedule, and private AI studio have separate planning gates after the slice.
