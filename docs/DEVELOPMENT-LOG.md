@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · Daily word search pilot
+
+- Antigravity built the six dated pages, static archive, New York date selector, and shared gameplay board in `dce57bbd266c4c58b8d87e5e9104e209`. In correction `e51765bbac05400e84290a0e254b1259` it suppressed identical screen-reader announcements and labeled only an exact match as the current date.
+- Codex verified the six date tests and compared 1,728 independent five-minute samples across both 2026 DST transitions. Browser checks verified midnight rollover with a clock set outside New York, upcoming and latest states, archive links without JavaScript, distinct saved progress, and touch selection in WebKit emulation. Codex visually inspected the narrow daily board.
+
 ## 2026-12-01 · Garden and large-print collections
 
 - Antigravity added three vetted Garden fixtures, a shared static printables template, and the dedicated large-print page in job `719551e5b4fd4fb7b5cd083ab6a13849`. Both catalogs use the same engine and print renderer. Existing Woodland URLs remain available.

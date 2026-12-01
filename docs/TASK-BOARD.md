@@ -19,6 +19,7 @@
 | PR-009C | Verify the complete flow on physical devices | First delivery | Codex | PR-009A and PR-009B | DONE | Codex verified Android Chrome on Samsung and Redmi. Owner reported physical iPhone Safari pass |
 | PR-010 | Build a reusable content manifest and first printable collection | Word search platform | Antigravity | PR-004 | DONE | Three verified puzzles, 18 tested PDFs and a static collection page |
 | PR-011 | Expand the catalog and add large-print browsing | Word search platform | Antigravity | PR-010 | DONE | Verified 36 PDF links and 24 reused large-print links |
-| PR-012 | Build the daily word search schedule and playable page | Word search platform | Antigravity | PR-011 | READY | [Six-day pilot and verification](superpowers/plans/2026-12-01-daily-word-search.md) |
+| PR-012 | Build the daily word search schedule and playable page | Word search platform | Antigravity | PR-011 | DONE | Six-playable-day pilot, New York rollover, and independent browser checks passed |
+| PR-013 | Prepare 30 days of launch-ready daily puzzles | Word search platform | Antigravity and Codex | PR-012 | BACKLOG | Generate and review additional puzzles and extend the validated schedule |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.

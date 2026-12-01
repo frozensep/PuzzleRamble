@@ -1,14 +1,13 @@
 ---
-import { revealSolution } from '../../../../../packages/puzzle-engine/src/word-search/gameplay.ts';
 import { WOODLAND_PRINT_GROUPS } from '../../../../../tools/studio/woodland-print.ts';
 import CustomWordSearch from '../../components/CustomWordSearch.astro';
+import WordSearchBoard from '../../components/WordSearchBoard.astro';
 import { WOODLAND_PUZZLE } from '../../content/woodland';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 const pageTitle = 'Woodland Word Search — PuzzleRamble';
 const pageDescription =
   'Play a calm 7×7 woodland word search directly in your browser. Find MAPLE, FERN, ASPEN, ELM, and MOSS using keyboard, tap, or drag controls.';
-const solutionPaths = revealSolution(WOODLAND_PUZZLE);
 ---
 
 <!doctype html>
@@ -21,7 +20,7 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
   </head>
   <body>
-    <main class="page" data-word-search-root>
+    <main class="page">
       <header class="page-header">
         <p class="site-name">PuzzleRamble</p>
         <h1>Woodland Word Search</h1>
@@ -29,120 +28,12 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
           A quiet 7×7 forest-themed word search. Find all five woodland words hidden horizontally,
           vertically, or diagonally in any direction.
         </p>
+        <p class="header-links">
+          <a class="header-link" href="/daily/word-search/">Daily Word Search</a>
+        </p>
       </header>
 
-      <section class="workspace" aria-label="Word search puzzle">
-        <div class="board-panel">
-          <div class="board-meta">
-            <p class="progress" data-ws-progress>0 of {WOODLAND_PUZZLE.words.length} words found</p>
-            <div class="controls">
-              <button
-                type="button"
-                class="control-btn"
-                data-ws-reveal
-                aria-expanded="false"
-                aria-controls="ws-solution"
-              >
-                Reveal solution
-              </button>
-              <button type="button" class="control-btn" data-ws-restart>
-                Restart
-              </button>
-            </div>
-          </div>
-
-          <div
-            class="ws-grid"
-            role="group"
-            aria-label="7 by 7 word search letter grid"
-            data-ws-grid
-            style={`--ws-cols: ${WOODLAND_PUZZLE.columns};`}
-          >
-            {
-              WOODLAND_PUZZLE.grid.map((rowString, rowIndex) =>
-                rowString.split('').map((letter, colIndex) => (
-                  <button
-                    type="button"
-                    class="ws-cell"
-                    data-row={rowIndex}
-                    data-column={colIndex}
-                    data-found="false"
-                    data-revealed="false"
-                    data-selected="false"
-                    data-preview="false"
-                    tabindex={rowIndex === 0 && colIndex === 0 ? 0 : -1}
-                    aria-pressed="false"
-                    aria-label={`${letter}, row ${rowIndex + 1}, column ${colIndex + 1}`}
-                  >
-                    {letter}
-                  </button>
-                )),
-              )
-            }
-          </div>
-
-          <p class="ws-status" role="status" aria-live="polite" data-ws-status>
-            Select the first and last letter of a word, or drag across the grid.
-          </p>
-
-          <section
-            id="ws-solution"
-            class="solution-panel"
-            aria-labelledby="ws-solution-heading"
-            data-ws-solution
-            hidden
-          >
-            <h2 id="ws-solution-heading">Solution Paths</h2>
-            <ul class="solution-list" data-ws-solution-list>
-              {
-                solutionPaths.map(({ word, cells }) => {
-                  const start = cells[0];
-                  const end = cells[cells.length - 1];
-                  return (
-                    <li>
-                      <strong>{word}</strong>: row {start.row + 1}, column {start.column + 1} to row{' '}
-                      {end.row + 1}, column {end.column + 1}
-                    </li>
-                  );
-                })
-              }
-            </ul>
-          </section>
-        </div>
-
-        <aside class="side-panel" aria-label="Word list and instructions">
-          <section class="card">
-            <h2>Words to Find</h2>
-            <ul class="word-list">
-              {
-                WOODLAND_PUZZLE.words.map((word) => (
-                  <li class="word-item" data-ws-word={word} data-found="false">
-                    <span class="word-text">{word}</span>
-                    <span class="word-state" data-ws-word-state aria-live="off" />
-                  </li>
-                ))
-              }
-            </ul>
-          </section>
-
-          <section class="card">
-            <h2>How to Play</h2>
-            <ul class="instructions">
-              <li>
-                <strong>Drag:</strong> Press and drag from the first letter to the last letter of a
-                word.
-              </li>
-              <li>
-                <strong>Tap or Click:</strong> Select the first letter, then select the last letter.
-              </li>
-              <li>
-                <strong>Keyboard:</strong> Tab to the grid, move with Arrow keys, press Enter or
-                Space to pick start and end letters, and press Escape to clear a selection.
-              </li>
-            </ul>
-          </section>
-        </aside>
-      </section>
+      <WordSearchBoard puzzle={WOODLAND_PUZZLE} />
 
       <section class="card printables" aria-labelledby="ws-printables-heading">
         <h2 id="ws-printables-heading">Printables</h2>
@@ -182,16 +73,6 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
 
       <CustomWordSearch />
     </main>
-
-    <script>
-      import { WOODLAND_PUZZLE } from '../../content/woodland';
-      import { initWordSearch } from '../../scripts/word-search';
-
-      const root = document.querySelector<HTMLElement>('[data-word-search-root]');
-      if (root) {
-        initWordSearch(root, WOODLAND_PUZZLE);
-      }
-    </script>
 
     <style>
       :root {
@@ -271,167 +152,33 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
         color: var(--ink-muted);
       }
 
-      .workspace {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.25rem;
-        align-items: start;
+      .header-links {
+        margin: 0.75rem 0 0;
       }
 
-      .board-panel {
-        background: var(--bg-card);
-        border: 1px solid var(--border-stone);
-        border-radius: 0.5rem;
-        padding: 0.75rem;
-      }
-
-      .board-meta {
-        display: flex;
-        flex-wrap: wrap;
+      .header-link {
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        margin-bottom: 0.75rem;
-      }
-
-      .progress {
-        margin: 0;
-        font-weight: 600;
-        font-size: 0.95rem;
-      }
-
-      .controls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .control-btn {
-        appearance: none;
+        padding: 0.4rem 0.75rem;
         background: var(--bg-cell);
         color: var(--ink-primary);
         border: 1.5px solid var(--border-strong);
         border-radius: 0.375rem;
-        padding: 0.45rem 0.75rem;
-        font: inherit;
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         font-weight: 600;
-        cursor: pointer;
-      }
-
-      [hidden] {
-        display: none !important;
+        text-decoration: none;
       }
 
       @media (hover: hover) and (pointer: fine) {
-        .control-btn:hover {
+        .header-link:hover {
           background: var(--accent-moss-soft);
+          border-color: var(--accent-moss);
         }
       }
 
-      .control-btn[aria-expanded='true'] {
-        background: var(--accent-ochre-soft);
-        border-color: var(--accent-ochre);
-      }
-
-      .control-btn:focus-visible,
-      .ws-cell:focus-visible {
+      .header-link:focus-visible {
         outline: 3px solid var(--focus-ring);
         outline-offset: 2px;
-        position: relative;
-        z-index: 2;
-      }
-
-      .ws-grid {
-        display: grid;
-        grid-template-columns: repeat(var(--ws-cols, 7), minmax(0, 1fr));
-        gap: 0.25rem;
-        width: 100%;
-        max-width: 28rem;
-        margin: 0 auto;
-        touch-action: none;
-        user-select: none;
-      }
-
-      .ws-cell {
-        appearance: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        padding: 0;
-        margin: 0;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
-        border: 1.5px solid var(--border-stone);
-        border-radius: 0.3rem;
-        font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
-        font-size: clamp(1rem, 4.5vw, 1.35rem);
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .ws-cell[data-found='true'] {
-        background: var(--accent-moss-soft);
-        border-color: var(--accent-moss);
-        border-width: 2px;
-        box-shadow: inset 0 0 0 1px var(--accent-moss);
-      }
-
-      .ws-cell[data-revealed='true'] {
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
-        border-style: dotted;
-        border-color: var(--accent-ochre);
-        background: var(--accent-ochre-soft);
-      }
-
-      .ws-cell[data-found='true'][data-revealed='true'] {
-        background: var(--accent-moss-soft);
-        border-style: solid;
-        border-color: var(--accent-moss);
-      }
-
-      .ws-cell[data-preview='true'] {
-        background: var(--accent-ochre-soft);
-        border-color: var(--accent-ochre);
-        border-style: dashed;
-      }
-
-      .ws-cell[data-selected='true'] {
-        background: var(--accent-ochre-soft);
-        border-color: var(--accent-ochre);
-        border-style: dashed;
-        border-width: 2.5px;
-      }
-
-      .ws-status {
-        margin: 0.85rem 0 0;
-        min-height: 1.5em;
-        font-size: 0.92rem;
-        color: var(--ink-muted);
-      }
-
-      .solution-panel {
-        margin-top: 1rem;
-        padding-top: 0.85rem;
-        border-top: 1px solid var(--border-stone);
-      }
-
-      .solution-list {
-        margin: 0;
-        padding-left: 1.15rem;
-        display: grid;
-        gap: 0.35rem;
-        font-size: 0.92rem;
-        color: var(--ink-primary);
-      }
-
-      .side-panel {
-        display: grid;
-        gap: 1rem;
       }
 
       .card {
@@ -439,50 +186,6 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
         border: 1px solid var(--border-stone);
         border-radius: 0.5rem;
         padding: 1rem;
-      }
-
-      .word-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        gap: 0.5rem;
-      }
-
-      .word-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.4rem 0.6rem;
-        border: 1px solid var(--border-stone);
-        border-radius: 0.35rem;
-        background: var(--bg-cell);
-        font-weight: 600;
-        letter-spacing: 0.06em;
-      }
-
-      .word-item[data-found='true'] {
-        background: var(--accent-moss-soft);
-        border-color: var(--accent-moss);
-      }
-
-      .word-item[data-found='true'] .word-text {
-        text-decoration: line-through;
-      }
-
-      .word-state {
-        font-size: 0.82rem;
-        letter-spacing: normal;
-        color: var(--accent-moss);
-      }
-
-      .instructions {
-        margin: 0;
-        padding-left: 1.15rem;
-        color: var(--ink-muted);
-        font-size: 0.92rem;
-        display: grid;
-        gap: 0.45rem;
       }
 
       .printables {
@@ -577,22 +280,9 @@ const solutionPaths = revealSolution(WOODLAND_PUZZLE);
           padding: 2rem 1.5rem 3rem;
         }
 
-        .workspace {
-          grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.9fr);
-          gap: 1.5rem;
-        }
-
         .printables-groups {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 1.25rem;
-        }
-
-        .board-panel {
-          padding: 1.25rem;
-        }
-
-        .ws-grid {
-          gap: 0.35rem;
         }
       }
     </style>

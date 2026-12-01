@@ -1,0 +1,335 @@
+---
+import { DAILY_WORD_SEARCH_SCHEDULE } from '../../../content/daily-word-search.ts';
+import { formatDailyDateLabel } from '../../../lib/daily-date.ts';
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
+const pageTitle = 'Daily Word Search — PuzzleRamble';
+const pageDescription =
+  'Play a scheduled daily 7×7 word search in your browser, or browse the dated word search archive.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="site-name">PuzzleRamble</p>
+        <h1>Daily Word Search</h1>
+        <p class="intro">
+          A scheduled 7×7 word search updated on New York time. Pick any date from the archive
+          below.
+        </p>
+        <p class="header-links">
+          <a class="header-link" href="/play/word-search/">Regular Woodland Word Search</a>
+        </p>
+      </header>
+
+      <section class="card daily-current" aria-labelledby="daily-current-heading">
+        <h2 id="daily-current-heading">Current Schedule</h2>
+        <p class="daily-status" role="status" aria-live="polite" data-daily-status>
+          Select any scheduled puzzle below.
+        </p>
+        <p class="daily-action-wrap" data-daily-action-wrap hidden>
+          <a class="daily-action-link" data-daily-action></a>
+        </p>
+      </section>
+
+      <section class="card daily-archive" aria-labelledby="daily-archive-heading">
+        <h2 id="daily-archive-heading">Scheduled Archive</h2>
+        <ul class="daily-list">
+          {
+            DAILY_WORD_SEARCH_SCHEDULE.map((entry) => {
+              const dateLabel = formatDailyDateLabel(entry.date);
+              return (
+                <li class="daily-item">
+                  <a
+                    class="daily-link"
+                    href={`/daily/word-search/${entry.date}/`}
+                    data-daily-date={entry.date}
+                    data-daily-title={entry.title}
+                    data-daily-label={dateLabel}
+                  >
+                    <span class="daily-link-title">{entry.title}</span>
+                    <time class="daily-link-date" datetime={entry.date}>
+                      {dateLabel}
+                    </time>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      import { newYorkDate, selectDailyDate } from '../../../lib/daily-date.ts';
+
+      const statusEl = document.querySelector<HTMLElement>('[data-daily-status]');
+      const actionWrap = document.querySelector<HTMLElement>('[data-daily-action-wrap]');
+      const actionLink = document.querySelector<HTMLAnchorElement>('[data-daily-action]');
+      const dateAnchors = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>('a[data-daily-date]'),
+      );
+      const dates = dateAnchors
+        .map((anchor) => anchor.dataset.dailyDate ?? '')
+        .filter((date) => date.length > 0);
+      const anchorByDate = new Map<string, HTMLAnchorElement>();
+      for (const anchor of dateAnchors) {
+        const date = anchor.dataset.dailyDate;
+        if (date) {
+          anchorByDate.set(date, anchor);
+        }
+      }
+
+      let lastProcessedDate: string | null = null;
+
+      function updateDailySelection(): void {
+        const today = newYorkDate(new Date());
+        if (today === lastProcessedDate) {
+          return;
+        }
+        lastProcessedDate = today;
+
+        const selection = selectDailyDate(dates, today);
+
+        for (const anchor of dateAnchors) {
+          const isSelected = selection.date !== null && anchor.dataset.dailyDate === selection.date;
+          const isExactToday = selection.status === 'today' && isSelected;
+          anchor.dataset.dailySelected = isSelected ? 'true' : 'false';
+          if (isExactToday) {
+            anchor.setAttribute('aria-current', 'date');
+          } else {
+            anchor.removeAttribute('aria-current');
+          }
+        }
+
+        if (!statusEl || !actionWrap || !actionLink) {
+          return;
+        }
+
+        if (selection.status === 'empty' || selection.date === null) {
+          statusEl.textContent = 'No daily puzzles are scheduled.';
+          actionLink.removeAttribute('href');
+          actionLink.textContent = '';
+          actionWrap.hidden = true;
+          return;
+        }
+
+        const targetAnchor = anchorByDate.get(selection.date);
+        const title = targetAnchor?.dataset.dailyTitle ?? selection.date;
+        const label = targetAnchor?.dataset.dailyLabel ?? selection.date;
+        actionLink.href = targetAnchor?.getAttribute('href') ?? `/daily/word-search/${selection.date}/`;
+        actionWrap.hidden = false;
+
+        if (selection.status === 'today') {
+          statusEl.textContent = `Today's puzzle (${label}): ${title}.`;
+          actionLink.textContent = `Play today's puzzle: ${title}`;
+        } else if (selection.status === 'latest') {
+          statusEl.textContent = `No puzzle is scheduled for ${today}. Most recent scheduled puzzle (${label}): ${title}.`;
+          actionLink.textContent = `Play most recent puzzle: ${title} (${label})`;
+        } else {
+          statusEl.textContent = `The next scheduled puzzle starts ${label}: ${title}.`;
+          actionLink.textContent = `Open upcoming puzzle: ${title} (${label})`;
+        }
+      }
+
+      updateDailySelection();
+      window.setInterval(updateDailySelection, 30_000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          updateDailySelection();
+        }
+      });
+    </script>
+
+    <style>
+      :root {
+        --bg-paper: #f6f2e9;
+        --bg-card: #fbf9f3;
+        --bg-cell: #fffdf8;
+        --ink-primary: #1b3022;
+        --ink-muted: #4b5d50;
+        --border-stone: #d5ccb9;
+        --border-strong: #6e7d6c;
+        --accent-moss: #2f5a3d;
+        --accent-moss-soft: #e0ece2;
+        --focus-ring: #1d4e89;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-paper);
+        color: var(--ink-primary);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .page {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 1.25rem 0.75rem 2.5rem;
+      }
+
+      .page-header {
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border-stone);
+        padding-bottom: 1rem;
+      }
+
+      .site-name {
+        margin: 0 0 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-moss);
+      }
+
+      h1,
+      h2 {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        color: var(--ink-primary);
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(1.75rem, 4vw, 2.35rem);
+        line-height: 1.15;
+        margin-bottom: 0.5rem;
+      }
+
+      h2 {
+        font-size: 1.15rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .intro {
+        margin: 0;
+        max-width: 42rem;
+        color: var(--ink-muted);
+      }
+
+      .header-links {
+        margin: 0.75rem 0 0;
+      }
+
+      .header-link,
+      .daily-action-link {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.45rem 0.8rem;
+        background: var(--bg-cell);
+        color: var(--ink-primary);
+        border: 1.5px solid var(--border-strong);
+        border-radius: 0.375rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .daily-action-link {
+        background: var(--accent-moss-soft);
+        border-color: var(--accent-moss);
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-stone);
+        border-radius: 0.5rem;
+        padding: 1rem;
+      }
+
+      .daily-current {
+        margin-bottom: 1.25rem;
+      }
+
+      .daily-status {
+        margin: 0;
+        color: var(--ink-muted);
+      }
+
+      .daily-action-wrap {
+        margin: 0.85rem 0 0;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .daily-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .daily-link {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.65rem 0.85rem;
+        background: var(--bg-cell);
+        color: var(--ink-primary);
+        border: 1.5px solid var(--border-stone);
+        border-radius: 0.375rem;
+        text-decoration: none;
+      }
+
+      .daily-link[data-daily-selected='true'] {
+        background: var(--accent-moss-soft);
+        border-color: var(--accent-moss);
+      }
+
+      .daily-link-title {
+        font-weight: 600;
+      }
+
+      .daily-link-date {
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .header-link:hover,
+        .daily-link:hover,
+        .daily-action-link:hover {
+          background: var(--accent-moss-soft);
+          border-color: var(--accent-moss);
+        }
+      }
+
+      .header-link:focus-visible,
+      .daily-link:focus-visible,
+      .daily-action-link:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      @media (min-width: 768px) {
+        .page {
+          padding: 2rem 1.5rem 3rem;
+        }
+      }
+    </style>
+  </body>
+</html>
