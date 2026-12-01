@@ -57,10 +57,18 @@ Custom inputs stay on-device. Public output works while the owner’s PC is offl
 - **Pages:** The combined download has a puzzle page followed by a clearly labeled answer sheet. Share computed grid coordinates, word list, and puzzle identity across both pages. Use revealSolution to mark each answer path from first to last cell center, behind readable letters. Show no answer marks on the first page. Add light rules and restrained headings. Distinguish pages in footer text.
 - **Verification:** Add tests for all six combinations, US Letter/A4 page sizes, two-page PDF, bad inputs and fonts, and out-of-range fit. Codex extracts grid text and answer marks independently, renders and inspects both pages in Poppler, and verifies rejection before clipping. PR-009 adds the browser worker and download control. No UI or publication output changes in PR-008.
 
+## PR-009A · Prepared Woodland downloads
+
+- **Scope:** Add `tools/studio/woodland-print.ts`, `apps/site/src/pages/downloads/woodland/[variant].pdf.ts`, and modify `apps/site/src/pages/play/word-search.astro`. No runtime service, new dependency, browser PDF import or generated PDF checked into Git.
+- **Build:** Use a static Astro endpoint enumerating six combinations. Share the same variant list with the page's server frontmatter. URLs are `/downloads/woodland/ws-v1-ed2db320c42b34ed-print-v1-{letter|a4}-{standard|large|extra-large}.pdf`. Generate each using the studio helper, the existing vetted `WOODLAND_PUZZLE`, approved font file, and renderer. Validate before publication via the renderer, and fail build on a generation error. Serve bytes with `application/pdf`. Read font using a module-relative path or Astro/Vite build-safe filesystem approach, with no path depending on shell cwd. Keep studio helper out of public JS.
+- **Page:** Add one concise Printables section with two paper groups, three accessible download links per group, and clear note that page two is the answer sheet. Navigation and downloaded PDFs work with JavaScript disabled.
+- **Verification:** Inspect physical PDF geometry and answer paths, direct links and response headers on the preview, and unchanged game interaction.
+
 ## Later tasks and acceptance gates
 
 | Task | Dependency | Deliverable and verification |
 | --- | --- | --- |
-| PR-009 | PR-007B and PR-008 | Connect the generation and PDF worker, browser save/open UI, and minimal studio publication command. Verify limits and cancellation, matching artifacts, bundle privacy, and the complete flow on desktop plus physical Android Chrome and iOS Safari. |
+| PR-009B | PR-009A | Connect custom generation and PDF worker, browser save/open UI, and verify limits and cancellation, matching artifacts, and bundle privacy. |
+| PR-009C | PR-009A and PR-009B | Verify the complete flow on desktop plus physical Android Chrome and iOS Safari. |
 
 Expand each later milestone into a reviewed file-scoped brief before assignment. The MVP expansion, daily schedule, and private AI studio have separate planning gates after the slice.
