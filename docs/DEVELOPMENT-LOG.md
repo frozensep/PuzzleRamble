@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · First-slice signoff
+
+- The product owner confirmed that the requested physical iPhone Safari checks worked on the local Wi-Fi preview of the first slice. The iPhone model and iOS version were not supplied. This is owner-reported evidence. Codex independently verified the physical Android Chrome flow and native PDF saving on Samsung and Redmi.
+- Closed the first word search milestone. The proposed next milestone is a small printable collection with a validated catalog that can support themed and large-print collections.
+
 ## 2026-12-01 · Physical Android follow-up
 
 - The paired Redmi (model 2312DRAABI, Android 15, Chrome 158.0.8127.92) also passed touch selection, solution reveal, custom preview and native Save PDF. Codex pulled the exact 12,930-byte file from Android Downloads and verified two US Letter pages.
