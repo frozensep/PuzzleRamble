@@ -13,11 +13,18 @@ export type WordSearchPdfErrorCode =
   | 'layout-overflow'
   | 'invalid-font';
 
+export interface WordSearchPdfPageNumbers {
+  readonly puzzle: number;
+  readonly answer: number;
+  readonly total: number;
+}
+
 export interface WordSearchPdfOptions {
   readonly title: string;
   readonly paper: WordSearchPdfPaper;
   readonly profile: WordSearchPdfProfile;
   readonly fontBytes: Uint8Array;
+  readonly pageNumbers?: WordSearchPdfPageNumbers;
 }
 
 export class WordSearchPdfError extends Error {
@@ -135,11 +142,65 @@ function extractPuzzleId(puzzle: Puzzle): string | null {
   return trimmed;
 }
 
+function validatePageNumbers(value: unknown): WordSearchPdfPageNumbers {
+  if (value === undefined) {
+    return { puzzle: 1, answer: 2, total: 2 };
+  }
+
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new WordSearchPdfError(
+      'invalid-options',
+      'pageNumbers must be an object with integer puzzle, answer, and total fields.',
+    );
+  }
+
+  const record = value as Record<string, unknown>;
+  const { puzzle, answer, total } = record;
+
+  if (
+    typeof puzzle !== 'number' ||
+    typeof answer !== 'number' ||
+    typeof total !== 'number' ||
+    !Number.isInteger(puzzle) ||
+    !Number.isInteger(answer) ||
+    !Number.isInteger(total)
+  ) {
+    throw new WordSearchPdfError(
+      'invalid-options',
+      'pageNumbers.puzzle, pageNumbers.answer, and pageNumbers.total must be integers.',
+    );
+  }
+
+  if (puzzle < 1 || answer < 1 || total < 1) {
+    throw new WordSearchPdfError(
+      'invalid-options',
+      'pageNumbers values must be at least 1.',
+    );
+  }
+
+  if (puzzle > total || answer > total) {
+    throw new WordSearchPdfError(
+      'invalid-options',
+      'pageNumbers.puzzle and pageNumbers.answer must not exceed pageNumbers.total.',
+    );
+  }
+
+  if (puzzle >= answer) {
+    throw new WordSearchPdfError(
+      'invalid-options',
+      'pageNumbers.puzzle must be less than pageNumbers.answer.',
+    );
+  }
+
+  return { puzzle, answer, total };
+}
+
 function validateAndNormalizeOptions(options: unknown): {
   title: string;
   paper: WordSearchPdfPaper;
   profile: WordSearchPdfProfile;
   fontBytes: Uint8Array;
+  pageNumbers: WordSearchPdfPageNumbers;
 } {
   if (typeof options !== 'object' || options === null || Array.isArray(options)) {
     throw new WordSearchPdfError('invalid-options', 'PDF options must be a non-null object.');
@@ -174,6 +235,8 @@ function validateAndNormalizeOptions(options: unknown): {
     );
   }
 
+  const pageNumbers = validatePageNumbers(record.pageNumbers);
+
   if (!(record.fontBytes instanceof Uint8Array) || record.fontBytes.byteLength === 0) {
     throw new WordSearchPdfError('invalid-font', 'fontBytes must be a non-empty Uint8Array.');
   }
@@ -183,6 +246,7 @@ function validateAndNormalizeOptions(options: unknown): {
     paper: record.paper,
     profile: record.profile,
     fontBytes: record.fontBytes,
+    pageNumbers,
   };
 }
 
@@ -545,8 +609,8 @@ export async function renderWordSearchPdf(
   const puzzleId = extractPuzzleId(puzzle);
   const idSuffix = puzzleId !== null ? ` | ID: ${puzzleId}` : '';
   const wordSummary = `${puzzle.words.length} ${puzzle.words.length === 1 ? 'word' : 'words'}`;
-  const puzzleFooter = `Page 1 of 2 | Puzzle${idSuffix}`;
-  const answerFooter = `Page 2 of 2 | Answer Sheet${idSuffix}`;
+  const puzzleFooter = `Page ${normalized.pageNumbers.puzzle} of ${normalized.pageNumbers.total} | Puzzle${idSuffix}`;
+  const answerFooter = `Page ${normalized.pageNumbers.answer} of ${normalized.pageNumbers.total} | Answer Sheet${idSuffix}`;
 
   const layout = computeLayout(
     puzzle,

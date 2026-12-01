@@ -9,5 +9,7 @@
 
 ## PR-014B · Static Woodland pack downloads
 
-- Add a build-only pack helper, static PDF endpoint, and prebuilt landing page. Link from the Woodland collection. Use the three existing Woodland puzzles in catalog order. Ship six Letter/A4 and standard/large/extra-large variants, with all puzzles first, answers afterward, and no duplicate download routes.
+- Add `tools/studio/woodland-pack.ts`, `apps/site/src/pages/downloads/packs/[variant].pdf.ts`, and `apps/site/src/pages/printables/woodland-pack.astro`. Modify `tools/studio/woodland-print.ts` to export its approved font loader and `apps/site/src/pages/printables/woodland.astro` to link to the pack. No other files.
+- Use the three existing Woodland puzzles in catalog order. Ship six Letter/A4 and standard/large/extra-large variants named `woodland-pack-v1-{letter|a4}-{standard|large|extra-large}.pdf` under `/downloads/packs/`. Reuse the existing paper/profile groups and approved font loader. Set metadata title to Woodland Word Search Pack. Static PDF paths and links share the same variant dataset and generate at build time through the pack renderer.
+- At `/printables/woodland-pack/` list the three puzzle names and explain the order (puzzles on pages 1–3, answer sheets on pages 4–6). Provide six accessible download links grouped by paper size, a link back to Woodland, and a distinct title, description, and optional canonical. Use the existing woodland palette, static HTML, visible keyboard focus, and no overflow at 320 px.
 - Codex checks all six files, 36 pages, answer paths, page ordering, format, keyboard focus, navigation without JavaScript, and render appearance.
