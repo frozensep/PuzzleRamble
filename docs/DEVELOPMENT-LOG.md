@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-01 · Word search gameplay
+
+- Antigravity implemented pure word selection and solution geometry in job `9e6c576eada445faa7d9e5a225314e25`. Codex reproduced a valid puzzle where opposite words sharing endpoints could prevent completion. Antigravity prioritized the declared direction and added a regression test in correction `68590e52ce1c470eb15dc839a8853e23`.
+- Codex reviewed the scoped changes and ran 23 checks, including an independent set of 64 generated puzzles covering reverse selection, completion, stale progress, and solution geometry. All passed.
+
 ## 2026-12-01 · Deterministic word search generation
 
 - Scoped PR-006 in `02c3c4f`. The first bridge job `e8ec74d8bb2b4011b33e68cd53aa99e2` and its safe retry `0de477682ad147b2a35af6bc578649b8` both timed out without changes. Codex authored the contract tests and observed the expected missing-module failure before delegating the production file alone.
