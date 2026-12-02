@@ -12,6 +12,8 @@ rtk proxy npm.cmd run build
 rtk proxy npm.cmd run preview --workspace=apps/site -- --host 127.0.0.1 --port 4327
 ```
 
+Set `ASTRO_SITE` to the production origin before a release build to generate canonical URLs and `sitemap.xml`. Local builds without this setting omit the sitemap.
+
 Open the [PuzzleRamble homepage](http://127.0.0.1:4327/) or browse the [printable catalog](http://127.0.0.1:4327/printables/). The [Woodland Word Search](http://127.0.0.1:4327/play/word-search/) supports keyboard, touch, mouse, solution reveal, and browser-local progress.
 
 The [Woodland Printable Collection](http://127.0.0.1:4327/printables/woodland/) contains three puzzles. The static build validates the catalog and produces six two-page PDFs per puzzle.

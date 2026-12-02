@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-02 · Launch sitemap
+
+- Antigravity implemented the static sitemap in job `dc37b626c89343a3a76e45b098bbe975`. The route uses the configured origin and draws themed URLs from the printable catalog registry.
+- Codex independently parsed all 13 entries and matched each to its built HTML canonical. Confirmed that 30 dated challenges and 102 PDFs remain in the build and are outside the sitemap. The unconfigured build omitted the sitemap and homepage canonical. All 54 tests passed.
+
 ## 2026-12-02 · Ocean, Space, Weather, and Farm collections
 
 - The owner approved ten new 7×7 word searches. Antigravity recipe job `39e7653078cc433cba413a6832c8e45b` replaced a stalled first assignment. Codex reviewed the vocabulary and pinned ten deterministic puzzles after independent validation.
