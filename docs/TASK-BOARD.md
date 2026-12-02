@@ -34,9 +34,10 @@
 | PR-018 | Generate the launch sitemap | Launch indexing | Antigravity and Codex | PR-017 | DONE | Verified both build modes and 13 matching canonical URLs |
 | PR-019 | Add seven printable launch landing pages | Launch content | Antigravity and Codex | PR-018 | DONE | 20 sitemap URLs, 84 new PDFs and all 102 existing PDF paths verified |
 | PR-020 | Refresh the homepage, printable catalog and pack editor UI | Launch design | Antigravity and Codex | PR-019 | DONE | Chromium and WebKit passed responsive layout and PDF workflow checks |
-| PR-021 | Benchmark Solo, Pattern, and Bridges and record backend decisions | Hybrid pilot | Antigravity and Codex | Approved design and live bridge probe | READY | [Plan and handoff](superpowers/plans/2026-12-02-hybrid-engine-benchmark.md). Dispatch pending while the registered bridge is held by another session. |
+| PR-021 | Benchmark Solo, Pattern, and Bridges and record backend decisions | Hybrid pilot | Antigravity and Codex | Approved design and live bridge probe | BLOCKED | All three candidates passed independent uniqueness and local Android timing checks. Managed harness, linked runtime notices, and remaining device checks are open. [Evidence and recovery handoff](superpowers/plans/2026-12-02-hybrid-engine-benchmark.md). |
 | PR-022 | Implement the Sudoku end-to-end pilot | Hybrid pilot | Antigravity and Codex | PR-021 | BACKLOG | Scope after backend review |
 | PR-023 | Implement the Nonogram end-to-end pilot | Hybrid pilot | Antigravity and Codex | PR-022 | BACKLOG | Scope after Sudoku review |
 | PR-024 | Implement the Bridges end-to-end pilot | Hybrid pilot | Antigravity and Codex | PR-023 | BACKLOG | Scope after Nonogram review |
+| PR-021A | Turn the verified Solo prototype into a reproducible managed build | Hybrid pilot | Antigravity and Codex | Owner-approved Emscripten 4.0.20 | READY | Recover the reviewed draft in a managed checkout. Verify the Solo-only build, provenance and notices before product integration. |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.
