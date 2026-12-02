@@ -726,5 +726,1034 @@
         }
       }
     ]
+  },
+  {
+    "id": "food",
+    "title": "Food Collection",
+    "description": "Two kitchen and market word searches celebrating fresh orchard fruit and homemade baking.",
+    "puzzles": [
+      {
+        "slug": "food-orchard-fruit",
+        "title": "Orchard Fruit",
+        "description": "A bright produce-stand word search inspired by crisp orchard harvests and sweet seasonal fruit.",
+        "puzzle": {
+          "id": "ws-v1-d2770eb74b35644d",
+          "seed": 211,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "HCHERRY",
+            "OCAPPLE",
+            "MSAHCBX",
+            "AUHEHKY",
+            "NFKEPPP",
+            "GISLOOP",
+            "OPLUMVK"
+          ],
+          "words": [
+            "APPLE",
+            "PEACH",
+            "MANGO",
+            "PLUM",
+            "CHERRY"
+          ],
+          "placements": [
+            {
+              "word": "APPLE",
+              "row": 1,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "PEACH",
+              "row": 4,
+              "column": 4,
+              "direction": "NW"
+            },
+            {
+              "word": "MANGO",
+              "row": 2,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "PLUM",
+              "row": 6,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "CHERRY",
+              "row": 0,
+              "column": 1,
+              "direction": "E"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "food-home-baking",
+        "title": "Home Baking",
+        "description": "A cozy kitchen word search centered on warm ovens, pantry staples, and fresh-baked loaves.",
+        "puzzle": {
+          "id": "ws-v1-0343978bfb47d784",
+          "seed": 212,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "QTSAEYT",
+            "SLOAFGS",
+            "FBRUOLF",
+            "DOUGHNE",
+            "AFIOSEJ",
+            "JIXJQVW",
+            "PRICGOQ"
+          ],
+          "words": [
+            "FLOUR",
+            "YEAST",
+            "DOUGH",
+            "OVEN",
+            "LOAF"
+          ],
+          "placements": [
+            {
+              "word": "FLOUR",
+              "row": 2,
+              "column": 6,
+              "direction": "W"
+            },
+            {
+              "word": "YEAST",
+              "row": 0,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "DOUGH",
+              "row": 3,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "OVEN",
+              "row": 6,
+              "column": 5,
+              "direction": "N"
+            },
+            {
+              "word": "LOAF",
+              "row": 1,
+              "column": 1,
+              "direction": "E"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "travel",
+    "title": "Travel Collection",
+    "description": "Two journey-themed word searches exploring scenic rail travel and open-highway road trips.",
+    "puzzles": [
+      {
+        "slug": "travel-rail-journeys",
+        "title": "Rail Journeys",
+        "description": "A classic train-travel word search evoking station platforms, iron tracks, and scenic rail lines.",
+        "puzzle": {
+          "id": "ws-v1-1af891386470d702",
+          "seed": 213,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "NHTRACK",
+            "IFPTTFV",
+            "AGJITCE",
+            "REOCOOV",
+            "TFEKPAP",
+            "TDNEECG",
+            "WDVTDHW"
+          ],
+          "words": [
+            "TRAIN",
+            "TRACK",
+            "DEPOT",
+            "COACH",
+            "TICKET"
+          ],
+          "placements": [
+            {
+              "word": "TRAIN",
+              "row": 4,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "TRACK",
+              "row": 0,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "DEPOT",
+              "row": 6,
+              "column": 4,
+              "direction": "N"
+            },
+            {
+              "word": "COACH",
+              "row": 2,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "TICKET",
+              "row": 1,
+              "column": 3,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "travel-road-trips",
+        "title": "Road Trips",
+        "description": "An open-highway word search built around roadside stops, paper maps, and long scenic drives.",
+        "puzzle": {
+          "id": "ws-v1-7a269dbcd503699e",
+          "seed": 214,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "AZYMPNH",
+            "TEAOPWE",
+            "LTWTYFS",
+            "SUHEMZI",
+            "XOGLAVU",
+            "NRIPPQR",
+            "GVHCAQC"
+          ],
+          "words": [
+            "ROUTE",
+            "MOTEL",
+            "HIGHWAY",
+            "MAP",
+            "CRUISE"
+          ],
+          "placements": [
+            {
+              "word": "ROUTE",
+              "row": 5,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "MOTEL",
+              "row": 0,
+              "column": 3,
+              "direction": "S"
+            },
+            {
+              "word": "HIGHWAY",
+              "row": 6,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "MAP",
+              "row": 3,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "CRUISE",
+              "row": 6,
+              "column": 6,
+              "direction": "N"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "holidays",
+    "title": "Holidays Collection",
+    "description": "Two festive word searches celebrating cozy winter gatherings and joyful New Year traditions.",
+    "puzzles": [
+      {
+        "slug": "holidays-winter-celebrations",
+        "title": "Winter Celebrations",
+        "description": "A seasonal word search filled with glowing hearthside traditions, evergreen decor, and winter cheer.",
+        "puzzle": {
+          "id": "ws-v1-e93c0d4e049051a2",
+          "seed": 215,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "GCGLLWL",
+            "LAAUWVT",
+            "ONRHRWS",
+            "RDLJETA",
+            "ALAAANE",
+            "CENKTHF",
+            "TJDGHYE"
+          ],
+          "words": [
+            "WREATH",
+            "CANDLE",
+            "GARLAND",
+            "CAROL",
+            "FEAST"
+          ],
+          "placements": [
+            {
+              "word": "WREATH",
+              "row": 1,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "CANDLE",
+              "row": 0,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "GARLAND",
+              "row": 0,
+              "column": 2,
+              "direction": "S"
+            },
+            {
+              "word": "CAROL",
+              "row": 5,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "FEAST",
+              "row": 5,
+              "column": 6,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "holidays-new-year",
+        "title": "New Year Traditions",
+        "description": "A midnight-countdown word search highlighting celebratory toasts, bright wishes, and fresh beginnings.",
+        "puzzle": {
+          "id": "ws-v1-35b10cdd994ca0f5",
+          "seed": 216,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "NOOLLAB",
+            "XQTOAST",
+            "JXEPCCH",
+            "EXWLHUS",
+            "CJONICI",
+            "SCTRMCW",
+            "KENFEKT"
+          ],
+          "words": [
+            "CLOCK",
+            "TOAST",
+            "CHIME",
+            "WISH",
+            "BALLOON"
+          ],
+          "placements": [
+            {
+              "word": "CLOCK",
+              "row": 2,
+              "column": 4,
+              "direction": "SW"
+            },
+            {
+              "word": "TOAST",
+              "row": 1,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "CHIME",
+              "row": 2,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "WISH",
+              "row": 5,
+              "column": 6,
+              "direction": "N"
+            },
+            {
+              "word": "BALLOON",
+              "row": 0,
+              "column": 6,
+              "direction": "W"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nostalgia",
+    "title": "Nostalgia Collection",
+    "description": "Two throwback word searches revisiting classic arcade games and old-fashioned neighborhood pastimes.",
+    "puzzles": [
+      {
+        "slug": "nostalgia-retro-games",
+        "title": "Retro Games",
+        "description": "A classic-arcade word search recalling glowing cabinets, pixel adventures, and pocketfuls of quarters.",
+        "puzzle": {
+          "id": "ws-v1-ba6aaf464544bee4",
+          "seed": 217,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "HMSTWAS",
+            "FDNSXAC",
+            "PIXELRO",
+            "BYJUUCR",
+            "WZUQBAE",
+            "KWKPJDA",
+            "TOKENEM"
+          ],
+          "words": [
+            "ARCADE",
+            "PIXEL",
+            "TOKEN",
+            "SCORE",
+            "QUEST"
+          ],
+          "placements": [
+            {
+              "word": "ARCADE",
+              "row": 1,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "PIXEL",
+              "row": 2,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "TOKEN",
+              "row": 6,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "SCORE",
+              "row": 0,
+              "column": 6,
+              "direction": "S"
+            },
+            {
+              "word": "QUEST",
+              "row": 4,
+              "column": 3,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "nostalgia-classic-pastimes",
+        "title": "Classic Pastimes",
+        "description": "A leisurely throwback word search celebrating parlor tables, backyard hobbies, and timeless afternoon play.",
+        "puzzle": {
+          "id": "ws-v1-496328bdd4bf5338",
+          "seed": 218,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "ALPDHTN",
+            "ZWASGIJ",
+            "MARBLES",
+            "QUILTEJ",
+            "SONIMOD",
+            "NPNKITE",
+            "GJPBKSX"
+          ],
+          "words": [
+            "MARBLES",
+            "JIGSAW",
+            "QUILT",
+            "KITE",
+            "DOMINO"
+          ],
+          "placements": [
+            {
+              "word": "MARBLES",
+              "row": 2,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "JIGSAW",
+              "row": 1,
+              "column": 6,
+              "direction": "W"
+            },
+            {
+              "word": "QUILT",
+              "row": 3,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "KITE",
+              "row": 5,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "DOMINO",
+              "row": 4,
+              "column": 6,
+              "direction": "W"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "title": "Sports Collection",
+    "description": "Two court-sports word searches highlighting fast-paced tennis rallies and championship basketball play.",
+    "puzzles": [
+      {
+        "slug": "sports-tennis",
+        "title": "Tennis Rally",
+        "description": "A baseline-to-net word search capturing crisp serves, long rallies, and match-point tension.",
+        "puzzle": {
+          "id": "ws-v1-8fffe6d43ef0cc1d",
+          "seed": 219,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "ZEKZDXE",
+            "DKOYTEC",
+            "ETUEEVU",
+            "JRALKRE",
+            "VUZLCED",
+            "TOAOASQ",
+            "MCZVRJA"
+          ],
+          "words": [
+            "SERVE",
+            "VOLLEY",
+            "RACKET",
+            "DEUCE",
+            "COURT"
+          ],
+          "placements": [
+            {
+              "word": "SERVE",
+              "row": 5,
+              "column": 5,
+              "direction": "N"
+            },
+            {
+              "word": "VOLLEY",
+              "row": 6,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "RACKET",
+              "row": 6,
+              "column": 4,
+              "direction": "N"
+            },
+            {
+              "word": "DEUCE",
+              "row": 4,
+              "column": 6,
+              "direction": "N"
+            },
+            {
+              "word": "COURT",
+              "row": 6,
+              "column": 1,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "sports-basketball",
+        "title": "Basketball Hoops",
+        "description": "A hardwood-court word search built around fast breaks, sharp passes, and swishing jump shots.",
+        "puzzle": {
+          "id": "ws-v1-16d04bafdecac754",
+          "seed": 220,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "HVUNPDR",
+            "OKZUSRE",
+            "ORYSDIB",
+            "PAQHUBO",
+            "LYMWNBU",
+            "PXGGKLN",
+            "HGWUOED"
+          ],
+          "words": [
+            "DRIBBLE",
+            "REBOUND",
+            "LAYUP",
+            "HOOP",
+            "DUNK"
+          ],
+          "placements": [
+            {
+              "word": "DRIBBLE",
+              "row": 0,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "REBOUND",
+              "row": 0,
+              "column": 6,
+              "direction": "S"
+            },
+            {
+              "word": "LAYUP",
+              "row": 4,
+              "column": 0,
+              "direction": "NE"
+            },
+            {
+              "word": "HOOP",
+              "row": 0,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "DUNK",
+              "row": 2,
+              "column": 4,
+              "direction": "S"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "music",
+    "title": "Music Collection",
+    "description": "Two melodic word searches exploring musical rhythm and concert-stage instruments.",
+    "puzzles": [
+      {
+        "slug": "music-rhythm",
+        "title": "Musical Rhythm",
+        "description": "A tempo-driven word search tuned to steady beats, lively cadences, and keeping time in song.",
+        "puzzle": {
+          "id": "ws-v1-204c6b3e7367cb0e",
+          "seed": 221,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "BHOYKHU",
+            "RTHNOAT",
+            "RETEMMA",
+            "EESLUPE",
+            "BKPEKFB",
+            "PETEMPO",
+            "CADENCE"
+          ],
+          "words": [
+            "TEMPO",
+            "CADENCE",
+            "PULSE",
+            "BEAT",
+            "METER"
+          ],
+          "placements": [
+            {
+              "word": "TEMPO",
+              "row": 5,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "CADENCE",
+              "row": 6,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "PULSE",
+              "row": 3,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "BEAT",
+              "row": 4,
+              "column": 6,
+              "direction": "N"
+            },
+            {
+              "word": "METER",
+              "row": 2,
+              "column": 4,
+              "direction": "W"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "music-instruments",
+        "title": "Concert Instruments",
+        "description": "An ensemble word search spotlighting strings, brass, woodwinds, and percussion heard on stage.",
+        "puzzle": {
+          "id": "ws-v1-ab5e5994f2609b69",
+          "seed": 222,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "COFTJTD",
+            "NLLRBRO",
+            "ILUUURG",
+            "LETMQBT",
+            "OCEPNGZ",
+            "ISREMFN",
+            "VUZTHPT"
+          ],
+          "words": [
+            "VIOLIN",
+            "TRUMPET",
+            "FLUTE",
+            "CELLO",
+            "DRUM"
+          ],
+          "placements": [
+            {
+              "word": "VIOLIN",
+              "row": 6,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "TRUMPET",
+              "row": 0,
+              "column": 3,
+              "direction": "S"
+            },
+            {
+              "word": "FLUTE",
+              "row": 0,
+              "column": 2,
+              "direction": "S"
+            },
+            {
+              "word": "CELLO",
+              "row": 4,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "DRUM",
+              "row": 0,
+              "column": 6,
+              "direction": "SW"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dinosaurs",
+    "title": "Dinosaurs Collection",
+    "description": "Two prehistoric word searches uncovering museum fossils and remarkable dinosaur traits.",
+    "puzzles": [
+      {
+        "slug": "dinosaurs-fossils",
+        "title": "Fossil Discoveries",
+        "description": "A field-dig word search exploring ancient stone layers, preserved remains, and paleontology finds.",
+        "puzzle": {
+          "id": "ws-v1-5f7b66c09e71a1af",
+          "seed": 223,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "BONEHXQ",
+            "UAMBERU",
+            "STRATAA",
+            "FOSSILR",
+            "BYIMGQR",
+            "RSJWUEY",
+            "GGSJEGI"
+          ],
+          "words": [
+            "FOSSIL",
+            "AMBER",
+            "STRATA",
+            "BONE",
+            "QUARRY"
+          ],
+          "placements": [
+            {
+              "word": "FOSSIL",
+              "row": 3,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "AMBER",
+              "row": 1,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "STRATA",
+              "row": 2,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "BONE",
+              "row": 0,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "QUARRY",
+              "row": 0,
+              "column": 6,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "dinosaurs-traits",
+        "title": "Dinosaur Traits",
+        "description": "A prehistoric anatomy word search highlighting armored plates, sharp talons, and towering frames.",
+        "puzzle": {
+          "id": "ws-v1-10da6c15bc92a2a3",
+          "seed": 224,
+          "generatorVersion": 1,
+          "rows": 7,
+          "columns": 7,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "SZLIPZT",
+            "CQIPWMS",
+            "AIALWEE",
+            "LKTAACR",
+            "ENJTLGC",
+            "SOPECDD",
+            "CLBSYJA"
+          ],
+          "words": [
+            "CLAW",
+            "CREST",
+            "SCALES",
+            "PLATES",
+            "TAIL"
+          ],
+          "placements": [
+            {
+              "word": "CLAW",
+              "row": 5,
+              "column": 4,
+              "direction": "N"
+            },
+            {
+              "word": "CREST",
+              "row": 4,
+              "column": 6,
+              "direction": "N"
+            },
+            {
+              "word": "SCALES",
+              "row": 0,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "PLATES",
+              "row": 1,
+              "column": 3,
+              "direction": "S"
+            },
+            {
+              "word": "TAIL",
+              "row": 3,
+              "column": 2,
+              "direction": "N"
+            }
+          ]
+        }
+      }
+    ]
   }
 ]

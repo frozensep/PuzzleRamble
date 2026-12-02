@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-02 · Seven launch collections
+
+- Antigravity added 14 recipes in job `1a80d506875d4509b9bc2e7c7ebd3e0c` and corrected the Concert Instruments description in `9723c21b898b44f7bd754fc7f3670cc5`. Codex generated and validated the 14 puzzles and confirmed the prior ten prepared manifest entries were identical.
+- Independently verified 420 answer markings across 84 new PDFs, preservation of 102 existing paths, and 20 sitemap URLs matched to built canonical tags. Chromium and WebKit passed keyboard navigation and the 320 CSS pixel layout. The static build and 54 automated tests passed.
+
 ## 2026-12-02 · Launch sitemap
 
 - Antigravity implemented the static sitemap in job `dc37b626c89343a3a76e45b098bbe975`. The route uses the configured origin and draws themed URLs from the printable catalog registry.
