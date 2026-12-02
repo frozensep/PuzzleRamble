@@ -1,6 +1,6 @@
 # Hybrid puzzle platform proof of concept
 
-The owner approved the hybrid direction. This document defines the implementation scope for separate approval. The [project audit](../../PROJECT_AUDIT.md) records baseline checks, alternatives, and source evidence.
+The owner approved the hybrid direction and this written pilot scope on December 2, 2026. The [project audit](../../PROJECT_AUDIT.md) records baseline checks, alternatives, and source evidence. The [implementation plan](../plans/2026-12-02-hybrid-engine-benchmark.md) scopes the first assignment.
 
 ## Scope
 
