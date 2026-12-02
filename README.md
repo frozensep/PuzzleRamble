@@ -12,7 +12,7 @@ rtk proxy npm.cmd run build
 rtk proxy npm.cmd run preview --workspace=apps/site -- --host 127.0.0.1 --port 4327
 ```
 
-Open [Woodland Word Search](http://127.0.0.1:4327/play/word-search/). The current page supports keyboard, touch, mouse, solution reveal, and browser-local progress.
+Open the [PuzzleRamble homepage](http://127.0.0.1:4327/) or browse the [printable catalog](http://127.0.0.1:4327/printables/). The [Woodland Word Search](http://127.0.0.1:4327/play/word-search/) supports keyboard, touch, mouse, solution reveal, and browser-local progress.
 
 The [Woodland Printable Collection](http://127.0.0.1:4327/printables/woodland/) contains three puzzles. The static build validates the catalog and produces six two-page PDFs per puzzle.
 

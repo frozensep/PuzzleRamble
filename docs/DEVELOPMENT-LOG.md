@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-02 · Homepage and printable catalog
+
+- Antigravity implemented the two static routes in job `45c03234585b442ab0361d227314ebd3`. Corrections `62c80f34a0c64344958c3e26da747274` and `93971f58718548118ef6dfb746858025` kept the prepared pack description accurate as the catalog grows and separated the catalog footer link from the preceding sentence.
+- Codex reviewed the exact file scope, built the site, and verified 15 link targets including six direct puzzle fragments in Chromium and WebKit. Both pages passed the 320 CSS pixel layout and keyboard navigation checks with JavaScript disabled. Canonical links matched the supplied origin in a managed test build. All 54 existing tests passed.
+
 ## 2026-12-01 · Custom word search packs
 
 - The owner approved one word list per puzzle. Visitors can create two or three puzzles, preview them and choose Letter or A4, three print sizes and optional answers. Word lists stay in browser memory.
