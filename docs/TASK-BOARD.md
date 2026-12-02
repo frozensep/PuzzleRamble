@@ -31,5 +31,6 @@
 | PR-015C | Verify custom pack downloads on a physical iPhone | Puzzle packs | Codex and product owner | PR-015B | READY | Verify Save and Open in Safari on hardware |
 | PR-016 | Add the homepage and printable word search catalog | Launch navigation | Antigravity and Codex | PR-015B | DONE | Static routes, 15 link targets and six puzzle fragments verified in Chromium and WebKit |
 | PR-017 | Expand the printable catalog with four themes | Launch content | Antigravity and Codex | PR-016 | DONE | 16 puzzles, 102 PDFs and 42 legacy download paths verified |
+| PR-018 | Generate the launch sitemap | Launch indexing | Antigravity and Codex | PR-017 | READY | [Approved sitemap scope](superpowers/plans/2026-12-02-launch-indexing.md) |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.
