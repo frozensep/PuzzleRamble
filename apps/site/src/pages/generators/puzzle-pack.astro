@@ -1,4 +1,6 @@
 ---
+import '../../styles/refresh.css';
+
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 const pageTitle = 'Custom Word Search Pack Generator — PuzzleRamble';
 const pageDescription =
@@ -15,271 +17,333 @@ const pageDescription =
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
   </head>
   <body>
-    <main class="page">
-      <header class="page-header">
-        <p class="site-name">PuzzleRamble</p>
-        <h1>Custom Word Search Pack Generator</h1>
-        <p class="intro">
-          Build a printable 2- or 3-puzzle word search pack directly on your device. Enter a
-          separate word list for each puzzle, choose one shared grid size, preview every verified
-          grid, and prepare a single PDF with optional answer sheets.
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="site-header-inner site-header-wide">
+        <p class="site-brand">
+          <a class="site-name-link" href="/">PuzzleRamble</a>
         </p>
-        <nav class="header-nav" aria-label="Related pages">
-          <a class="nav-link" href="/printables/woodland-pack/">Woodland 3-Puzzle Pack</a>
-          <a class="nav-link" href="/play/word-search/">Single Word Search &amp; Generator</a>
+        <nav class="header-nav" aria-label="Primary">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/daily/word-search/">Today’s Challenge</a>
+          <a class="nav-link" href="/play/word-search/">Online Word Search</a>
+          <a class="nav-link" href="/printables/">Printable Catalog</a>
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <section class="card overview-card" aria-labelledby="pack-how-it-works">
-        <h2 id="pack-how-it-works">How custom puzzle packs work</h2>
-        <ul class="overview-list">
-          <li>
-            <strong>Private by design:</strong> Your titles, word lists, and generated grids stay in
-            browser memory and are never uploaded or saved to browser storage.
-          </li>
-          <li>
-            <strong>Two or three independent lists:</strong> Enter 1 to 8 English words (A–Z, at
-            least 2 letters each) per puzzle on a shared 7×7, 9×9, or 11×11 grid.
-          </li>
-          <li>
-            <strong>Distinct repeatable grids:</strong> Each puzzle uses its own deterministic seed
-            derived from your base seed, so you can even repeat the same words across lists for
-            different grids.
-          </li>
-          <li>
-            <strong>Flexible printing:</strong> Export US Letter or A4 PDFs in standard, large, or
-            extra-large print. Answer sheets are included at the end by default and can be turned
-            off when you only need puzzle pages.
-          </li>
-        </ul>
-      </section>
-
-      <section class="card generator-card" aria-labelledby="pack-builder-heading" data-custom-pack>
-        <h2 id="pack-builder-heading">Build Your Puzzle Pack</h2>
-        <p class="pack-noscript" data-pack-noscript-note>
-          Enable JavaScript to enter custom word lists, preview your puzzles, and prepare a
-          printable pack PDF on your device.
-        </p>
-
-        <form class="pack-form" data-pack-form hidden novalidate>
-          <fieldset class="pack-group">
-            <legend>Pack settings</legend>
-            <div class="pack-fields">
-              <div class="pack-field pack-field-wide">
-                <label for="pack-title">Pack title</label>
-                <input
-                  id="pack-title"
-                  type="text"
-                  value="Custom Word Search Pack"
-                  maxlength="80"
-                  autocomplete="off"
-                  data-pack-title
-                />
-                <p class="pack-hint">
-                  Used for the PDF document title (1 to 80 printable ASCII characters).
-                </p>
-              </div>
-
-              <div class="pack-field">
-                <label for="pack-count">Number of puzzles</label>
-                <select id="pack-count" data-pack-count>
-                  <option value="2" selected>2 puzzles</option>
-                  <option value="3">3 puzzles</option>
-                </select>
-              </div>
-
-              <div class="pack-field">
-                <label for="pack-size">Shared grid size</label>
-                <select id="pack-size" data-pack-size>
-                  <option value="7" selected>7×7</option>
-                  <option value="9">9×9</option>
-                  <option value="11">11×11</option>
-                </select>
-              </div>
-
-              <div class="pack-field pack-field-wide">
-                <label for="pack-seed">Base seed</label>
-                <input
-                  id="pack-seed"
-                  type="text"
-                  inputmode="numeric"
-                  value="42"
-                  autocomplete="off"
-                  data-pack-seed
-                />
-                <p class="pack-hint">
-                  Whole number from 0 to 4294967295. Puzzle 1 uses this seed, Puzzle 2 uses seed +
-                  1, and Puzzle 3 uses seed + 2 so every puzzle is distinct and repeatable.
-                </p>
-              </div>
-            </div>
-          </fieldset>
-
-          <div class="pack-slots">
-            <fieldset class="pack-group" data-pack-puzzle-section="0">
-              <legend>Puzzle 1</legend>
-              <div class="pack-fields">
-                <div class="pack-field pack-field-wide">
-                  <label for="pack-puzzle-1-title">Puzzle 1 title</label>
-                  <input
-                    id="pack-puzzle-1-title"
-                    type="text"
-                    value="Puzzle 1"
-                    maxlength="80"
-                    autocomplete="off"
-                    data-pack-puzzle-title
-                  />
-                </div>
-                <div class="pack-field pack-field-wide">
-                  <label for="pack-puzzle-1-words">Puzzle 1 words</label>
-                  <textarea
-                    id="pack-puzzle-1-words"
-                    rows="3"
-                    placeholder="MAPLE, FERN, PINE"
-                    autocomplete="off"
-                    data-pack-puzzle-words
-                  ></textarea>
-                  <p class="pack-hint">
-                    Enter 1 to 8 words (A–Z), separated by commas or new lines.
-                  </p>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="pack-group" data-pack-puzzle-section="1">
-              <legend>Puzzle 2</legend>
-              <div class="pack-fields">
-                <div class="pack-field pack-field-wide">
-                  <label for="pack-puzzle-2-title">Puzzle 2 title</label>
-                  <input
-                    id="pack-puzzle-2-title"
-                    type="text"
-                    value="Puzzle 2"
-                    maxlength="80"
-                    autocomplete="off"
-                    data-pack-puzzle-title
-                  />
-                </div>
-                <div class="pack-field pack-field-wide">
-                  <label for="pack-puzzle-2-words">Puzzle 2 words</label>
-                  <textarea
-                    id="pack-puzzle-2-words"
-                    rows="3"
-                    placeholder="ACORN, MOSS, BIRCH"
-                    autocomplete="off"
-                    data-pack-puzzle-words
-                  ></textarea>
-                  <p class="pack-hint">
-                    Enter 1 to 8 words (A–Z), separated by commas or new lines.
-                  </p>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="pack-group" data-pack-puzzle-section="2" hidden>
-              <legend>Puzzle 3</legend>
-              <div class="pack-fields">
-                <div class="pack-field pack-field-wide">
-                  <label for="pack-puzzle-3-title">Puzzle 3 title</label>
-                  <input
-                    id="pack-puzzle-3-title"
-                    type="text"
-                    value="Puzzle 3"
-                    maxlength="80"
-                    autocomplete="off"
-                    data-pack-puzzle-title
-                  />
-                </div>
-                <div class="pack-field pack-field-wide">
-                  <label for="pack-puzzle-3-words">Puzzle 3 words</label>
-                  <textarea
-                    id="pack-puzzle-3-words"
-                    rows="3"
-                    placeholder="CEDAR, BROOK, OWL"
-                    autocomplete="off"
-                    data-pack-puzzle-words
-                  ></textarea>
-                  <p class="pack-hint">
-                    Enter 1 to 8 words (A–Z), separated by commas or new lines.
-                  </p>
-                </div>
-              </div>
-            </fieldset>
-          </div>
-
-          <fieldset class="pack-group">
-            <legend>Print settings</legend>
-            <div class="pack-fields">
-              <div class="pack-field">
-                <label for="pack-paper">Paper</label>
-                <select id="pack-paper" data-pack-paper>
-                  <option value="letter" selected>US Letter</option>
-                  <option value="a4">A4</option>
-                </select>
-              </div>
-
-              <div class="pack-field">
-                <label for="pack-profile">Print size</label>
-                <select id="pack-profile" data-pack-profile>
-                  <option value="standard" selected>Standard print</option>
-                  <option value="large">Large print</option>
-                  <option value="extra-large">Extra-large print</option>
-                </select>
-              </div>
-
-              <div class="pack-field pack-field-wide">
-                <label class="pack-checkbox-label" for="pack-include-answers">
-                  <input
-                    id="pack-include-answers"
-                    type="checkbox"
-                    checked
-                    data-pack-include-answers
-                  />
-                  <span>Include answer sheets at the end of the PDF</span>
-                </label>
-                <p class="pack-hint">
-                  When checked, all puzzle pages appear first followed by matching answer sheets.
-                  Uncheck to print puzzle pages only.
-                </p>
-              </div>
-            </div>
-          </fieldset>
-
-          <div class="pack-actions">
-            <button type="submit" class="pack-btn pack-btn-primary" data-pack-generate>
-              Generate pack
-            </button>
-            <button type="button" class="pack-btn" data-pack-prepare-pdf disabled>
-              Prepare PDF
-            </button>
-            <button type="button" class="pack-btn pack-btn-cancel" data-pack-cancel hidden>
-              Cancel
-            </button>
-          </div>
-
-          <p class="pack-status" role="status" aria-live="polite" data-pack-status>
-            Enter 1 to 8 words for each active puzzle, then select Generate pack.
+    <div class="page page-wide">
+      <main id="main-content">
+        <header class="page-header">
+          <p class="eyebrow">Private Browser Generator</p>
+          <h1>Custom Word Search Pack Generator</h1>
+          <p class="intro">
+            Build a printable 2- or 3-puzzle word search pack directly on your device. Enter a
+            separate word list for each puzzle, choose one shared grid size, preview every verified
+            grid, and prepare a single PDF with optional answer sheets.
           </p>
+          <nav class="related-nav" aria-label="Related pages">
+            <a class="pill-link" href="/printables/woodland-pack/">Woodland 3-Puzzle Pack</a>
+            <a class="pill-link" href="/play/word-search/">Single Word Search &amp; Generator</a>
+          </nav>
+        </header>
 
-          <div class="pack-pdf-actions" data-pack-pdf-actions hidden>
-            <a class="pack-link" data-pack-save-pdf>Save PDF</a>
-            <a class="pack-link" target="_blank" rel="noopener noreferrer" data-pack-open-pdf>
-              Open PDF
-            </a>
-          </div>
-        </form>
+        <section class="card overview-card" aria-labelledby="pack-how-it-works">
+          <h2 id="pack-how-it-works">How custom puzzle packs work</h2>
+          <ul class="overview-list">
+            <li>
+              <strong>Private by design:</strong> Your titles, word lists, and generated grids stay
+              in browser memory and are never uploaded or saved to browser storage.
+            </li>
+            <li>
+              <strong>Two or three independent lists:</strong> Enter 1 to 8 English words (A–Z, at
+              least 2 letters each) per puzzle on a shared 7×7, 9×9, or 11×11 grid.
+            </li>
+            <li>
+              <strong>Distinct repeatable grids:</strong> Each puzzle uses its own deterministic
+              seed derived from your base seed, so you can even repeat the same words across lists
+              for different grids.
+            </li>
+            <li>
+              <strong>Flexible printing:</strong> Export US Letter or A4 PDFs in standard, large, or
+              extra-large print. Answer sheets are included at the end by default and can be turned
+              off when you only need puzzle pages.
+            </li>
+          </ul>
+        </section>
 
         <section
-          class="pack-preview"
-          aria-labelledby="pack-preview-heading"
-          data-pack-preview
-          hidden
+          class="card generator-card"
+          aria-labelledby="pack-builder-heading"
+          data-custom-pack
         >
-          <h2 id="pack-preview-heading">Pack Preview</h2>
-          <div class="pack-preview-list" data-pack-preview-list></div>
+          <div class="generator-banner">
+            <h2 id="pack-builder-heading">Build Your Puzzle Pack</h2>
+            <p class="generator-banner-note">
+              Validated locally in your browser · US Letter &amp; A4 PDF output
+            </p>
+          </div>
+
+          <div class="pack-workspace">
+            <div class="pack-editor-pane">
+              <p class="pack-noscript" data-pack-noscript-note>
+                Enable JavaScript to enter custom word lists, preview your puzzles, and prepare a
+                printable pack PDF on your device.
+              </p>
+
+              <form class="pack-form" data-pack-form hidden novalidate>
+                <fieldset class="pack-group">
+                  <legend>Pack settings</legend>
+                  <div class="pack-fields">
+                    <div class="pack-field pack-field-wide">
+                      <label for="pack-title">Pack title</label>
+                      <input
+                        id="pack-title"
+                        type="text"
+                        value="Custom Word Search Pack"
+                        maxlength="80"
+                        autocomplete="off"
+                        data-pack-title
+                      />
+                      <p class="pack-hint">
+                        Used for the PDF document title (1 to 80 printable ASCII characters).
+                      </p>
+                    </div>
+
+                    <div class="pack-field">
+                      <label for="pack-count">Number of puzzles</label>
+                      <select id="pack-count" data-pack-count>
+                        <option value="2" selected>2 puzzles</option>
+                        <option value="3">3 puzzles</option>
+                      </select>
+                    </div>
+
+                    <div class="pack-field">
+                      <label for="pack-size">Shared grid size</label>
+                      <select id="pack-size" data-pack-size>
+                        <option value="7" selected>7×7</option>
+                        <option value="9">9×9</option>
+                        <option value="11">11×11</option>
+                      </select>
+                    </div>
+
+                    <div class="pack-field pack-field-wide">
+                      <label for="pack-seed">Base seed</label>
+                      <input
+                        id="pack-seed"
+                        type="text"
+                        inputmode="numeric"
+                        value="42"
+                        autocomplete="off"
+                        data-pack-seed
+                      />
+                      <p class="pack-hint">
+                        Whole number from 0 to 4294967295. Puzzle 1 uses this seed, Puzzle 2 uses
+                        seed + 1, and Puzzle 3 uses seed + 2 so every puzzle is distinct and
+                        repeatable.
+                      </p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="pack-slots">
+                  <fieldset class="pack-group" data-pack-puzzle-section="0">
+                    <legend>Puzzle 1</legend>
+                    <div class="pack-fields">
+                      <div class="pack-field pack-field-wide">
+                        <label for="pack-puzzle-1-title">Puzzle 1 title</label>
+                        <input
+                          id="pack-puzzle-1-title"
+                          type="text"
+                          value="Puzzle 1"
+                          maxlength="80"
+                          autocomplete="off"
+                          data-pack-puzzle-title
+                        />
+                      </div>
+                      <div class="pack-field pack-field-wide">
+                        <label for="pack-puzzle-1-words">Puzzle 1 words</label>
+                        <textarea
+                          id="pack-puzzle-1-words"
+                          rows="3"
+                          placeholder="MAPLE, FERN, PINE"
+                          autocomplete="off"
+                          data-pack-puzzle-words
+                        ></textarea>
+                        <p class="pack-hint">
+                          Enter 1 to 8 words (A–Z), separated by commas or new lines.
+                        </p>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="pack-group" data-pack-puzzle-section="1">
+                    <legend>Puzzle 2</legend>
+                    <div class="pack-fields">
+                      <div class="pack-field pack-field-wide">
+                        <label for="pack-puzzle-2-title">Puzzle 2 title</label>
+                        <input
+                          id="pack-puzzle-2-title"
+                          type="text"
+                          value="Puzzle 2"
+                          maxlength="80"
+                          autocomplete="off"
+                          data-pack-puzzle-title
+                        />
+                      </div>
+                      <div class="pack-field pack-field-wide">
+                        <label for="pack-puzzle-2-words">Puzzle 2 words</label>
+                        <textarea
+                          id="pack-puzzle-2-words"
+                          rows="3"
+                          placeholder="ACORN, MOSS, BIRCH"
+                          autocomplete="off"
+                          data-pack-puzzle-words
+                        ></textarea>
+                        <p class="pack-hint">
+                          Enter 1 to 8 words (A–Z), separated by commas or new lines.
+                        </p>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="pack-group" data-pack-puzzle-section="2" hidden>
+                    <legend>Puzzle 3</legend>
+                    <div class="pack-fields">
+                      <div class="pack-field pack-field-wide">
+                        <label for="pack-puzzle-3-title">Puzzle 3 title</label>
+                        <input
+                          id="pack-puzzle-3-title"
+                          type="text"
+                          value="Puzzle 3"
+                          maxlength="80"
+                          autocomplete="off"
+                          data-pack-puzzle-title
+                        />
+                      </div>
+                      <div class="pack-field pack-field-wide">
+                        <label for="pack-puzzle-3-words">Puzzle 3 words</label>
+                        <textarea
+                          id="pack-puzzle-3-words"
+                          rows="3"
+                          placeholder="CEDAR, BROOK, OWL"
+                          autocomplete="off"
+                          data-pack-puzzle-words
+                        ></textarea>
+                        <p class="pack-hint">
+                          Enter 1 to 8 words (A–Z), separated by commas or new lines.
+                        </p>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <fieldset class="pack-group">
+                  <legend>Print settings</legend>
+                  <div class="pack-fields">
+                    <div class="pack-field">
+                      <label for="pack-paper">Paper</label>
+                      <select id="pack-paper" data-pack-paper>
+                        <option value="letter" selected>US Letter</option>
+                        <option value="a4">A4</option>
+                      </select>
+                    </div>
+
+                    <div class="pack-field">
+                      <label for="pack-profile">Print size</label>
+                      <select id="pack-profile" data-pack-profile>
+                        <option value="standard" selected>Standard print</option>
+                        <option value="large">Large print</option>
+                        <option value="extra-large">Extra-large print</option>
+                      </select>
+                    </div>
+
+                    <div class="pack-field pack-field-wide">
+                      <label class="pack-checkbox-label" for="pack-include-answers">
+                        <input
+                          id="pack-include-answers"
+                          type="checkbox"
+                          checked
+                          data-pack-include-answers
+                        />
+                        <span>Include answer sheets at the end of the PDF</span>
+                      </label>
+                      <p class="pack-hint">
+                        When checked, all puzzle pages appear first followed by matching answer
+                        sheets. Uncheck to print puzzle pages only.
+                      </p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="pack-actions">
+                  <button type="submit" class="pack-btn pack-btn-primary" data-pack-generate>
+                    Generate pack
+                  </button>
+                  <button type="button" class="pack-btn" data-pack-prepare-pdf disabled>
+                    Prepare PDF
+                  </button>
+                  <button type="button" class="pack-btn pack-btn-cancel" data-pack-cancel hidden>
+                    Cancel
+                  </button>
+                </div>
+
+                <p class="pack-status" role="status" aria-live="polite" data-pack-status>
+                  Enter 1 to 8 words for each active puzzle, then select Generate pack.
+                </p>
+
+                <div class="pack-pdf-actions" data-pack-pdf-actions hidden>
+                  <a class="pack-link pack-link-primary" data-pack-save-pdf>Save PDF</a>
+                  <a
+                    class="pack-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-pack-open-pdf
+                  >
+                    Open PDF
+                  </a>
+                </div>
+              </form>
+            </div>
+
+            <div class="pack-preview-pane">
+              <section
+                class="pack-preview"
+                aria-labelledby="pack-preview-heading"
+                data-pack-preview
+                hidden
+              >
+                <div class="pack-preview-top">
+                  <h2 id="pack-preview-heading">Pack Preview</h2>
+                  <p class="pack-preview-note">
+                    Review each verified grid and word list before preparing your PDF.
+                  </p>
+                </div>
+                <div class="pack-preview-list" data-pack-preview-list></div>
+              </section>
+
+              <div class="pack-preview-empty">
+                <p class="pack-preview-empty-kicker">Live Sheet Preview</p>
+                <p class="pack-preview-empty-title">Your puzzle sheets will appear here</p>
+                <p class="pack-preview-empty-copy">
+                  Enter 1 to 8 words for each active puzzle and select <strong>Generate pack</strong
+                  > to inspect every verified letter grid, word list, and derived seed before
+                  preparing your PDF.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
-      </section>
-    </main>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Custom word lists, generated grids, and PDFs stay in your browser memory and never leave
+          your device.
+        </p>
+      </footer>
+    </div>
 
     <script>
       import { initCustomWordSearchPack } from '../../scripts/custom-word-search-pack';
@@ -291,132 +355,98 @@ const pageDescription =
     </script>
 
     <style>
-      :root {
-        --bg-paper: #f6f2e9;
-        --bg-card: #fbf9f3;
-        --bg-cell: #fffdf8;
-        --ink-primary: #1b3022;
-        --ink-muted: #4b5d50;
-        --border-stone: #d5ccb9;
-        --border-strong: #6e7d6c;
-        --accent-moss: #2f5a3d;
-        --accent-moss-soft: #e0ece2;
-        --error-border: #8c2d19;
-        --focus-ring: #1d4e89;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background-color: var(--bg-paper);
-        color: var(--ink-primary);
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.5;
-        -webkit-text-size-adjust: 100%;
-      }
-
-      .page {
-        max-width: 60rem;
-        margin: 0 auto;
-        padding: 1.25rem 0.75rem 2.5rem;
-      }
-
       .page-header {
-        margin-bottom: 1.25rem;
-        border-bottom: 1px solid var(--border-stone);
-        padding-bottom: 1rem;
+        margin-bottom: 1.4rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 2px solid var(--border-stone);
       }
 
-      .site-name {
-        margin: 0 0 0.25rem;
-        font-size: 0.875rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--accent-moss);
-      }
-
-      h1,
-      h2 {
-        font-family: Georgia, 'Times New Roman', Times, serif;
-        color: var(--ink-primary);
-        margin-top: 0;
-      }
-
-      h1 {
-        font-size: clamp(1.7rem, 4vw, 2.3rem);
-        line-height: 1.15;
-        margin-bottom: 0.5rem;
-      }
-
-      h2 {
-        font-size: 1.2rem;
-        margin-bottom: 0.65rem;
-      }
-
-      .intro {
-        margin: 0;
-        max-width: 46rem;
-        color: var(--ink-muted);
-      }
-
-      .header-nav {
+      .related-nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.65rem;
-        margin-top: 0.9rem;
-      }
-
-      .nav-link {
-        display: inline-flex;
-        align-items: center;
-        min-height: 2.75rem;
-        max-width: 100%;
-        padding: 0.45rem 0.85rem;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
-        border: 1.5px solid var(--border-strong);
-        border-radius: 0.375rem;
-        font-size: 0.92rem;
-        font-weight: 600;
-        text-decoration: none;
-      }
-
-      .card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-stone);
-        border-radius: 0.5rem;
-        padding: 0.9rem;
+        gap: 0.6rem;
+        margin-top: 1rem;
       }
 
       .overview-card {
-        margin-bottom: 1.25rem;
+        margin-bottom: 1.4rem;
+        border-left: 4px solid var(--ochre);
+      }
+
+      .overview-card h2 {
+        font-size: 1.2rem;
+        margin-bottom: 0.65rem;
       }
 
       .overview-list {
         margin: 0;
         padding-left: 1.2rem;
         display: grid;
-        gap: 0.45rem;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.55rem 1.4rem;
         color: var(--ink-muted);
-        font-size: 0.95rem;
+        font-size: 0.94rem;
       }
 
       .overview-list strong {
-        color: var(--ink-primary);
+        color: var(--pine-dark);
+      }
+
+      .generator-card {
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid var(--border-stone);
+      }
+
+      .generator-banner {
+        background: var(--pine-dark);
+        color: var(--bg-sheet);
+        padding: 1rem 1.1rem;
+        border-bottom: 3px solid var(--ochre);
+      }
+
+      .generator-banner h2 {
+        color: var(--bg-sheet);
+        margin: 0 0 0.2rem;
+        font-size: 1.35rem;
+      }
+
+      .generator-banner-note {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ochre-on-dark);
+        font-weight: 600;
+      }
+
+      .pack-workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        padding: 1rem;
+      }
+
+      .pack-workspace:has([data-pack-form][hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pack-workspace:has([data-pack-form][hidden]) .pack-preview-pane {
+        display: none;
+      }
+
+      .pack-editor-pane,
+      .pack-preview-pane {
+        min-width: 0;
       }
 
       .pack-noscript {
         margin: 0;
-        color: var(--ink-muted);
-        font-size: 0.95rem;
+        padding: 0.85rem 1rem;
+        background: var(--ochre-soft);
+        border: 1px solid var(--ochre-border);
+        border-radius: 0.45rem;
+        color: var(--pine-dark);
+        font-size: 0.96rem;
+        font-weight: 500;
       }
 
       .pack-form {
@@ -424,7 +454,11 @@ const pageDescription =
         gap: 1rem;
       }
 
-      .pack-form[hidden] {
+      .pack-form[hidden],
+      .pack-group[hidden],
+      .pack-btn[hidden],
+      .pack-pdf-actions[hidden],
+      .pack-preview[hidden] {
         display: none;
       }
 
@@ -437,18 +471,18 @@ const pageDescription =
         margin: 0;
         min-width: 0;
         width: 100%;
-        padding: 0.8rem;
+        padding: 0.85rem;
         border: 1px solid var(--border-stone);
         border-radius: 0.45rem;
-        background: var(--bg-paper);
+        background: var(--bg-ivory);
       }
 
       .pack-group legend {
-        padding: 0 0.35rem;
+        padding: 0 0.4rem;
         font-family: Georgia, 'Times New Roman', Times, serif;
         font-size: 1.05rem;
         font-weight: 700;
-        color: var(--ink-primary);
+        color: var(--pine-dark);
       }
 
       .pack-fields {
@@ -465,8 +499,8 @@ const pageDescription =
 
       .pack-field label {
         font-weight: 600;
-        font-size: 1rem;
-        color: var(--ink-primary);
+        font-size: 0.96rem;
+        color: var(--pine-dark);
       }
 
       .pack-field input[type='text'],
@@ -474,8 +508,9 @@ const pageDescription =
       .pack-field select {
         width: 100%;
         min-width: 0;
+        min-height: 2.75rem;
         padding: 0.55rem 0.7rem;
-        background: var(--bg-cell);
+        background: var(--bg-sheet);
         color: var(--ink-primary);
         border: 1.5px solid var(--border-strong);
         border-radius: 0.375rem;
@@ -485,6 +520,7 @@ const pageDescription =
       }
 
       .pack-field textarea {
+        min-height: 5.25rem;
         resize: vertical;
       }
 
@@ -500,8 +536,8 @@ const pageDescription =
         cursor: pointer;
         padding: 0.25rem 0;
         font-weight: 600;
-        font-size: 1rem;
-        color: var(--ink-primary);
+        font-size: 0.98rem;
+        color: var(--pine-dark);
       }
 
       .pack-checkbox-label input[type='checkbox'] {
@@ -509,12 +545,12 @@ const pageDescription =
         height: 1.25rem;
         margin: 0.15rem 0 0;
         flex: 0 0 auto;
-        accent-color: var(--accent-moss);
+        accent-color: var(--pine-mid);
       }
 
       .pack-hint {
         margin: 0;
-        font-size: 0.88rem;
+        font-size: 0.87rem;
         color: var(--ink-muted);
       }
 
@@ -526,10 +562,6 @@ const pageDescription =
         align-items: center;
       }
 
-      .pack-pdf-actions[hidden] {
-        display: none;
-      }
-
       .pack-btn,
       .pack-link {
         appearance: none;
@@ -538,26 +570,23 @@ const pageDescription =
         justify-content: center;
         min-height: 2.75rem;
         max-width: 100%;
-        padding: 0.55rem 0.95rem;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
+        padding: 0.55rem 1rem;
+        background: var(--bg-sheet);
+        color: var(--pine-dark);
         border: 1.5px solid var(--border-strong);
         border-radius: 0.375rem;
         font: inherit;
-        font-size: 1rem;
+        font-size: 0.98rem;
         font-weight: 600;
         text-decoration: none;
         cursor: pointer;
       }
 
-      .pack-btn[hidden] {
-        display: none;
-      }
-
-      .pack-btn-primary {
-        background: var(--accent-moss);
-        border-color: var(--accent-moss);
-        color: #fffdf8;
+      .pack-btn-primary,
+      .pack-link-primary {
+        background: var(--pine-mid);
+        border-color: var(--pine-mid);
+        color: var(--bg-sheet);
       }
 
       .pack-btn:disabled {
@@ -565,7 +594,6 @@ const pageDescription =
         cursor: not-allowed;
       }
 
-      .nav-link:focus-visible,
       .pack-field input:focus-visible,
       .pack-field textarea:focus-visible,
       .pack-field select:focus-visible,
@@ -576,31 +604,92 @@ const pageDescription =
       }
 
       @media (hover: hover) and (pointer: fine) {
-        .nav-link:hover,
         .pack-btn:not(:disabled):hover,
         .pack-link:hover {
-          background: var(--accent-moss-soft);
-          border-color: var(--accent-moss);
+          background: var(--pine-tint);
+          border-color: var(--pine-mid);
         }
 
-        .pack-btn-primary:not(:disabled):hover {
-          background: var(--ink-primary);
-          border-color: var(--ink-primary);
-          color: #fffdf8;
+        .pack-btn-primary:not(:disabled):hover,
+        .pack-link-primary:hover {
+          background: var(--pine-hover);
+          border-color: var(--pine-hover);
+          color: var(--bg-sheet);
         }
       }
 
       .pack-status {
         margin: 0;
         min-height: 1.5em;
-        font-size: 0.95rem;
-        color: var(--ink-primary);
+        padding: 0.7rem 0.85rem;
+        background: var(--bg-ivory);
+        border: 1px solid var(--border-stone);
+        border-left: 4px solid var(--pine-mid);
+        border-radius: 0.375rem;
+        font-size: 0.94rem;
+        color: var(--pine-dark);
       }
 
-      .pack-preview {
-        margin-top: 1.25rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border-stone);
+      /* Preview Column & Paper Sheets */
+      .pack-preview-pane {
+        background: var(--bg-ivory-deep);
+        border: 1px solid var(--border-stone);
+        border-radius: 0.5rem;
+        padding: 0.9rem;
+      }
+
+      .pack-preview-top {
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 1px solid var(--border-stone);
+      }
+
+      .pack-preview-top h2 {
+        font-size: 1.25rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .pack-preview-note {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      .pack-preview:not([hidden]) + .pack-preview-empty {
+        display: none;
+      }
+
+      .pack-preview-empty {
+        background: var(--bg-sheet);
+        border: 1px dashed var(--border-strong);
+        border-top: 3px solid var(--ochre);
+        border-radius: 0.45rem;
+        padding: 1.35rem 1.1rem;
+        text-align: center;
+      }
+
+      .pack-preview-empty-kicker {
+        margin: 0 0 0.35rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ochre-text);
+      }
+
+      .pack-preview-empty-title {
+        margin: 0 0 0.5rem;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--pine-dark);
+      }
+
+      .pack-preview-empty-copy {
+        margin: 0 auto;
+        max-width: 28rem;
+        font-size: 0.93rem;
+        color: var(--ink-muted);
       }
 
       .pack-preview-list {
@@ -609,35 +698,40 @@ const pageDescription =
       }
 
       .pack-preview-list :global(.pack-preview-item) {
-        background: var(--bg-paper);
+        background: var(--bg-sheet);
         border: 1px solid var(--border-stone);
+        border-top: 3px solid var(--pine-dark);
         border-radius: 0.45rem;
-        padding: 0.75rem;
+        padding: 0.85rem;
         min-width: 0;
+        box-shadow: var(--shadow-card);
       }
 
       .pack-preview-list :global(.pack-preview-header) {
         margin-bottom: 0.75rem;
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid var(--border-stone);
       }
 
       .pack-preview-list :global(.pack-preview-heading) {
         margin: 0 0 0.2rem;
         font-family: Georgia, 'Times New Roman', Times, serif;
-        font-size: 1.08rem;
-        color: var(--ink-primary);
+        font-size: 1.1rem;
+        color: var(--pine-dark);
         overflow-wrap: anywhere;
       }
 
       .pack-preview-list :global(.pack-preview-meta) {
         margin: 0;
-        font-size: 0.88rem;
-        color: var(--ink-muted);
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--ochre-text);
       }
 
       .pack-preview-list :global(.pack-preview-body) {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 1rem;
+        gap: 0.95rem;
         align-items: start;
       }
 
@@ -648,9 +742,10 @@ const pageDescription =
       .pack-preview-list :global(.pack-grid) {
         display: grid;
         grid-template-columns: repeat(var(--pack-cols, 7), minmax(0, 1fr));
-        gap: 0.125rem;
+        gap: 0.14rem;
         width: 100%;
-        max-width: 28rem;
+        max-width: 26rem;
+        margin: 0 auto;
       }
 
       .pack-preview-list :global(.pack-cell) {
@@ -659,24 +754,27 @@ const pageDescription =
         justify-content: center;
         min-width: 0;
         aspect-ratio: 1 / 1;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
+        background: var(--bg-card);
+        color: var(--pine-dark);
         border: 1px solid var(--border-stone);
         border-radius: 0.2rem;
         font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
-        font-size: clamp(0.7rem, 2.8vw, 1.1rem);
+        font-size: clamp(0.66rem, 2.6vw, 1.05rem);
         font-weight: 700;
+        line-height: 1;
       }
 
       .pack-preview-list :global(.pack-preview-words) {
         min-width: 0;
+        padding-top: 0.65rem;
+        border-top: 1px dashed var(--border-stone);
       }
 
       .pack-preview-list :global(.pack-preview-words h4) {
-        margin: 0 0 0.5rem;
+        margin: 0 0 0.45rem;
         font-family: Georgia, 'Times New Roman', Times, serif;
-        font-size: 0.98rem;
-        color: var(--ink-primary);
+        font-size: 0.96rem;
+        color: var(--pine-dark);
       }
 
       .pack-preview-list :global(.pack-word-list) {
@@ -684,32 +782,23 @@ const pageDescription =
         margin: 0;
         padding: 0;
         display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
         gap: 0.4rem;
       }
 
       .pack-preview-list :global(.pack-word-item) {
-        padding: 0.38rem 0.6rem;
-        background: var(--bg-cell);
+        padding: 0.35rem 0.55rem;
+        background: var(--bg-ivory);
         border: 1px solid var(--border-stone);
-        border-radius: 0.35rem;
-        font-weight: 600;
+        border-radius: 0.3rem;
+        font-size: 0.88rem;
+        font-weight: 700;
         letter-spacing: 0.06em;
+        color: var(--pine-dark);
         overflow-wrap: anywhere;
       }
 
-      @media (min-width: 768px) {
-        .page {
-          padding: 2rem 1.5rem 3rem;
-        }
-
-        .card {
-          padding: 1.25rem;
-        }
-
-        .pack-group {
-          padding: 1rem;
-        }
-
+      @media (min-width: 640px) {
         .pack-fields {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -717,18 +806,51 @@ const pageDescription =
         .pack-field-wide {
           grid-column: 1 / -1;
         }
+      }
+
+      @media (min-width: 768px) {
+        .overview-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .generator-banner {
+          padding: 1.15rem 1.4rem;
+        }
+
+        .pack-workspace {
+          padding: 1.35rem;
+        }
+
+        .pack-group {
+          padding: 1rem;
+        }
+
+        .pack-preview-pane {
+          padding: 1.1rem;
+        }
 
         .pack-preview-list :global(.pack-preview-item) {
           padding: 1rem;
         }
 
-        .pack-preview-list :global(.pack-preview-body) {
-          grid-template-columns: minmax(0, 1.35fr) minmax(13rem, 0.9fr);
+        .pack-preview-list :global(.pack-grid) {
+          gap: 0.18rem;
+        }
+      }
+
+      @media (min-width: 900px) {
+        .pack-workspace {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          align-items: start;
           gap: 1.5rem;
         }
 
-        .pack-preview-list :global(.pack-grid) {
-          gap: 0.2rem;
+        .pack-preview-pane {
+          min-height: 16rem;
+        }
+
+        .pack-preview-list :global(.pack-cell) {
+          font-size: clamp(0.7rem, 1.3vw, 1rem);
         }
       }
     </style>

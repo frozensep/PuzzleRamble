@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-02 · PuzzleRamble UI refresh
+
+- Antigravity implemented the approved design in job `fb2f75507b574b9596b83d00e18ef4fc` and added homepage refinements in `82424b366eb34f9e9c807c0a72987265`. The homepage features daily play and three original theme images. The catalog shows previews from actual puzzle grids. The pack editor places the form and preview side by side on desktop and stacks them on mobile.
+- Codex independently built both configured and local previews. Chromium and WebKit verified 320 and 1440 CSS pixel layouts and custom pack PDF preparation. Keyboard, cancellation, stale response, URL cleanup and the static fallback passed. All 54 tests passed. The configured build retained 20 sitemap URLs, 30 dated challenges and 186 prepared PDFs.
+
 ## 2026-12-02 · Seven launch collections
 
 - Antigravity added 14 recipes in job `1a80d506875d4509b9bc2e7c7ebd3e0c` and corrected the Concert Instruments description in `9723c21b898b44f7bd754fc7f3670cc5`. Codex generated and validated the 14 puzzles and confirmed the prior ten prepared manifest entries were identical.

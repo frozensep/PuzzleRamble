@@ -33,5 +33,6 @@
 | PR-017 | Expand the printable catalog with four themes | Launch content | Antigravity and Codex | PR-016 | DONE | 16 puzzles, 102 PDFs and 42 legacy download paths verified |
 | PR-018 | Generate the launch sitemap | Launch indexing | Antigravity and Codex | PR-017 | DONE | Verified both build modes and 13 matching canonical URLs |
 | PR-019 | Add seven printable launch landing pages | Launch content | Antigravity and Codex | PR-018 | DONE | 20 sitemap URLs, 84 new PDFs and all 102 existing PDF paths verified |
+| PR-020 | Refresh the homepage, printable catalog and pack editor UI | Launch design | Antigravity and Codex | PR-019 | DONE | Chromium and WebKit passed responsive layout and PDF workflow checks |
 
 Before assignment, expand the implementation task with its exact file scope, deliverables, acceptance criteria, required tests, exclusions, and blockers. Track implementation and review separately. Use BACKLOG → READY → ASSIGNED → IMPLEMENTING → REVIEW → TESTING → APPROVED → DONE for development work.

@@ -1,10 +1,14 @@
 ---
+import '../styles/refresh.css';
+import { revealSolution } from '../../../../packages/puzzle-engine/src/word-search/gameplay.ts';
 import { DAILY_WORD_SEARCH_SCHEDULE } from '../content/daily-word-search.ts';
 import {
   formatCollectionNameList,
+  getPrintableCollectionById,
   PRINTABLE_CATALOG_COLLECTIONS,
   PRINTABLE_CATALOG_PUZZLES,
 } from '../content/printable-catalog.ts';
+import { WOODLAND_PUZZLE } from '../content/woodland.ts';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 const printableCount = PRINTABLE_CATALOG_PUZZLES.length;
@@ -12,6 +16,27 @@ const collectionCount = PRINTABLE_CATALOG_COLLECTIONS.length;
 const collectionNames = formatCollectionNameList(PRINTABLE_CATALOG_COLLECTIONS);
 const dailyCount = DAILY_WORD_SEARCH_SCHEDULE.length;
 const featuredPuzzleTitle = PRINTABLE_CATALOG_PUZZLES[0]?.title ?? 'Woodland Word Search';
+
+const FEATURED_THEMES: readonly {
+  readonly id: string;
+  readonly imageSrc: string;
+}[] = [
+  { id: 'ocean', imageSrc: '/images/themes/ocean.jpg' },
+  { id: 'woodland', imageSrc: '/images/themes/woodland.jpg' },
+  { id: 'space', imageSrc: '/images/themes/space.jpg' },
+];
+
+const featuredCollections = FEATURED_THEMES.flatMap((theme) => {
+  const collection = getPrintableCollectionById(theme.id);
+  return collection ? [{ collection, imageSrc: theme.imageSrc }] : [];
+});
+
+const samplePuzzle = WOODLAND_PUZZLE;
+const highlightedSolution = revealSolution(samplePuzzle)[0];
+const highlightedWord = highlightedSolution?.word ?? '';
+const highlightedCells = new Set<string>(
+  highlightedSolution?.cells.map((cell) => `${cell.row}:${cell.column}`) ?? [],
+);
 
 const pageTitle = 'PuzzleRamble — Play, Print, and Customize Word Searches';
 const pageDescription =
@@ -30,90 +55,202 @@ const pageDescription =
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div class="page">
-      <header class="site-header">
-        <p class="site-name">PuzzleRamble</p>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <p class="site-brand">PuzzleRamble</p>
         <nav class="header-nav" aria-label="Primary">
           <a class="nav-link" href="/daily/word-search/">Today’s Challenge</a>
           <a class="nav-link" href="/play/word-search/">Online Word Search</a>
           <a class="nav-link" href="/printables/">Printable Catalog</a>
           <a class="nav-link" href="/generators/puzzle-pack/">Custom Pack Generator</a>
         </nav>
-      </header>
+      </div>
+    </header>
 
+    <div class="page">
       <main id="main-content">
-        <section class="hero" aria-labelledby="home-heading">
-          <h1 id="home-heading">Play, Print, and Customize Word Searches</h1>
-          <p class="intro">
-            Original, vetted word searches you can play in your browser, print at home in US Letter
-            or A4, or customize privately on your own device without an account.
-          </p>
+        <section class="hero-split" aria-labelledby="home-heading">
+          <div class="hero-copy">
+            <h1 id="home-heading">Today’s Word Search</h1>
+            <p class="intro">
+              Play a fresh 7×7 daily puzzle updated on New York time across {dailyCount} prepared
+              dates, browse {printableCount} free printable word searches for US Letter and A4, or
+              build custom packs privately on your device.
+            </p>
+            <div class="hero-actions">
+              <a class="inline-btn action-link-primary" href="/daily/word-search/">
+                Play today’s challenge
+              </a>
+              <a class="inline-btn" href="/printables/">Browse printable catalog</a>
+            </div>
+          </div>
+
+          <aside class="sample-panel" aria-labelledby="sample-grid-heading">
+            <div class="sample-sheet">
+              <div class="sample-header">
+                <span class="sample-badge" id="sample-grid-heading">Sample grid</span>
+                <span class="sample-meta">
+                  {featuredPuzzleTitle} · {samplePuzzle.rows}×{samplePuzzle.columns}
+                </span>
+              </div>
+
+              <div
+                class="sample-grid"
+                role="img"
+                aria-label={`Sample grid from ${featuredPuzzleTitle}: ${samplePuzzle.rows} by ${samplePuzzle.columns} word search`}
+              >
+                {
+                  samplePuzzle.grid.map((rowChars, rowIndex) =>
+                    rowChars.split('').map((letter, colIndex) => {
+                      const isHighlighted = highlightedCells.has(`${rowIndex}:${colIndex}`);
+                      return (
+                        <span
+                          class={`sample-cell${isHighlighted ? ' sample-cell-highlight' : ''}`}
+                          aria-hidden="true"
+                        >
+                          {letter}
+                        </span>
+                      );
+                    }),
+                  )
+                }
+              </div>
+
+              <ul class="sample-words" aria-label={`Sample words in ${featuredPuzzleTitle}`}>
+                {
+                  samplePuzzle.words.map((word) => (
+                    <li
+                      class={`sample-word${word === highlightedWord ? ' sample-word-highlight' : ''}`}
+                    >
+                      {word}
+                    </li>
+                  ))
+                }
+              </ul>
+
+              <p class="sample-caption">
+                Prepared Woodland example.{' '}
+                <a class="inline-link" href="/play/word-search/">Play this puzzle</a>
+              </p>
+            </div>
+          </aside>
         </section>
 
-        <section class="card-grid" aria-label="Ways to play and print">
-          <article class="card" aria-labelledby="daily-card-heading">
-            <h2 id="daily-card-heading">Today’s Challenge</h2>
-            <p class="card-copy">
-              Play a scheduled 7×7 daily word search updated on New York time, or pick from the
-              dated archive of {dailyCount} prepared puzzles.
-            </p>
-            <a class="action-link action-link-primary" href="/daily/word-search/">
-              Play today’s challenge
-            </a>
-          </article>
+        <section class="paths-section" aria-labelledby="paths-heading">
+          <div class="section-header">
+            <h2 id="paths-heading">Play, Print, or Customize</h2>
+          </div>
+          <div class="paths-grid">
+            <article class="card" aria-labelledby="online-card-heading">
+              <p class="card-kicker">Play Online</p>
+              <h3 id="online-card-heading">Online Word Search</h3>
+              <p class="card-copy">
+                Solve the {featuredPuzzleTitle} 7×7 puzzle with mouse, touch, or keyboard controls,
+                download its PDF, or build a single custom word search locally.
+              </p>
+              <a class="action-link" href="/play/word-search/">Play online word search</a>
+            </article>
 
-          <article class="card" aria-labelledby="online-card-heading">
-            <h2 id="online-card-heading">Online Word Search</h2>
-            <p class="card-copy">
-              Solve the {featuredPuzzleTitle} 7×7 puzzle with mouse, touch, or keyboard controls,
-              download its PDF, or build a single custom word search locally.
-            </p>
-            <a class="action-link" href="/play/word-search/">Play online word search</a>
-          </article>
+            <article class="card" aria-labelledby="catalog-card-heading">
+              <p class="card-kicker">Print at Home</p>
+              <h3 id="catalog-card-heading">Printable Catalog</h3>
+              <p class="card-copy">
+                Browse {printableCount} vetted printable word searches across {collectionCount}{' '}
+                themed collections ({collectionNames}), large-print editions, and the prepared
+                Woodland pack.
+              </p>
+              <a class="action-link" href="/printables/">Browse printable catalog</a>
+            </article>
 
-          <article class="card" aria-labelledby="catalog-card-heading">
-            <h2 id="catalog-card-heading">Printable Catalog</h2>
-            <p class="card-copy">
-              Browse {printableCount} vetted printable word searches across {collectionCount} themed
-              collections ({collectionNames}), large-print editions, and the prepared Woodland pack
-              combining woodland puzzles and matching answer sheets.
-            </p>
-            <a class="action-link" href="/printables/">Browse printable catalog</a>
-          </article>
-
-          <article class="card" aria-labelledby="generator-card-heading">
-            <h2 id="generator-card-heading">Custom Pack Generator</h2>
-            <p class="card-copy">
-              Combine 2 or 3 independent word lists in your browser to preview verified grids and
-              export a private printable PDF pack with optional answer sheets.
-            </p>
-            <a class="action-link" href="/generators/puzzle-pack/">Create a custom puzzle pack</a>
-          </article>
+            <article class="card" aria-labelledby="generator-card-heading">
+              <p class="card-kicker">Custom Packs</p>
+              <h3 id="generator-card-heading">Custom Pack Generator</h3>
+              <p class="card-copy">
+                Combine 2 or 3 independent word lists in your browser to preview verified grids and
+                export a private printable PDF pack with optional answer sheets.
+              </p>
+              <a class="action-link" href="/generators/puzzle-pack/">
+                Create a custom puzzle pack
+              </a>
+            </article>
+          </div>
         </section>
 
         <section class="themes-section" aria-labelledby="themes-heading">
           <div class="section-header">
             <h2 id="themes-heading">Printable Themes ({collectionCount} Collections)</h2>
-            <a class="inline-link" href="/large-print/word-search/">Browse large-print editions</a>
+            <div class="section-actions">
+              <a class="pill-link action-link-ochre" href="/large-print/word-search/">
+                Browse large-print editions
+              </a>
+              <a class="pill-link" href="/printables/woodland-pack/">Woodland 3-Puzzle Pack</a>
+            </div>
           </div>
-          <ul class="theme-grid" aria-label="Printable word search collections">
+
+          <div class="featured-themes-grid" aria-label="Featured printable themes">
             {
-              PRINTABLE_CATALOG_COLLECTIONS.map((collection) => {
+              featuredCollections.map(({ collection, imageSrc }) => {
                 const count = collection.puzzles.length;
                 const label = count === 1 ? 'puzzle' : 'puzzles';
+                const sampleWords = collection.puzzles[0]?.puzzle.words ?? [];
                 return (
-                  <li class="theme-item">
-                    <a class="theme-link" href={collection.href}>
-                      <span class="theme-title">{collection.title}</span>
-                      <span class="theme-meta">
-                        {count} {label}
-                      </span>
-                    </a>
-                  </li>
+                  <article
+                    class="card featured-theme-card"
+                    aria-labelledby={`featured-theme-${collection.id}`}
+                  >
+                    <div class="featured-theme-media">
+                      <img
+                        class="featured-theme-image"
+                        src={imageSrc}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="featured-theme-body">
+                      <p class="card-kicker">
+                        {count} {label} · US Letter &amp; A4
+                      </p>
+                      <h3 id={`featured-theme-${collection.id}`}>{collection.title}</h3>
+                      <p class="card-copy">{collection.description}</p>
+                      {sampleWords.length > 0 && (
+                        <ul class="theme-word-chips" aria-label={`Sample ${collection.name} words`}>
+                          {sampleWords.map((word) => (
+                            <li class="theme-word-chip">{word}</li>
+                          ))}
+                        </ul>
+                      )}
+                      <a class="action-link" href={collection.href}>
+                        Explore {collection.title}
+                      </a>
+                    </div>
+                  </article>
                 );
               })
             }
-          </ul>
+          </div>
+
+          <div class="all-themes-block">
+            <h3 class="all-themes-heading">All {collectionCount} Printable Collections</h3>
+            <ul class="theme-grid" aria-label="Printable word search collections">
+              {
+                PRINTABLE_CATALOG_COLLECTIONS.map((collection) => {
+                  const count = collection.puzzles.length;
+                  const label = count === 1 ? 'puzzle' : 'puzzles';
+                  return (
+                    <li class="theme-item">
+                      <a class="theme-link" href={collection.href}>
+                        <span class="theme-title">{collection.title}</span>
+                        <span class="theme-meta">
+                          {count} {label}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </div>
         </section>
       </main>
 
@@ -126,209 +263,232 @@ const pageDescription =
     </div>
 
     <style>
-      :root {
-        --bg-paper: #f6f2e9;
-        --bg-card: #fbf9f3;
-        --bg-cell: #fffdf8;
-        --ink-primary: #1b3022;
-        --ink-muted: #4b5d50;
-        --border-stone: #d5ccb9;
-        --border-strong: #6e7d6c;
-        --accent-moss: #2f5a3d;
-        --accent-moss-soft: #e0ece2;
-        --focus-ring: #1d4e89;
+      .hero-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: center;
+        padding-bottom: 2rem;
+        border-bottom: 2px solid var(--border-stone);
       }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
+      .hero-copy {
+        min-width: 0;
       }
 
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background-color: var(--bg-paper);
-        color: var(--ink-primary);
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.5;
-        -webkit-text-size-adjust: 100%;
-      }
-
-      .skip-link {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      .skip-link:focus-visible {
-        position: fixed;
-        top: 0.75rem;
-        left: 0.75rem;
-        z-index: 10;
-        width: auto;
-        height: auto;
-        margin: 0;
-        padding: 0.55rem 0.9rem;
-        overflow: visible;
-        clip-path: none;
-        white-space: normal;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
-        border: 2px solid var(--accent-moss);
-        border-radius: 0.375rem;
-        font-weight: 600;
-        text-decoration: none;
-        outline: 3px solid var(--focus-ring);
-        outline-offset: 2px;
-      }
-
-      .page {
-        max-width: 60rem;
-        margin: 0 auto;
-        padding: 1.25rem 0.75rem 2.5rem;
-      }
-
-      .site-header {
-        margin-bottom: 1.5rem;
-        border-bottom: 1px solid var(--border-stone);
-        padding-bottom: 1rem;
-      }
-
-      .site-name {
-        margin: 0 0 0.65rem;
-        font-size: 0.875rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--accent-moss);
-      }
-
-      .header-nav {
+      .hero-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.55rem;
+        gap: 0.7rem;
+        margin-top: 1.25rem;
       }
 
-      .nav-link,
-      .inline-link {
+      .hero-actions .inline-btn {
+        flex: 1 1 12.5rem;
+      }
+
+      .sample-panel {
+        min-width: 0;
+        background: var(--bg-ivory-deep);
+        border: 1px solid var(--border-stone);
+        border-radius: 0.65rem;
+        padding: 0.85rem;
+      }
+
+      .sample-sheet {
+        background: var(--bg-sheet);
+        border: 1px solid var(--border-stone);
+        border-top: 4px solid var(--pine-dark);
+        border-radius: 0.45rem;
+        padding: 0.9rem;
+        box-shadow: var(--shadow-sheet);
+      }
+
+      .sample-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem 0.65rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid var(--border-stone);
+      }
+
+      .sample-badge {
         display: inline-flex;
         align-items: center;
-        min-height: 2.75rem;
-        max-width: 100%;
-        padding: 0.45rem 0.85rem;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
-        border: 1.5px solid var(--border-strong);
-        border-radius: 0.375rem;
-        font-size: 0.92rem;
+        padding: 0.18rem 0.55rem;
+        background: var(--ochre-soft);
+        border: 1px solid var(--ochre-border);
+        border-radius: 0.25rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ochre-text);
+      }
+
+      .sample-meta {
+        font-size: 0.84rem;
         font-weight: 600;
-        text-decoration: none;
-        overflow-wrap: break-word;
-      }
-
-      .hero {
-        margin-bottom: 1.5rem;
-      }
-
-      h1,
-      h2 {
-        font-family: Georgia, 'Times New Roman', Times, serif;
-        color: var(--ink-primary);
-        margin-top: 0;
-        overflow-wrap: break-word;
-      }
-
-      h1 {
-        font-size: clamp(1.7rem, 4vw, 2.35rem);
-        line-height: 1.15;
-        margin-bottom: 0.55rem;
-      }
-
-      h2 {
-        font-size: 1.25rem;
-        line-height: 1.25;
-        margin-bottom: 0.45rem;
-      }
-
-      .intro {
-        margin: 0;
-        max-width: 44rem;
         color: var(--ink-muted);
       }
 
-      .card-grid,
+      .sample-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 0.2rem;
+        width: 100%;
+        max-width: 21rem;
+        margin: 0 auto 0.8rem;
+      }
+
+      .sample-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        aspect-ratio: 1 / 1;
+        background: var(--bg-card);
+        color: var(--pine-dark);
+        border: 1px solid var(--border-stone);
+        border-radius: 0.22rem;
+        font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
+        font-size: clamp(0.78rem, 3.3vw, 1.02rem);
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .sample-cell-highlight {
+        background: var(--ochre-soft);
+        border-color: var(--ochre-border);
+        color: var(--pine-dark);
+      }
+
+      .sample-words {
+        list-style: none;
+        margin: 0 auto 0.7rem;
+        padding: 0;
+        max-width: 21rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.35rem;
+      }
+
+      .sample-word {
+        padding: 0.16rem 0.48rem;
+        background: var(--bg-ivory);
+        border: 1px solid var(--border-stone);
+        border-radius: 0.25rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--ink-primary);
+      }
+
+      .sample-word-highlight {
+        background: var(--ochre-soft);
+        border-color: var(--ochre-border);
+        color: var(--ochre-text);
+      }
+
+      .sample-caption {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      .paths-section,
+      .themes-section {
+        margin-top: 2.25rem;
+      }
+
+      .paths-grid,
+      .featured-themes-grid,
       .theme-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 1.1rem;
       }
 
-      .card,
-      .theme-link {
+      .card-kicker {
+        margin: 0 0 0.3rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--ochre-text);
+      }
+
+      .card.featured-theme-card {
+        padding: 0;
+        overflow: hidden;
+        border-top: 3px solid var(--pine-mid);
+      }
+
+      .featured-theme-media {
+        aspect-ratio: 16 / 10;
+        width: 100%;
+        background: var(--bg-ivory-deep);
+        border-bottom: 1px solid var(--border-stone);
+        overflow: hidden;
+      }
+
+      .featured-theme-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .featured-theme-body {
         display: flex;
         flex-direction: column;
-        min-width: 0;
-        background: var(--bg-card);
-        border: 1px solid var(--border-stone);
-        border-radius: 0.5rem;
-        padding: 1rem;
-      }
-
-      .card-copy {
-        margin: 0 0 1rem;
-        color: var(--ink-muted);
-        font-size: 0.95rem;
         flex: 1 1 auto;
+        min-width: 0;
+        padding: 1rem 1rem 1.1rem;
       }
 
-      .action-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 2.75rem;
-        width: 100%;
-        max-width: 100%;
-        padding: 0.55rem 0.9rem;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
-        border: 1.5px solid var(--border-strong);
-        border-radius: 0.375rem;
-        font-size: 0.95rem;
-        font-weight: 600;
-        text-align: center;
-        text-decoration: none;
-        overflow-wrap: break-word;
+      .featured-theme-body .card-copy {
+        margin-bottom: 0.85rem;
       }
 
-      .action-link-primary {
-        background: var(--accent-moss);
-        border-color: var(--accent-moss);
-        color: #fffdf8;
-      }
-
-      .themes-section {
-        margin-top: 2rem;
-      }
-
-      .section-header {
+      .theme-word-chips {
+        list-style: none;
+        margin: 0 0 1.1rem;
+        padding: 0;
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.65rem 1rem;
-        margin-bottom: 1rem;
+        gap: 0.35rem;
       }
 
-      .section-header h2 {
-        margin-bottom: 0;
+      .theme-word-chip {
+        padding: 0.16rem 0.45rem;
+        background: var(--bg-ivory);
+        border: 1px solid var(--border-stone);
+        border-radius: 0.25rem;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--ink-muted);
+      }
+
+      .section-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .all-themes-block {
+        margin-top: 1.75rem;
+      }
+
+      .all-themes-heading {
+        font-size: 1.15rem;
+        margin-bottom: 0.85rem;
       }
 
       .theme-grid {
@@ -343,79 +503,75 @@ const pageDescription =
       }
 
       .theme-link {
+        display: flex;
+        flex-direction: column;
         justify-content: space-between;
-        gap: 0.35rem;
+        gap: 0.25rem;
         min-height: 2.75rem;
         width: 100%;
-        max-width: 100%;
-        color: var(--ink-primary);
+        min-width: 0;
+        padding: 0.85rem 1rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-stone);
+        border-radius: 0.45rem;
+        color: var(--pine-dark);
         text-decoration: none;
         overflow-wrap: break-word;
       }
 
       .theme-title {
         font-family: Georgia, 'Times New Roman', Times, serif;
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         font-weight: 700;
         line-height: 1.25;
-        color: var(--ink-primary);
+        color: var(--pine-dark);
       }
 
       .theme-meta {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         color: var(--ink-muted);
       }
 
       @media (hover: hover) and (pointer: fine) {
-        .nav-link:hover,
-        .action-link:hover,
-        .inline-link:hover,
         .theme-link:hover {
-          background: var(--accent-moss-soft);
-          border-color: var(--accent-moss);
-        }
-
-        .action-link-primary:hover {
-          background: var(--ink-primary);
-          border-color: var(--ink-primary);
-          color: #fffdf8;
+          background: var(--pine-tint);
+          border-color: var(--pine-mid);
         }
       }
 
-      .nav-link:focus-visible,
-      .action-link:focus-visible,
-      .inline-link:focus-visible,
       .theme-link:focus-visible {
         outline: 3px solid var(--focus-ring);
         outline-offset: 2px;
       }
 
-      .site-footer {
-        margin-top: 2rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border-stone);
-        font-size: 0.9rem;
-        color: var(--ink-muted);
-      }
+      @media (min-width: 560px) {
+        .hero-actions .inline-btn {
+          flex: 0 1 auto;
+        }
 
-      .site-footer p {
-        margin: 0;
+        .theme-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       @media (min-width: 768px) {
-        .page {
-          padding: 2rem 1.5rem 3rem;
+        .featured-theme-body {
+          padding: 1.15rem 1.25rem 1.25rem;
+        }
+      }
+
+      @media (min-width: 860px) {
+        .hero-split {
+          grid-template-columns: minmax(0, 1.15fr) minmax(19rem, 0.85fr);
+          gap: 2.25rem;
+          padding-bottom: 2.5rem;
         }
 
-        .card-grid,
+        .paths-grid,
+        .featured-themes-grid,
         .theme-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 1.25rem;
-        }
-
-        .card,
-        .theme-link {
-          padding: 1.25rem;
         }
       }
     </style>
