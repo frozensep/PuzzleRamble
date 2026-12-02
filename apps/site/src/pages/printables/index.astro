@@ -1,29 +1,18 @@
 ---
-import { GARDEN_COLLECTION } from '../../content/garden-collection.ts';
-import { WOODLAND_COLLECTION } from '../../content/woodland-collection.ts';
+import {
+  formatCollectionNameList,
+  PRINTABLE_CATALOG_COLLECTIONS,
+  PRINTABLE_CATALOG_PUZZLES,
+} from '../../content/printable-catalog.ts';
 
-const collections = [
-  {
-    id: 'woodland',
-    title: 'Woodland Collection',
-    href: '/printables/woodland/',
-    summary: `${WOODLAND_COLLECTION.length} calm 7×7 forest word searches in US Letter and A4 across standard, large, and extra-large print sizes.`,
-    entries: WOODLAND_COLLECTION,
-  },
-  {
-    id: 'garden',
-    title: 'Garden Collection',
-    href: '/printables/garden/',
-    summary: `${GARDEN_COLLECTION.length} sunlit 7×7 garden word searches in US Letter and A4 across standard, large, and extra-large print sizes.`,
-    entries: GARDEN_COLLECTION,
-  },
-] as const;
-
-const totalPuzzles = collections.reduce((sum, collection) => sum + collection.entries.length, 0);
+const collections = PRINTABLE_CATALOG_COLLECTIONS;
+const totalPuzzles = PRINTABLE_CATALOG_PUZZLES.length;
+const collectionCount = collections.length;
+const collectionNames = formatCollectionNameList(collections);
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 const pageTitle = 'Printable Word Search Catalog — PuzzleRamble';
 const pageDescription =
-  `Browse ${totalPuzzles} vetted 7×7 printable word searches across Woodland and Garden collections, large-print editions for US Letter and A4, and the prepared Woodland pack.`;
+  `Browse ${totalPuzzles} vetted 7×7 printable word searches across ${collectionCount} themed collections (${collectionNames}), large-print editions for US Letter and A4, and the prepared Woodland pack.`;
 ---
 
 <!doctype html>
@@ -55,38 +44,45 @@ const pageDescription =
         <section class="hero" aria-labelledby="catalog-heading">
           <h1 id="catalog-heading">Printable Word Search Catalog</h1>
           <p class="intro">
-            {totalPuzzles} reviewed 7×7 word searches ready for home printing in US Letter and A4.
-            Jump directly to any puzzle inside its collection, browse large-print editions, or
-            download the prepared Woodland pack.
+            {totalPuzzles} reviewed 7×7 word searches across {collectionCount} themed collections
+            ready for home printing in US Letter and A4. Jump directly to any puzzle inside its
+            collection, browse large-print editions, or download the prepared Woodland pack.
           </p>
         </section>
 
         <section class="catalog-section" aria-labelledby="collections-heading">
-          <h2 id="collections-heading">Themed Collections</h2>
+          <h2 id="collections-heading">Themed Collections ({collectionCount})</h2>
           <div class="card-grid">
             {
-              collections.map((collection) => (
-                <article
-                  class="card"
-                  id={collection.id}
-                  aria-labelledby={`collection-heading-${collection.id}`}
-                >
-                  <h3 id={`collection-heading-${collection.id}`}>{collection.title}</h3>
-                  <p class="card-copy">{collection.summary}</p>
-                  <ul class="puzzle-list" aria-label={`${collection.title} puzzles`}>
-                    {collection.entries.map((entry) => (
-                      <li>
-                        <a class="puzzle-link" href={`${collection.href}#${entry.slug}`}>
-                          {entry.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <a class="action-link" href={collection.href}>
-                    Browse {collection.title}
-                  </a>
-                </article>
-              ))
+              collections.map((collection) => {
+                const puzzleCount = collection.puzzles.length;
+                const puzzleLabel = puzzleCount === 1 ? 'puzzle' : 'puzzles';
+                return (
+                  <article
+                    class="card"
+                    id={collection.id}
+                    aria-labelledby={`collection-heading-${collection.id}`}
+                  >
+                    <h3 id={`collection-heading-${collection.id}`}>{collection.title}</h3>
+                    <p class="card-meta">
+                      {puzzleCount} {puzzleLabel} · US Letter &amp; A4
+                    </p>
+                    <p class="card-copy">{collection.description}</p>
+                    <ul class="puzzle-list" aria-label={`${collection.title} puzzles`}>
+                      {collection.puzzles.map((entry) => (
+                        <li>
+                          <a class="puzzle-link" href={`${collection.href}#${entry.slug}`}>
+                            {entry.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <a class="action-link" href={collection.href}>
+                      Browse {collection.title}
+                    </a>
+                  </article>
+                );
+              })
             }
           </div>
         </section>
@@ -97,8 +93,9 @@ const pageDescription =
             <article class="card" aria-labelledby="large-print-heading">
               <h3 id="large-print-heading">Large-Print Word Searches</h3>
               <p class="card-copy">
-                Browse all {totalPuzzles} Woodland and Garden puzzles grouped for quick access to
-                large and extra-large print PDFs in US Letter and A4.
+                Browse all {totalPuzzles} puzzles across {collectionCount} themed collections
+                ({collectionNames}) grouped for quick access to large and extra-large print PDFs in
+                US Letter and A4.
               </p>
               <a class="action-link" href="/large-print/word-search/">
                 Browse large-print word searches

@@ -1,0 +1,49 @@
+---
+import PrintableCollection from '../../components/PrintableCollection.astro';
+import {
+  EXPANSION_PRINT_COLLECTIONS,
+  type PrintableCollectionPrintBundle,
+} from '../../../../../tools/studio/expansion-print.ts';
+
+export interface Props {
+  readonly collection: PrintableCollectionPrintBundle;
+}
+
+export function getStaticPaths() {
+  return EXPANSION_PRINT_COLLECTIONS.map((collection) => ({
+    params: { collection: collection.id },
+    props: { collection },
+  }));
+}
+
+const { collection } = Astro.props;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
+const puzzleCount = collection.entries.length;
+const puzzleLabel = puzzleCount === 1 ? 'puzzle' : 'puzzles';
+const trimmedDescription = collection.description.trim();
+const descriptionSentence = /[.!?]$/.test(trimmedDescription)
+  ? trimmedDescription
+  : `${trimmedDescription}.`;
+const pageTitle = `${collection.name} Printable Word Search Collection — PuzzleRamble`;
+const pageDescription =
+  `Download ${puzzleCount} vetted 7×7 ${collection.name.toLowerCase()} word search printables in US Letter and A4 across standard, large, and extra-large print sizes. Each PDF includes the puzzle on page 1 and answer sheet on page 2.`;
+const intro =
+  `${descriptionSentence} ${puzzleCount} reviewed 7×7 word search ${puzzleLabel} ready for home printing in US Letter and A4. Every PDF includes the puzzle on page 1 and the matching answer sheet on page 2.`;
+const navLinks = [
+  { href: '/printables/', label: 'All Printable Collections' },
+  { href: '/large-print/word-search/', label: 'Browse Large-Print Word Searches' },
+  { href: '/play/word-search/', label: 'Play Woodland Word Search online' },
+  { href: '/', label: 'Home' },
+] as const;
+---
+
+<PrintableCollection
+  pageTitle={pageTitle}
+  pageDescription={pageDescription}
+  canonicalUrl={canonicalUrl}
+  heading={`${collection.name} Printable Collection`}
+  intro={intro}
+  navLinks={navLinks}
+  collectionAriaLabel={`Printable ${collection.name.toLowerCase()} puzzles`}
+  entries={collection.entries}
+/>

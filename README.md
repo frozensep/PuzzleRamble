@@ -16,7 +16,7 @@ Open the [PuzzleRamble homepage](http://127.0.0.1:4327/) or browse the [printabl
 
 The [Woodland Printable Collection](http://127.0.0.1:4327/printables/woodland/) contains three puzzles. The static build validates the catalog and produces six two-page PDFs per puzzle.
 
-The [Garden Printable Collection](http://127.0.0.1:4327/printables/garden/) adds three more puzzles. [Large-Print Word Searches](http://127.0.0.1:4327/large-print/word-search/) groups the large and extra-large versions from both collections.
+The [printable catalog](http://127.0.0.1:4327/printables/) covers 16 puzzles across Woodland, Garden, Ocean, Space, Weather, and Farm. [Large-Print Word Searches](http://127.0.0.1:4327/large-print/word-search/) groups the large and extra-large editions from all six themes.
 
 The [Daily Word Search](http://127.0.0.1:4327/daily/word-search/) has 30 puzzles scheduled from December 1–30, 2026. It updates on New York time and offers the latest scheduled puzzle after December 30.
 

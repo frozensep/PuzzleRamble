@@ -1,16 +1,21 @@
 ---
 import { DAILY_WORD_SEARCH_SCHEDULE } from '../content/daily-word-search.ts';
-import { GARDEN_COLLECTION } from '../content/garden-collection.ts';
-import { WOODLAND_COLLECTION } from '../content/woodland-collection.ts';
+import {
+  formatCollectionNameList,
+  PRINTABLE_CATALOG_COLLECTIONS,
+  PRINTABLE_CATALOG_PUZZLES,
+} from '../content/printable-catalog.ts';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
-const printableCount = WOODLAND_COLLECTION.length + GARDEN_COLLECTION.length;
+const printableCount = PRINTABLE_CATALOG_PUZZLES.length;
+const collectionCount = PRINTABLE_CATALOG_COLLECTIONS.length;
+const collectionNames = formatCollectionNameList(PRINTABLE_CATALOG_COLLECTIONS);
 const dailyCount = DAILY_WORD_SEARCH_SCHEDULE.length;
-const featuredPuzzleTitle = WOODLAND_COLLECTION[0]?.title ?? 'Woodland Word Search';
+const featuredPuzzleTitle = PRINTABLE_CATALOG_PUZZLES[0]?.title ?? 'Woodland Word Search';
 
 const pageTitle = 'PuzzleRamble — Play, Print, and Customize Word Searches';
 const pageDescription =
-  `Play today’s daily word search or the ${featuredPuzzleTitle} online, browse ${printableCount} free printable and large-print word searches, or build a custom puzzle pack on your device.`;
+  `Play today’s daily word search or the ${featuredPuzzleTitle} online, browse ${printableCount} free printable and large-print word searches across ${collectionCount} themed collections, or build a custom puzzle pack on your device.`;
 ---
 
 <!doctype html>
@@ -69,9 +74,9 @@ const pageDescription =
           <article class="card" aria-labelledby="catalog-card-heading">
             <h2 id="catalog-card-heading">Printable Catalog</h2>
             <p class="card-copy">
-              Browse {printableCount} vetted printable word searches across Woodland and Garden
-              collections, large-print editions, and the prepared Woodland pack combining puzzles
-              and matching answer sheets.
+              Browse {printableCount} vetted printable word searches across {collectionCount} themed
+              collections ({collectionNames}), large-print editions, and the prepared Woodland pack
+              combining woodland puzzles and matching answer sheets.
             </p>
             <a class="action-link" href="/printables/">Browse printable catalog</a>
           </article>
@@ -84,6 +89,31 @@ const pageDescription =
             </p>
             <a class="action-link" href="/generators/puzzle-pack/">Create a custom puzzle pack</a>
           </article>
+        </section>
+
+        <section class="themes-section" aria-labelledby="themes-heading">
+          <div class="section-header">
+            <h2 id="themes-heading">Printable Themes ({collectionCount} Collections)</h2>
+            <a class="inline-link" href="/large-print/word-search/">Browse large-print editions</a>
+          </div>
+          <ul class="theme-grid" aria-label="Printable word search collections">
+            {
+              PRINTABLE_CATALOG_COLLECTIONS.map((collection) => {
+                const count = collection.puzzles.length;
+                const label = count === 1 ? 'puzzle' : 'puzzles';
+                return (
+                  <li class="theme-item">
+                    <a class="theme-link" href={collection.href}>
+                      <span class="theme-title">{collection.title}</span>
+                      <span class="theme-meta">
+                        {count} {label}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
         </section>
       </main>
 
@@ -187,7 +217,8 @@ const pageDescription =
         gap: 0.55rem;
       }
 
-      .nav-link {
+      .nav-link,
+      .inline-link {
         display: inline-flex;
         align-items: center;
         min-height: 2.75rem;
@@ -233,13 +264,15 @@ const pageDescription =
         color: var(--ink-muted);
       }
 
-      .card-grid {
+      .card-grid,
+      .theme-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 1.1rem;
       }
 
-      .card {
+      .card,
+      .theme-link {
         display: flex;
         flex-direction: column;
         min-width: 0;
@@ -281,9 +314,63 @@ const pageDescription =
         color: #fffdf8;
       }
 
+      .themes-section {
+        margin-top: 2rem;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .section-header h2 {
+        margin-bottom: 0;
+      }
+
+      .theme-grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .theme-item {
+        display: flex;
+        min-width: 0;
+      }
+
+      .theme-link {
+        justify-content: space-between;
+        gap: 0.35rem;
+        min-height: 2.75rem;
+        width: 100%;
+        max-width: 100%;
+        color: var(--ink-primary);
+        text-decoration: none;
+        overflow-wrap: break-word;
+      }
+
+      .theme-title {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--ink-primary);
+      }
+
+      .theme-meta {
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+      }
+
       @media (hover: hover) and (pointer: fine) {
         .nav-link:hover,
-        .action-link:hover {
+        .action-link:hover,
+        .inline-link:hover,
+        .theme-link:hover {
           background: var(--accent-moss-soft);
           border-color: var(--accent-moss);
         }
@@ -296,7 +383,9 @@ const pageDescription =
       }
 
       .nav-link:focus-visible,
-      .action-link:focus-visible {
+      .action-link:focus-visible,
+      .inline-link:focus-visible,
+      .theme-link:focus-visible {
         outline: 3px solid var(--focus-ring);
         outline-offset: 2px;
       }
@@ -318,12 +407,14 @@ const pageDescription =
           padding: 2rem 1.5rem 3rem;
         }
 
-        .card-grid {
+        .card-grid,
+        .theme-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 1.25rem;
         }
 
-        .card {
+        .card,
+        .theme-link {
           padding: 1.25rem;
         }
       }

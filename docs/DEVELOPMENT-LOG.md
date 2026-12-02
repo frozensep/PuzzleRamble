@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-02 · Ocean, Space, Weather, and Farm collections
+
+- The owner approved ten new 7×7 word searches. Antigravity recipe job `39e7653078cc433cba413a6832c8e45b` replaced a stalled first assignment. Codex reviewed the vocabulary and pinned ten deterministic puzzles after independent validation.
+- Antigravity publication job `2579a7bb286440e08ab9b923884a4520` wrote the scoped files, but its bridge record stalled. Codex reviewed and built the recovered snapshot in a separate checkout. Antigravity correction `536f8f4b30ca43dfa31e959a46f8b0c6` completed the homepage theme styles and focus rings.
+- Verified all 102 PDF paths, including the 42 existing ones. Independently matched grids and 300 answer markings over 120 new pages, rejected seven invalid manifest mutations, and verified the six collections, 16 puzzle links, 60 new downloads and 64 large-print links in Chromium and WebKit at 320 CSS pixels. The static build and all 54 automated tests passed.
+
 ## 2026-12-02 · Homepage and printable catalog
 
 - Antigravity implemented the two static routes in job `45c03234585b442ab0361d227314ebd3`. Corrections `62c80f34a0c64344958c3e26da747274` and `93971f58718548118ef6dfb746858025` kept the prepared pack description accurate as the catalog grows and separated the catalog footer link from the preceding sentence.
