@@ -1,20 +1,18 @@
 ---
 import '../styles/refresh.css';
-import { revealSolution } from '../../../../packages/puzzle-engine/src/word-search/gameplay.ts';
-import { DAILY_WORD_SEARCH_SCHEDULE } from '../content/daily-word-search.ts';
+import WordSearchBoard from '../components/WordSearchBoard.astro';
 import {
   formatCollectionNameList,
   getPrintableCollectionById,
   PRINTABLE_CATALOG_COLLECTIONS,
   PRINTABLE_CATALOG_PUZZLES,
 } from '../content/printable-catalog.ts';
-import { WOODLAND_PUZZLE } from '../content/woodland.ts';
+import { WOODLAND_FEATURED_PUZZLE } from '../content/woodland.ts';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 const printableCount = PRINTABLE_CATALOG_PUZZLES.length;
 const collectionCount = PRINTABLE_CATALOG_COLLECTIONS.length;
 const collectionNames = formatCollectionNameList(PRINTABLE_CATALOG_COLLECTIONS);
-const dailyCount = DAILY_WORD_SEARCH_SCHEDULE.length;
 const featuredPuzzleTitle = PRINTABLE_CATALOG_PUZZLES[0]?.title ?? 'Woodland Word Search';
 
 const FEATURED_THEMES: readonly {
@@ -31,16 +29,9 @@ const featuredCollections = FEATURED_THEMES.flatMap((theme) => {
   return collection ? [{ collection, imageSrc: theme.imageSrc }] : [];
 });
 
-const samplePuzzle = WOODLAND_PUZZLE;
-const highlightedSolution = revealSolution(samplePuzzle)[0];
-const highlightedWord = highlightedSolution?.word ?? '';
-const highlightedCells = new Set<string>(
-  highlightedSolution?.cells.map((cell) => `${cell.row}:${cell.column}`) ?? [],
-);
-
 const pageTitle = 'PuzzleRamble — Play, Print, and Customize Word Searches';
 const pageDescription =
-  `Play today’s daily word search or the ${featuredPuzzleTitle} online, browse ${printableCount} free printable and large-print word searches across ${collectionCount} themed collections, or build a custom puzzle pack on your device.`;
+  `Play the 12×12 Woodland Word Search on PuzzleRamble, or browse ${printableCount} free printable and large-print word searches across ${collectionCount} themed collections.`;
 ---
 
 <!doctype html>
@@ -69,71 +60,13 @@ const pageDescription =
 
     <div class="page">
       <main id="main-content">
-        <section class="hero-split" aria-labelledby="home-heading">
-          <div class="hero-copy">
-            <h1 id="home-heading">Today’s Word Search</h1>
-            <p class="intro">
-              Play a fresh 7×7 daily puzzle updated on New York time across {dailyCount} prepared
-              dates, browse {printableCount} free printable word searches for US Letter and A4, or
-              build custom packs privately on your device.
-            </p>
-            <div class="hero-actions">
-              <a class="inline-btn action-link-primary" href="/daily/word-search/">
-                Play today’s challenge
-              </a>
-              <a class="inline-btn" href="/printables/">Browse printable catalog</a>
-            </div>
+        <section class="home-game" aria-labelledby="home-heading">
+          <h1 id="home-heading">Woodland Word Search</h1>
+          <WordSearchBoard puzzle={WOODLAND_FEATURED_PUZZLE} />
+          <div class="game-links">
+            <a class="inline-btn action-link-primary" href="/printables/woodland-word-search/">Download PDF</a>
+            <a class="inline-btn" href="/word-searches/">Browse Word Searches</a>
           </div>
-
-          <aside class="sample-panel" aria-labelledby="sample-grid-heading">
-            <div class="sample-sheet">
-              <div class="sample-header">
-                <span class="sample-badge" id="sample-grid-heading">Sample grid</span>
-                <span class="sample-meta">
-                  {featuredPuzzleTitle} · {samplePuzzle.rows}×{samplePuzzle.columns}
-                </span>
-              </div>
-
-              <div
-                class="sample-grid"
-                role="img"
-                aria-label={`Sample grid from ${featuredPuzzleTitle}: ${samplePuzzle.rows} by ${samplePuzzle.columns} word search`}
-              >
-                {
-                  samplePuzzle.grid.map((rowChars, rowIndex) =>
-                    rowChars.split('').map((letter, colIndex) => {
-                      const isHighlighted = highlightedCells.has(`${rowIndex}:${colIndex}`);
-                      return (
-                        <span
-                          class={`sample-cell${isHighlighted ? ' sample-cell-highlight' : ''}`}
-                          aria-hidden="true"
-                        >
-                          {letter}
-                        </span>
-                      );
-                    }),
-                  )
-                }
-              </div>
-
-              <ul class="sample-words" aria-label={`Sample words in ${featuredPuzzleTitle}`}>
-                {
-                  samplePuzzle.words.map((word) => (
-                    <li
-                      class={`sample-word${word === highlightedWord ? ' sample-word-highlight' : ''}`}
-                    >
-                      {word}
-                    </li>
-                  ))
-                }
-              </ul>
-
-              <p class="sample-caption">
-                Prepared Woodland example.{' '}
-                <a class="inline-link" href="/play/word-search/">Play this puzzle</a>
-              </p>
-            </div>
-          </aside>
         </section>
 
         <section class="paths-section" aria-labelledby="paths-heading">
@@ -145,7 +78,7 @@ const pageDescription =
               <p class="card-kicker">Play Online</p>
               <h3 id="online-card-heading">Online Word Search</h3>
               <p class="card-copy">
-                Solve the {featuredPuzzleTitle} 7×7 puzzle with mouse, touch, or keyboard controls,
+                Solve the {featuredPuzzleTitle} {WOODLAND_FEATURED_PUZZLE.rows}×{WOODLAND_FEATURED_PUZZLE.columns} puzzle with mouse, touch, or keyboard controls,
                 download its PDF, or build a single custom word search locally.
               </p>
               <a class="action-link" href="/play/word-search/">Play online word search</a>
@@ -263,142 +196,25 @@ const pageDescription =
     </div>
 
     <style>
-      .hero-split {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.5rem;
-        align-items: center;
+      .home-game {
+        --bg-cell: var(--bg-sheet);
+        --accent-moss: var(--pine-mid);
+        --accent-moss-soft: var(--pine-tint);
+        --accent-ochre: var(--ochre-text);
+        --accent-ochre-soft: var(--ochre-soft);
         padding-bottom: 2rem;
         border-bottom: 2px solid var(--border-stone);
       }
 
-      .hero-copy {
-        min-width: 0;
+      .home-game h1 {
+        margin-bottom: 1rem;
       }
 
-      .hero-actions {
+      .game-links {
         display: flex;
         flex-wrap: wrap;
         gap: 0.7rem;
-        margin-top: 1.25rem;
-      }
-
-      .hero-actions .inline-btn {
-        flex: 1 1 12.5rem;
-      }
-
-      .sample-panel {
-        min-width: 0;
-        background: var(--bg-ivory-deep);
-        border: 1px solid var(--border-stone);
-        border-radius: 0.65rem;
-        padding: 0.85rem;
-      }
-
-      .sample-sheet {
-        background: var(--bg-sheet);
-        border: 1px solid var(--border-stone);
-        border-top: 4px solid var(--pine-dark);
-        border-radius: 0.45rem;
-        padding: 0.9rem;
-        box-shadow: var(--shadow-sheet);
-      }
-
-      .sample-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.4rem 0.65rem;
-        margin-bottom: 0.75rem;
-        padding-bottom: 0.55rem;
-        border-bottom: 1px solid var(--border-stone);
-      }
-
-      .sample-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.18rem 0.55rem;
-        background: var(--ochre-soft);
-        border: 1px solid var(--ochre-border);
-        border-radius: 0.25rem;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--ochre-text);
-      }
-
-      .sample-meta {
-        font-size: 0.84rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-      }
-
-      .sample-grid {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        gap: 0.2rem;
-        width: 100%;
-        max-width: 21rem;
-        margin: 0 auto 0.8rem;
-      }
-
-      .sample-cell {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 0;
-        aspect-ratio: 1 / 1;
-        background: var(--bg-card);
-        color: var(--pine-dark);
-        border: 1px solid var(--border-stone);
-        border-radius: 0.22rem;
-        font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
-        font-size: clamp(0.78rem, 3.3vw, 1.02rem);
-        font-weight: 700;
-        line-height: 1;
-      }
-
-      .sample-cell-highlight {
-        background: var(--ochre-soft);
-        border-color: var(--ochre-border);
-        color: var(--pine-dark);
-      }
-
-      .sample-words {
-        list-style: none;
-        margin: 0 auto 0.7rem;
-        padding: 0;
-        max-width: 21rem;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.35rem;
-      }
-
-      .sample-word {
-        padding: 0.16rem 0.48rem;
-        background: var(--bg-ivory);
-        border: 1px solid var(--border-stone);
-        border-radius: 0.25rem;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        color: var(--ink-primary);
-      }
-
-      .sample-word-highlight {
-        background: var(--ochre-soft);
-        border-color: var(--ochre-border);
-        color: var(--ochre-text);
-      }
-
-      .sample-caption {
-        margin: 0;
-        font-size: 0.84rem;
-        color: var(--ink-muted);
-        text-align: center;
+        margin-top: 1rem;
       }
 
       .paths-section,
@@ -545,10 +361,6 @@ const pageDescription =
       }
 
       @media (min-width: 560px) {
-        .hero-actions .inline-btn {
-          flex: 0 1 auto;
-        }
-
         .theme-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -561,12 +373,6 @@ const pageDescription =
       }
 
       @media (min-width: 860px) {
-        .hero-split {
-          grid-template-columns: minmax(0, 1.15fr) minmax(19rem, 0.85fr);
-          gap: 2.25rem;
-          padding-bottom: 2.5rem;
-        }
-
         .paths-grid,
         .featured-themes-grid,
         .theme-grid {

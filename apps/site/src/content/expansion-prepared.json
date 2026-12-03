@@ -1755,5 +1755,4007 @@
         }
       }
     ]
+  },
+  {
+    "id": "christmas",
+    "title": "Christmas Collection",
+    "description": "Ten 12×12 printable Christmas word searches with ten words and an answer sheet per puzzle.",
+    "puzzles": [
+      {
+        "slug": "christmas-classics",
+        "title": "Christmas Classics",
+        "description": "Find ten words including reindeer, stocking, ornament.",
+        "puzzle": {
+          "id": "ws-v1-a4d1b534eea49efd",
+          "seed": 6200,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "DUXCLORACRCF",
+            "MAORXPHSXEWE",
+            "UIEZBRDXGELI",
+            "TTSRUPFCGDBI",
+            "UNFTBBYNKNQG",
+            "AEHNLRVUAIHN",
+            "KMGWREEBZEOI",
+            "VAIURFTGKRLK",
+            "JNEHTEIONULC",
+            "VRLPIGAKEIYO",
+            "EOSUBORTSLGT",
+            "KATINSELHUMS"
+          ],
+          "words": [
+            "REINDEER",
+            "STOCKING",
+            "ORNAMENT",
+            "WREATH",
+            "SLEIGH",
+            "TINSEL",
+            "CAROL",
+            "HOLLY",
+            "MISTLETOE",
+            "GINGERBREAD"
+          ],
+          "placements": [
+            {
+              "word": "REINDEER",
+              "row": 7,
+              "column": 9,
+              "direction": "N"
+            },
+            {
+              "word": "STOCKING",
+              "row": 11,
+              "column": 11,
+              "direction": "N"
+            },
+            {
+              "word": "ORNAMENT",
+              "row": 10,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "WREATH",
+              "row": 6,
+              "column": 3,
+              "direction": "SE"
+            },
+            {
+              "word": "SLEIGH",
+              "row": 10,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "TINSEL",
+              "row": 11,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "CAROL",
+              "row": 0,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "HOLLY",
+              "row": 5,
+              "column": 10,
+              "direction": "S"
+            },
+            {
+              "word": "MISTLETOE",
+              "row": 1,
+              "column": 0,
+              "direction": "SE"
+            },
+            {
+              "word": "GINGERBREAD",
+              "row": 10,
+              "column": 10,
+              "direction": "NW"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-santas-workshop",
+        "title": "Santa's Workshop",
+        "description": "Find ten words including elves, workbench, hammer.",
+        "puzzle": {
+          "id": "ws-v1-40eca51b17ddc491",
+          "seed": 6201,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "HRSIKULDRMHT",
+            "COSGOBDEUCER",
+            "LCCFNOMRNSPA",
+            "AKGALMEEEFAI",
+            "EIXLAKBVRTIN",
+            "VNSHAKLMYONK",
+            "YGSMRECHAHTF",
+            "GHYOXOBLOOTH",
+            "LOWPOHSKROWG",
+            "TRMWATCPZVWE",
+            "HSULXBKIHIIP",
+            "CEMDGJHWUHTJ"
+          ],
+          "words": [
+            "ELVES",
+            "WORKBENCH",
+            "HAMMER",
+            "PAINT",
+            "TOYMAKER",
+            "TOOLBOX",
+            "DOLL",
+            "TRAIN",
+            "ROCKINGHORSE",
+            "WORKSHOP"
+          ],
+          "placements": [
+            {
+              "word": "ELVES",
+              "row": 6,
+              "column": 5,
+              "direction": "NE"
+            },
+            {
+              "word": "WORKBENCH",
+              "row": 8,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "HAMMER",
+              "row": 5,
+              "column": 3,
+              "direction": "NE"
+            },
+            {
+              "word": "PAINT",
+              "row": 2,
+              "column": 10,
+              "direction": "S"
+            },
+            {
+              "word": "TOYMAKER",
+              "row": 9,
+              "column": 0,
+              "direction": "NE"
+            },
+            {
+              "word": "TOOLBOX",
+              "row": 7,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "DOLL",
+              "row": 1,
+              "column": 6,
+              "direction": "SW"
+            },
+            {
+              "word": "TRAIN",
+              "row": 0,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "ROCKINGHORSE",
+              "row": 0,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "WORKSHOP",
+              "row": 8,
+              "column": 10,
+              "direction": "W"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-decorating-the-tree",
+        "title": "Decorating the Tree",
+        "description": "Find ten words including evergreen, spruce, bauble.",
+        "puzzle": {
+          "id": "ws-v1-7a5dc3efa032840f",
+          "seed": 6202,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "STHGILIJMTYB",
+            "CFIRDINIHRVH",
+            "TINSELBTVIRY",
+            "NUDNALRAGBKT",
+            "SEQELBUABBWR",
+            "PBEVAUJEHOSE",
+            "RWFRIJESANHE",
+            "UMOBGTOPPERS",
+            "CINISRKFESEK",
+            "EPQIQBEFJTYI",
+            "PWTGHZAVJAXR",
+            "LUPUBUOPERCT"
+          ],
+          "words": [
+            "EVERGREEN",
+            "SPRUCE",
+            "BAUBLE",
+            "GARLAND",
+            "TOPPER",
+            "TINSEL",
+            "LIGHTS",
+            "RIBBON",
+            "STAR",
+            "TREESKIRT"
+          ],
+          "placements": [
+            {
+              "word": "EVERGREEN",
+              "row": 11,
+              "column": 8,
+              "direction": "NW"
+            },
+            {
+              "word": "SPRUCE",
+              "row": 4,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "BAUBLE",
+              "row": 4,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "GARLAND",
+              "row": 3,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "TOPPER",
+              "row": 7,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "TINSEL",
+              "row": 2,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "LIGHTS",
+              "row": 0,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "RIBBON",
+              "row": 1,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "STAR",
+              "row": 8,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "TREESKIRT",
+              "row": 3,
+              "column": 11,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-baking",
+        "title": "Christmas Baking",
+        "description": "Find ten words including cinnamon, cloves, nutmeg.",
+        "puzzle": {
+          "id": "ws-v1-e7061c3861fb8630",
+          "seed": 6203,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "UDAIYMAHJBAQ",
+            "VEAPSESSALOM",
+            "SNEEQGFLIVMN",
+            "SCKTRCOOKIEH",
+            "EGAGBBNNAPGK",
+            "LECGSCTWEYGC",
+            "KMTNVKLRDVNI",
+            "NTIIICMOOPOD",
+            "IUUCDEMZVHGA",
+            "RNRIJJJDNESN",
+            "PRFDVCYMNHSK",
+            "SHNOMANNICES"
+          ],
+          "words": [
+            "CINNAMON",
+            "CLOVES",
+            "NUTMEG",
+            "MOLASSES",
+            "COOKIE",
+            "ICING",
+            "SPRINKLES",
+            "SHORTBREAD",
+            "FRUITCAKE",
+            "EGGNOG"
+          ],
+          "placements": [
+            {
+              "word": "CINNAMON",
+              "row": 11,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "CLOVES",
+              "row": 5,
+              "column": 5,
+              "direction": "SE"
+            },
+            {
+              "word": "NUTMEG",
+              "row": 9,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "MOLASSES",
+              "row": 1,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "COOKIE",
+              "row": 3,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "ICING",
+              "row": 9,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "SPRINKLES",
+              "row": 11,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "SHORTBREAD",
+              "row": 9,
+              "column": 10,
+              "direction": "NW"
+            },
+            {
+              "word": "FRUITCAKE",
+              "row": 10,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "EGGNOG",
+              "row": 3,
+              "column": 10,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-dinner",
+        "title": "Christmas Dinner",
+        "description": "Find ten words including turkey, stuffing, gravy.",
+        "puzzle": {
+          "id": "ws-v1-64195225a7301827",
+          "seed": 6204,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "JUQMGNISSERD",
+            "CHGSTUFFINGI",
+            "SMYEKRUTPSKJ",
+            "TBBVIMDXEWFP",
+            "GNIDDUPOYGUA",
+            "SDSTUNTSEHCR",
+            "LKCOOAUSBUIS",
+            "CCFETHPOABON",
+            "FKQODNCPGOII",
+            "WRPGNGRAVYRP",
+            "CTSKHZIKOADS",
+            "YCYRREBNARCA"
+          ],
+          "words": [
+            "TURKEY",
+            "STUFFING",
+            "GRAVY",
+            "CRANBERRY",
+            "PARSNIPS",
+            "PUDDING",
+            "ROAST",
+            "POTATOES",
+            "CHESTNUTS",
+            "DRESSING"
+          ],
+          "placements": [
+            {
+              "word": "TURKEY",
+              "row": 2,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "STUFFING",
+              "row": 1,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "GRAVY",
+              "row": 9,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "CRANBERRY",
+              "row": 11,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "PARSNIPS",
+              "row": 3,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "PUDDING",
+              "row": 4,
+              "column": 6,
+              "direction": "W"
+            },
+            {
+              "word": "ROAST",
+              "row": 9,
+              "column": 10,
+              "direction": "NW"
+            },
+            {
+              "word": "POTATOES",
+              "row": 9,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "CHESTNUTS",
+              "row": 5,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "DRESSING",
+              "row": 0,
+              "column": 11,
+              "direction": "W"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-wrapping-presents",
+        "title": "Wrapping Presents",
+        "description": "Find ten words including paper, ribbon, scissors.",
+        "puzzle": {
+          "id": "ws-v1-07f34d6c1e1a5ff1",
+          "seed": 6205,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "QFMUIBQXBGCP",
+            "LNWUOYKTMOTA",
+            "SCISSORSMFWP",
+            "TISSUELCVTLE",
+            "GNIPPARWXXAR",
+            "MBPYBBCMIWCZ",
+            "QIZFJJZRGATU",
+            "NXMQPARCELLT",
+            "GNAWEPATYLGL",
+            "JOINOBBIRSVI",
+            "WBDNGIFTBOXS",
+            "NUWQSMOUEBHD"
+          ],
+          "words": [
+            "PAPER",
+            "RIBBON",
+            "SCISSORS",
+            "GIFTBOX",
+            "BOW",
+            "TAG",
+            "TAPE",
+            "TISSUE",
+            "PARCEL",
+            "WRAPPING"
+          ],
+          "placements": [
+            {
+              "word": "PAPER",
+              "row": 0,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "RIBBON",
+              "row": 9,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "SCISSORS",
+              "row": 2,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "GIFTBOX",
+              "row": 10,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "BOW",
+              "row": 0,
+              "column": 8,
+              "direction": "SE"
+            },
+            {
+              "word": "TAG",
+              "row": 6,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "TAPE",
+              "row": 8,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "TISSUE",
+              "row": 3,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "PARCEL",
+              "row": 7,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "WRAPPING",
+              "row": 4,
+              "column": 7,
+              "direction": "W"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-music",
+        "title": "Christmas Music",
+        "description": "Find ten words including carol, choir, bells.",
+        "puzzle": {
+          "id": "ws-v1-f2c2d422a1fc318b",
+          "seed": 6206,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "RLZPJRYZFVDB",
+            "ILJSJCONCERT",
+            "OGTIQXCDFRAC",
+            "HDMNWNBHCSDI",
+            "CBMGPCJXYEWE",
+            "UQLEMBELLSDY",
+            "QNORRQLOKLFN",
+            "JARSPCZQNUTM",
+            "XGAVABMQRJBY",
+            "KRCUHARMONYH",
+            "AOHDLUTEQLQY",
+            "IYSUROHCMOLL"
+          ],
+          "words": [
+            "CAROL",
+            "CHOIR",
+            "BELLS",
+            "ORGAN",
+            "HARMONY",
+            "VERSE",
+            "CHORUS",
+            "SINGERS",
+            "CONCERT",
+            "HYMN"
+          ],
+          "placements": [
+            {
+              "word": "CAROL",
+              "row": 9,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "CHOIR",
+              "row": 4,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "BELLS",
+              "row": 5,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "ORGAN",
+              "row": 10,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "HARMONY",
+              "row": 9,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "VERSE",
+              "row": 0,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "CHORUS",
+              "row": 11,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "SINGERS",
+              "row": 1,
+              "column": 3,
+              "direction": "S"
+            },
+            {
+              "word": "CONCERT",
+              "row": 1,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "HYMN",
+              "row": 9,
+              "column": 11,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-market",
+        "title": "Christmas Market",
+        "description": "Find ten words including stall, vendor, lantern.",
+        "puzzle": {
+          "id": "ws-v1-b4b94a9a129a273f",
+          "seed": 6207,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "JNSKPPFOLCWT",
+            "HBNGPRWREATH",
+            "JJYIJEGWKKBD",
+            "KCYUETNMYRSF",
+            "TINSOZYFOGWS",
+            "NHQTEEQDSXDT",
+            "EHTFMLNHAYKA",
+            "MKFAMEFNBCSL",
+            "AYORVKABMYOL",
+            "NEECREDICHIA",
+            "RIMARZIPANKD",
+            "OPYSQLANTERN"
+          ],
+          "words": [
+            "STALL",
+            "VENDOR",
+            "LANTERN",
+            "CRAFTS",
+            "CIDER",
+            "WREATH",
+            "MARZIPAN",
+            "PRETZEL",
+            "ORNAMENT",
+            "KIOSK"
+          ],
+          "placements": [
+            {
+              "word": "STALL",
+              "row": 4,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "VENDOR",
+              "row": 8,
+              "column": 4,
+              "direction": "NE"
+            },
+            {
+              "word": "LANTERN",
+              "row": 11,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "CRAFTS",
+              "row": 9,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "CIDER",
+              "row": 9,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "WREATH",
+              "row": 1,
+              "column": 6,
+              "direction": "E"
+            },
+            {
+              "word": "MARZIPAN",
+              "row": 10,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "PRETZEL",
+              "row": 0,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "ORNAMENT",
+              "row": 11,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "KIOSK",
+              "row": 10,
+              "column": 10,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-nativity-scene",
+        "title": "Nativity Scene",
+        "description": "Find ten words including manger, stable, shepherd.",
+        "puzzle": {
+          "id": "ws-v1-47783ff1a64d21fd",
+          "seed": 6208,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "PYTIVITANCGR",
+            "STABLELKVLEN",
+            "NSUEDMTBGGZO",
+            "SHQQWESZNJRE",
+            "NEGJYHUACNRD",
+            "OPAONEMESIWL",
+            "CHVFXLKGSXNO",
+            "LEPSQHVPTLVG",
+            "JRSACTMYRRHW",
+            "YDKEFELUCPUC",
+            "PQBRLBLEGNAV",
+            "ESNECNIKNARF"
+          ],
+          "words": [
+            "MANGER",
+            "STABLE",
+            "SHEPHERD",
+            "ANGEL",
+            "WISEMEN",
+            "BETHLEHEM",
+            "FRANKINCENSE",
+            "MYRRH",
+            "GOLD",
+            "NATIVITY"
+          ],
+          "placements": [
+            {
+              "word": "MANGER",
+              "row": 5,
+              "column": 6,
+              "direction": "NE"
+            },
+            {
+              "word": "STABLE",
+              "row": 1,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "SHEPHERD",
+              "row": 2,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "ANGEL",
+              "row": 10,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "WISEMEN",
+              "row": 5,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "BETHLEHEM",
+              "row": 10,
+              "column": 5,
+              "direction": "N"
+            },
+            {
+              "word": "FRANKINCENSE",
+              "row": 11,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "MYRRH",
+              "row": 8,
+              "column": 6,
+              "direction": "E"
+            },
+            {
+              "word": "GOLD",
+              "row": 7,
+              "column": 11,
+              "direction": "N"
+            },
+            {
+              "word": "NATIVITY",
+              "row": 0,
+              "column": 8,
+              "direction": "W"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "christmas-eve",
+        "title": "Christmas Eve",
+        "description": "Find ten words including midnight, chimney, stocking.",
+        "puzzle": {
+          "id": "ws-v1-e20d2e5edee5db63",
+          "seed": 6209,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "BTLCNONOTILS",
+            "DZGSBEKGHJWP",
+            "ZTNTULOGGGXE",
+            "HWAOODORIYTT",
+            "SXFCTNBQNETS",
+            "ASBKKAYHDNVT",
+            "MVHILCRWIMFO",
+            "ABGNIQOYMIPO",
+            "JQIGMVTMZHFF",
+            "ARETZLSSLCJW",
+            "PXLDSEIKOOCD",
+            "DNSTDXONZIMK"
+          ],
+          "words": [
+            "MIDNIGHT",
+            "CHIMNEY",
+            "STOCKING",
+            "COOKIES",
+            "MILK",
+            "SLEIGH",
+            "PAJAMAS",
+            "STORYBOOK",
+            "CANDLE",
+            "FOOTSTEPS"
+          ],
+          "placements": [
+            {
+              "word": "MIDNIGHT",
+              "row": 7,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "CHIMNEY",
+              "row": 9,
+              "column": 9,
+              "direction": "N"
+            },
+            {
+              "word": "STOCKING",
+              "row": 1,
+              "column": 3,
+              "direction": "S"
+            },
+            {
+              "word": "COOKIES",
+              "row": 10,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "MILK",
+              "row": 8,
+              "column": 4,
+              "direction": "N"
+            },
+            {
+              "word": "SLEIGH",
+              "row": 11,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "PAJAMAS",
+              "row": 10,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "STORYBOOK",
+              "row": 9,
+              "column": 6,
+              "direction": "N"
+            },
+            {
+              "word": "CANDLE",
+              "row": 6,
+              "column": 5,
+              "direction": "N"
+            },
+            {
+              "word": "FOOTSTEPS",
+              "row": 8,
+              "column": 11,
+              "direction": "N"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "new-year",
+    "title": "New Year Collection",
+    "description": "Ten 12×12 printable New Year word searches with ten words and an answer sheet per puzzle.",
+    "puzzles": [
+      {
+        "slug": "new-year-countdown",
+        "title": "New Year Countdown",
+        "description": "Find ten words including countdown, midnight, fireworks.",
+        "puzzle": {
+          "id": "ws-v1-7f814c3c773e8b52",
+          "seed": 6210,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "JOTBALLOONSE",
+            "CTHNRMCTOWSY",
+            "ANGVWBCQTRPJ",
+            "LOICUOQXEKSP",
+            "EINOHLDMMKJQ",
+            "NTDNYCATRAZW",
+            "DUIFGEOONVTV",
+            "ALMERLWUTUZP",
+            "ROTTKEASRMOH",
+            "ESSTRRAQTAMC",
+            "YEAIYOSMVLEX",
+            "RRFZTDVUGITA"
+          ],
+          "words": [
+            "COUNTDOWN",
+            "MIDNIGHT",
+            "FIREWORKS",
+            "CONFETTI",
+            "RESOLUTION",
+            "CALENDAR",
+            "TOAST",
+            "BALLOONS",
+            "STREAMERS",
+            "JANUARY"
+          ],
+          "placements": [
+            {
+              "word": "COUNTDOWN",
+              "row": 9,
+              "column": 11,
+              "direction": "NW"
+            },
+            {
+              "word": "MIDNIGHT",
+              "row": 7,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "FIREWORKS",
+              "row": 11,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "CONFETTI",
+              "row": 3,
+              "column": 3,
+              "direction": "S"
+            },
+            {
+              "word": "RESOLUTION",
+              "row": 11,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "CALENDAR",
+              "row": 1,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "TOAST",
+              "row": 11,
+              "column": 4,
+              "direction": "NE"
+            },
+            {
+              "word": "BALLOONS",
+              "row": 0,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "STREAMERS",
+              "row": 9,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "JANUARY",
+              "row": 4,
+              "column": 10,
+              "direction": "SW"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-new-years-eve-party",
+        "title": "New Year's Eve Party",
+        "description": "Find ten words including invitation, guests, playlist.",
+        "puzzle": {
+          "id": "ws-v1-7509bd6c1f8d22ba",
+          "seed": 6211,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "AREKAMESIONC",
+            "ONOITATIVNIM",
+            "QTUEOFQQMRXL",
+            "LGLASSESJWCZ",
+            "CGYYXBSKCANS",
+            "RVIGNICNADLF",
+            "IEDDPARTYHAT",
+            "AHTOOBOTOHPG",
+            "TSILYALPJDFU",
+            "VFRKXGUESTSJ",
+            "VSRELKRAPSKG",
+            "BUVYEUFJIOMZ"
+          ],
+          "words": [
+            "INVITATION",
+            "GUESTS",
+            "PLAYLIST",
+            "DANCING",
+            "PHOTOBOOTH",
+            "PARTYHAT",
+            "SPARKLERS",
+            "GLASSES",
+            "SNACKS",
+            "NOISEMAKER"
+          ],
+          "placements": [
+            {
+              "word": "INVITATION",
+              "row": 1,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "GUESTS",
+              "row": 9,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "PLAYLIST",
+              "row": 8,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "DANCING",
+              "row": 5,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "PHOTOBOOTH",
+              "row": 7,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "PARTYHAT",
+              "row": 6,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "SPARKLERS",
+              "row": 10,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "GLASSES",
+              "row": 3,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "SNACKS",
+              "row": 4,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "NOISEMAKER",
+              "row": 0,
+              "column": 10,
+              "direction": "W"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-resolutions",
+        "title": "New Year Resolutions",
+        "description": "Find ten words including goals, habits, journal.",
+        "puzzle": {
+          "id": "ws-v1-6d51087e3224b8c5",
+          "seed": 6212,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "DRCRUISGOALS",
+            "JOHAKYPSSVMQ",
+            "OUEPROGRESSE",
+            "UTCXFZQBVIXS",
+            "RIKVLCAZGERA",
+            "NNLQQJENRECV",
+            "AEILCKICNVCI",
+            "LKSAPDINSEQN",
+            "TXTLASALYLEG",
+            "CHYEELTJHMTS",
+            "BZRSPKKKYZNC",
+            "TYNPHABITSMH"
+          ],
+          "words": [
+            "GOALS",
+            "HABITS",
+            "JOURNAL",
+            "EXERCISE",
+            "READING",
+            "SAVINGS",
+            "ROUTINE",
+            "PROGRESS",
+            "PLANNER",
+            "CHECKLIST"
+          ],
+          "placements": [
+            {
+              "word": "GOALS",
+              "row": 0,
+              "column": 7,
+              "direction": "E"
+            },
+            {
+              "word": "HABITS",
+              "row": 11,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "JOURNAL",
+              "row": 1,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "EXERCISE",
+              "row": 2,
+              "column": 11,
+              "direction": "SW"
+            },
+            {
+              "word": "READING",
+              "row": 10,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "SAVINGS",
+              "row": 3,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "ROUTINE",
+              "row": 0,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "PROGRESS",
+              "row": 2,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "PLANNER",
+              "row": 10,
+              "column": 4,
+              "direction": "NE"
+            },
+            {
+              "word": "CHECKLIST",
+              "row": 0,
+              "column": 2,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-fireworks-display",
+        "title": "Fireworks Display",
+        "description": "Find ten words including spark, fuse, burst.",
+        "puzzle": {
+          "id": "ws-v1-27d6a57f15a9e619",
+          "seed": 6213,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "JZIHLFAFTGTE",
+            "GMRIMZOZRZXR",
+            "GSTQKUIELMOE",
+            "VEDGNFTTFCZL",
+            "KRNTSTVUKZFA",
+            "ZOAIITSEBKUN",
+            "DIGLLETINXCI",
+            "NSGKHYTPSCYF",
+            "RZPHRSKMOYZD",
+            "OCZARAOSBMYO",
+            "ANXURKWAYPSB",
+            "RJBHEKHEPSDM"
+          ],
+          "words": [
+            "SPARK",
+            "FUSE",
+            "BURST",
+            "ROCKET",
+            "FOUNTAIN",
+            "SMOKE",
+            "ROAR",
+            "GLITTER",
+            "SKYLINE",
+            "FINALE"
+          ],
+          "placements": [
+            {
+              "word": "SPARK",
+              "row": 7,
+              "column": 1,
+              "direction": "SE"
+            },
+            {
+              "word": "FUSE",
+              "row": 3,
+              "column": 8,
+              "direction": "SW"
+            },
+            {
+              "word": "BURST",
+              "row": 11,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "ROCKET",
+              "row": 1,
+              "column": 11,
+              "direction": "SW"
+            },
+            {
+              "word": "FOUNTAIN",
+              "row": 0,
+              "column": 7,
+              "direction": "SW"
+            },
+            {
+              "word": "SMOKE",
+              "row": 7,
+              "column": 8,
+              "direction": "SW"
+            },
+            {
+              "word": "ROAR",
+              "row": 8,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "GLITTER",
+              "row": 7,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "SKYLINE",
+              "row": 9,
+              "column": 7,
+              "direction": "NW"
+            },
+            {
+              "word": "FINALE",
+              "row": 7,
+              "column": 11,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-planning-the-new-year",
+        "title": "Planning the New Year",
+        "description": "Find ten words including calendar, january, deadline.",
+        "puzzle": {
+          "id": "ws-v1-d749fcb9d3226fe3",
+          "seed": 6214,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "EBEIGQRTYNCQ",
+            "UTNRVEMNEOXR",
+            "QROAPLUENMWE",
+            "HMTDLRNMIBTD",
+            "DNSNJVXTLNSN",
+            "YUEEPUENDOCI",
+            "RCLLLLWIASHM",
+            "ALIAALJOEAEE",
+            "UTMCNINPDEDR",
+            "NDMONTHPBSUQ",
+            "AGYXETIAVILB",
+            "JKBKRZSPHHEI"
+          ],
+          "words": [
+            "CALENDAR",
+            "JANUARY",
+            "DEADLINE",
+            "SCHEDULE",
+            "REMINDER",
+            "APPOINTMENT",
+            "PLANNER",
+            "MONTH",
+            "SEASON",
+            "MILESTONE"
+          ],
+          "placements": [
+            {
+              "word": "CALENDAR",
+              "row": 8,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "JANUARY",
+              "row": 11,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "DEADLINE",
+              "row": 8,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "SCHEDULE",
+              "row": 4,
+              "column": 10,
+              "direction": "S"
+            },
+            {
+              "word": "REMINDER",
+              "row": 8,
+              "column": 11,
+              "direction": "N"
+            },
+            {
+              "word": "APPOINTMENT",
+              "row": 10,
+              "column": 7,
+              "direction": "N"
+            },
+            {
+              "word": "PLANNER",
+              "row": 5,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "MONTH",
+              "row": 9,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "SEASON",
+              "row": 9,
+              "column": 9,
+              "direction": "N"
+            },
+            {
+              "word": "MILESTONE",
+              "row": 8,
+              "column": 2,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-around-the-world",
+        "title": "New Year Around the World",
+        "description": "Find ten words including hogmanay, grapes, lentils.",
+        "puzzle": {
+          "id": "ws-v1-ef7b6858f0a4f6d3",
+          "seed": 6215,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "XYRKANSXPHVX",
+            "AETGJGRAPESR",
+            "COUNTDOWNUTW",
+            "HOGMANAYMMQD",
+            "KZJIQOEPOPKO",
+            "LLEBCILWUAUY",
+            "XIEYBAEVTRQJ",
+            "IMIDNIGHTAVI",
+            "CCZTWPRARDTN",
+            "YVEMSLITNELV",
+            "FRTOOFTSRIFW",
+            "NHMHZABOSKCU"
+          ],
+          "words": [
+            "HOGMANAY",
+            "GRAPES",
+            "LENTILS",
+            "SOBA",
+            "LANTERN",
+            "BELL",
+            "FIRSTFOOT",
+            "PARADE",
+            "MIDNIGHT",
+            "COUNTDOWN"
+          ],
+          "placements": [
+            {
+              "word": "HOGMANAY",
+              "row": 3,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "GRAPES",
+              "row": 1,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "LENTILS",
+              "row": 9,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "SOBA",
+              "row": 11,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "LANTERN",
+              "row": 5,
+              "column": 6,
+              "direction": "SW"
+            },
+            {
+              "word": "BELL",
+              "row": 5,
+              "column": 3,
+              "direction": "W"
+            },
+            {
+              "word": "FIRSTFOOT",
+              "row": 10,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "PARADE",
+              "row": 4,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "MIDNIGHT",
+              "row": 7,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "COUNTDOWN",
+              "row": 2,
+              "column": 0,
+              "direction": "E"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-new-years-day-breakfast",
+        "title": "New Year's Day Breakfast",
+        "description": "Find ten words including waffles, omelet, pancakes.",
+        "puzzle": {
+          "id": "ws-v1-6ab251a8fbd30019",
+          "seed": 6216,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "XPNBHWHLFPHW",
+            "BKBIALONARGT",
+            "JVCSFISEAVBJ",
+            "GMXSEFTOEJRC",
+            "QETWTKUCDVUO",
+            "CWTCEEAMSHNF",
+            "VASMLCGCYACF",
+            "AFAVEIAWNXHE",
+            "LFOBMUAJNAQE",
+            "MLTKOJEMBHPX",
+            "BERRIESINWRV",
+            "SSWOELLTIMHC"
+          ],
+          "words": [
+            "WAFFLES",
+            "OMELET",
+            "PANCAKES",
+            "BERRIES",
+            "TOAST",
+            "COFFEE",
+            "MUFFIN",
+            "JUICE",
+            "GRANOLA",
+            "BRUNCH"
+          ],
+          "placements": [
+            {
+              "word": "WAFFLES",
+              "row": 5,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "OMELET",
+              "row": 9,
+              "column": 4,
+              "direction": "N"
+            },
+            {
+              "word": "PANCAKES",
+              "row": 9,
+              "column": 10,
+              "direction": "NW"
+            },
+            {
+              "word": "BERRIES",
+              "row": 10,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "TOAST",
+              "row": 9,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "COFFEE",
+              "row": 3,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "MUFFIN",
+              "row": 5,
+              "column": 7,
+              "direction": "NW"
+            },
+            {
+              "word": "JUICE",
+              "row": 9,
+              "column": 5,
+              "direction": "N"
+            },
+            {
+              "word": "GRANOLA",
+              "row": 1,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "BRUNCH",
+              "row": 2,
+              "column": 10,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-looking-back-on-the-year",
+        "title": "Looking Back on the Year",
+        "description": "Find ten words including memory, photo, album.",
+        "puzzle": {
+          "id": "ws-v1-494677fc61fdf3c5",
+          "seed": 6217,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "QAGVOTPRJXNS",
+            "ECRHOIUEVARC",
+            "GIAFYMBFULSR",
+            "AXTMKEPLAHXA",
+            "TPIMELHESFOP",
+            "NZTUEIOCYJVB",
+            "OZUBPNTTRBUO",
+            "MXDLSEOIOGLO",
+            "QREAAPROMQFK",
+            "ESXAKKFNECNE",
+            "OPGEEBEIMGSZ",
+            "RMKTHGILHGIH"
+          ],
+          "words": [
+            "MEMORY",
+            "PHOTO",
+            "ALBUM",
+            "TIMELINE",
+            "HIGHLIGHT",
+            "REFLECTION",
+            "GRATITUDE",
+            "KEEPSAKE",
+            "MONTAGE",
+            "SCRAPBOOK"
+          ],
+          "placements": [
+            {
+              "word": "MEMORY",
+              "row": 10,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "PHOTO",
+              "row": 3,
+              "column": 6,
+              "direction": "S"
+            },
+            {
+              "word": "ALBUM",
+              "row": 8,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "TIMELINE",
+              "row": 0,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "HIGHLIGHT",
+              "row": 11,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "REFLECTION",
+              "row": 0,
+              "column": 7,
+              "direction": "S"
+            },
+            {
+              "word": "GRATITUDE",
+              "row": 0,
+              "column": 2,
+              "direction": "S"
+            },
+            {
+              "word": "KEEPSAKE",
+              "row": 3,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "MONTAGE",
+              "row": 7,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "SCRAPBOOK",
+              "row": 0,
+              "column": 11,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-party-games",
+        "title": "New Year Party Games",
+        "description": "Find ten words including charades, trivia, bingo.",
+        "puzzle": {
+          "id": "ws-v1-225ab1f96d23e598",
+          "seed": 6218,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "YUKASBQVLFQE",
+            "EINKCXQQFMVE",
+            "HFFROPREMITZ",
+            "HCUNRZWQKQMI",
+            "CHATETFGMUNR",
+            "TASRCENSITEP",
+            "QRHIAAZERRZM",
+            "JAMVRMELZZUP",
+            "UDXIDASDZBXA",
+            "TEPASBWDIHDC",
+            "HSKRVDLIUBEB",
+            "ROGNIBWRQFPL"
+          ],
+          "words": [
+            "CHARADES",
+            "TRIVIA",
+            "BINGO",
+            "RIDDLES",
+            "SCORECARD",
+            "TEAM",
+            "TIMER",
+            "PRIZE",
+            "PUZZLE",
+            "QUIZ"
+          ],
+          "placements": [
+            {
+              "word": "CHARADES",
+              "row": 3,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "TRIVIA",
+              "row": 4,
+              "column": 3,
+              "direction": "S"
+            },
+            {
+              "word": "BINGO",
+              "row": 11,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "RIDDLES",
+              "row": 11,
+              "column": 7,
+              "direction": "N"
+            },
+            {
+              "word": "SCORECARD",
+              "row": 0,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "TEAM",
+              "row": 4,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "TIMER",
+              "row": 2,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "PRIZE",
+              "row": 5,
+              "column": 11,
+              "direction": "N"
+            },
+            {
+              "word": "PUZZLE",
+              "row": 7,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "QUIZ",
+              "row": 11,
+              "column": 8,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "new-year-new-years-day-parade",
+        "title": "New Year's Day Parade",
+        "description": "Find ten words including march, float, band.",
+        "puzzle": {
+          "id": "ws-v1-2967cc231c10cc9f",
+          "seed": 6219,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "GMBUAGUSFWRT",
+            "LOSPECTATORR",
+            "QFDDKJHCUHOU",
+            "CCVLHSOWVXRM",
+            "MRBHYSETUORP",
+            "DOOATDXEFBKE",
+            "LWFUMRJRSFMT",
+            "EDMBMUIXVFTW",
+            "LEARBMARCHZP",
+            "QNTAOLFATGDK",
+            "DJHPWLBOJYPV",
+            "ZOWBABANNERS"
+          ],
+          "words": [
+            "MARCH",
+            "FLOAT",
+            "BAND",
+            "DRUM",
+            "TRUMPET",
+            "BANNER",
+            "COSTUME",
+            "ROUTE",
+            "CROWD",
+            "SPECTATOR"
+          ],
+          "placements": [
+            {
+              "word": "MARCH",
+              "row": 8,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "FLOAT",
+              "row": 9,
+              "column": 6,
+              "direction": "W"
+            },
+            {
+              "word": "BAND",
+              "row": 7,
+              "column": 3,
+              "direction": "SW"
+            },
+            {
+              "word": "DRUM",
+              "row": 5,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "TRUMPET",
+              "row": 0,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "BANNER",
+              "row": 11,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "COSTUME",
+              "row": 2,
+              "column": 7,
+              "direction": "SW"
+            },
+            {
+              "word": "ROUTE",
+              "row": 4,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "CROWD",
+              "row": 3,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "SPECTATOR",
+              "row": 1,
+              "column": 2,
+              "direction": "E"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "valentines-day",
+    "title": "Valentine's Day Collection",
+    "description": "Ten 12×12 printable Valentine's Day word searches with ten words and an answer sheet per puzzle.",
+    "puzzles": [
+      {
+        "slug": "valentines-day-classics",
+        "title": "Valentine's Day Classics",
+        "description": "Find ten words including heart, cupid, roses.",
+        "puzzle": {
+          "id": "ws-v1-7a1f785e5cbfc869",
+          "seed": 6220,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "TPQOOLHUWGIG",
+            "PTUPTRAEHCGE",
+            "CHOCOLATEUPA",
+            "DNSJTVEJVMZR",
+            "SLOVELETTERI",
+            "SCUPIDKUWDEB",
+            "DTHVADMIRERB",
+            "YVBOUQUETJRO",
+            "KEEPSAKEVZRN",
+            "CSVUKVZROSES",
+            "ZHDBGPCPUALU",
+            "SVALENTINEGU"
+          ],
+          "words": [
+            "HEART",
+            "CUPID",
+            "ROSES",
+            "CHOCOLATE",
+            "BOUQUET",
+            "LOVELETTER",
+            "KEEPSAKE",
+            "ADMIRER",
+            "RIBBON",
+            "VALENTINE"
+          ],
+          "placements": [
+            {
+              "word": "HEART",
+              "row": 1,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "CUPID",
+              "row": 5,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "ROSES",
+              "row": 9,
+              "column": 7,
+              "direction": "E"
+            },
+            {
+              "word": "CHOCOLATE",
+              "row": 2,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "BOUQUET",
+              "row": 7,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "LOVELETTER",
+              "row": 4,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "KEEPSAKE",
+              "row": 8,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "ADMIRER",
+              "row": 6,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "RIBBON",
+              "row": 3,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "VALENTINE",
+              "row": 11,
+              "column": 1,
+              "direction": "E"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-valentines-cards",
+        "title": "Valentine's Cards",
+        "description": "Find ten words including envelope, stamp, cardstock.",
+        "puzzle": {
+          "id": "ws-v1-d1ea3f47a9efaf64",
+          "seed": 6221,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "KKTHTKRQHRHE",
+            "DCHTONHVAEER",
+            "LOQGHGRSNTNU",
+            "FTSJGRYTDTVW",
+            "TSMRGEHIWIEC",
+            "SDECGEPCRLLU",
+            "TRSKJTZKIGOT",
+            "SASTYIKETYPO",
+            "TCAZUNJRIDEU",
+            "ATGZLGIXNBNT",
+            "MLEOCBMSGPMH",
+            "PIQSCISSORSR"
+          ],
+          "words": [
+            "ENVELOPE",
+            "STAMP",
+            "CARDSTOCK",
+            "GLITTER",
+            "CUTOUT",
+            "GREETING",
+            "HANDWRITING",
+            "STICKER",
+            "SCISSORS",
+            "MESSAGE"
+          ],
+          "placements": [
+            {
+              "word": "ENVELOPE",
+              "row": 1,
+              "column": 10,
+              "direction": "S"
+            },
+            {
+              "word": "STAMP",
+              "row": 7,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "CARDSTOCK",
+              "row": 8,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "GLITTER",
+              "row": 6,
+              "column": 9,
+              "direction": "N"
+            },
+            {
+              "word": "CUTOUT",
+              "row": 4,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "GREETING",
+              "row": 2,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "HANDWRITING",
+              "row": 0,
+              "column": 8,
+              "direction": "S"
+            },
+            {
+              "word": "STICKER",
+              "row": 2,
+              "column": 7,
+              "direction": "S"
+            },
+            {
+              "word": "SCISSORS",
+              "row": 11,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "MESSAGE",
+              "row": 4,
+              "column": 2,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-valentines-flowers",
+        "title": "Valentine's Flowers",
+        "description": "Find ten words including tulip, rose, peony.",
+        "puzzle": {
+          "id": "ws-v1-e18c79003fcf6ecb",
+          "seed": 6222,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "VLDLCBITEFOU",
+            "CBALKSYLILIZ",
+            "ACIEBCCSFHZI",
+            "RGSSSJRZTKOL",
+            "NFYABIDSDSCR",
+            "AYVVALIFYBNB",
+            "TINLJRHEMLBQ",
+            "IXWOOFCQSQDC",
+            "ORHLEWROVUTY",
+            "NIFZRPOPILUT",
+            "CYUCITROSELR",
+            "BOUQUETPLUIC"
+          ],
+          "words": [
+            "TULIP",
+            "ROSE",
+            "PEONY",
+            "ORCHID",
+            "LILY",
+            "DAISY",
+            "CARNATION",
+            "VASE",
+            "FLORIST",
+            "BOUQUET"
+          ],
+          "placements": [
+            {
+              "word": "TULIP",
+              "row": 9,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "ROSE",
+              "row": 10,
+              "column": 6,
+              "direction": "E"
+            },
+            {
+              "word": "PEONY",
+              "row": 9,
+              "column": 5,
+              "direction": "NW"
+            },
+            {
+              "word": "ORCHID",
+              "row": 9,
+              "column": 6,
+              "direction": "N"
+            },
+            {
+              "word": "LILY",
+              "row": 1,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "DAISY",
+              "row": 0,
+              "column": 2,
+              "direction": "S"
+            },
+            {
+              "word": "CARNATION",
+              "row": 1,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "VASE",
+              "row": 5,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "FLORIST",
+              "row": 9,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "BOUQUET",
+              "row": 11,
+              "column": 0,
+              "direction": "E"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-chocolate-box",
+        "title": "Chocolate Box",
+        "description": "Find ten words including truffle, praline, ganache.",
+        "puzzle": {
+          "id": "ws-v1-e54237f9877711ae",
+          "seed": 6223,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "ENCECGWFBCUD",
+            "GORVAOAAULGN",
+            "DIYMRZENOACO",
+            "URTXATKQAIUM",
+            "FFWWMBROJCHL",
+            "OGNMEZCUUNHA",
+            "WAOXLOGSFUWE",
+            "OHUXCJACEFXC",
+            "PEGENILARPLS",
+            "ZUAQBFQAPTRE",
+            "ICTHAZELNUTG",
+            "HEANOBNOBGES"
+          ],
+          "words": [
+            "TRUFFLE",
+            "PRALINE",
+            "GANACHE",
+            "CARAMEL",
+            "BONBON",
+            "COCOA",
+            "HAZELNUT",
+            "FUDGE",
+            "ALMOND",
+            "NOUGAT"
+          ],
+          "placements": [
+            {
+              "word": "TRUFFLE",
+              "row": 3,
+              "column": 5,
+              "direction": "SE"
+            },
+            {
+              "word": "PRALINE",
+              "row": 8,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "GANACHE",
+              "row": 0,
+              "column": 5,
+              "direction": "SE"
+            },
+            {
+              "word": "CARAMEL",
+              "row": 0,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "BONBON",
+              "row": 11,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "COCOA",
+              "row": 7,
+              "column": 4,
+              "direction": "NE"
+            },
+            {
+              "word": "HAZELNUT",
+              "row": 10,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "FUDGE",
+              "row": 4,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "ALMOND",
+              "row": 5,
+              "column": 11,
+              "direction": "N"
+            },
+            {
+              "word": "NOUGAT",
+              "row": 5,
+              "column": 2,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-valentines-dinner",
+        "title": "Valentine's Dinner",
+        "description": "Find ten words including candlelight, tablecloth, menu.",
+        "puzzle": {
+          "id": "ws-v1-09c7a616eb6eb64d",
+          "seed": 6224,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "TTRESSEDEIAD",
+            "HFNJHKQRJBXK",
+            "GPTJQMEGDWNU",
+            "ITRUEERTNESS",
+            "LZXREZITEPPA",
+            "EHLVOBMJUNEM",
+            "LNAPKINSYHFT",
+            "DRFTOASTNZRA",
+            "NRESERVATION",
+            "ATABLECLOTHJ",
+            "CUOWBISTROBF",
+            "TPUFNHYVWQZH"
+          ],
+          "words": [
+            "CANDLELIGHT",
+            "TABLECLOTH",
+            "MENU",
+            "NAPKINS",
+            "APPETIZER",
+            "ENTREE",
+            "DESSERT",
+            "RESERVATION",
+            "BISTRO",
+            "TOAST"
+          ],
+          "placements": [
+            {
+              "word": "CANDLELIGHT",
+              "row": 10,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "TABLECLOTH",
+              "row": 9,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "MENU",
+              "row": 5,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "NAPKINS",
+              "row": 6,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "APPETIZER",
+              "row": 4,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "ENTREE",
+              "row": 3,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "DESSERT",
+              "row": 0,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "RESERVATION",
+              "row": 8,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "BISTRO",
+              "row": 10,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "TOAST",
+              "row": 7,
+              "column": 3,
+              "direction": "E"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-love-letters",
+        "title": "Love Letters",
+        "description": "Find ten words including postmark, stationery, ink.",
+        "puzzle": {
+          "id": "ws-v1-966683cefa28f5f7",
+          "seed": 6225,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "PVSIGNATUREZ",
+            "MOSQGMAILBOX",
+            "GMDTJSKPDWUL",
+            "NMUNHTLPPUVS",
+            "ECOEIAAOOOSH",
+            "PLPMNTESSKYY",
+            "OYAIEISTTONM",
+            "LRFTDOUMCWKI",
+            "ETSNLNGAAIHX",
+            "VEVEQEORRPYY",
+            "NODSTRWKDYSF",
+            "EPIZIYQKBGNL"
+          ],
+          "words": [
+            "POSTMARK",
+            "STATIONERY",
+            "INK",
+            "ENVELOPE",
+            "SEAL",
+            "SIGNATURE",
+            "POETRY",
+            "POSTCARD",
+            "MAILBOX",
+            "SENTIMENT"
+          ],
+          "placements": [
+            {
+              "word": "POSTMARK",
+              "row": 3,
+              "column": 7,
+              "direction": "S"
+            },
+            {
+              "word": "STATIONERY",
+              "row": 2,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "INK",
+              "row": 7,
+              "column": 11,
+              "direction": "NW"
+            },
+            {
+              "word": "ENVELOPE",
+              "row": 11,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "SEAL",
+              "row": 6,
+              "column": 6,
+              "direction": "N"
+            },
+            {
+              "word": "SIGNATURE",
+              "row": 0,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "POETRY",
+              "row": 11,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "POSTCARD",
+              "row": 3,
+              "column": 8,
+              "direction": "S"
+            },
+            {
+              "word": "MAILBOX",
+              "row": 1,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "SENTIMENT",
+              "row": 10,
+              "column": 3,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-classroom-valentines",
+        "title": "Classroom Valentines",
+        "description": "Find ten words including classmate, friend, stickers.",
+        "puzzle": {
+          "id": "ws-v1-031f8ed63f98f470",
+          "seed": 6226,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "KEPQUGAEYMEN",
+            "XHDYCTFGSATC",
+            "OSVJQAGNNRRL",
+            "BTTXEMTAOKAA",
+            "LCCIUJAHYEES",
+            "IFSFCSBCARHS",
+            "ADNYRKEXRSRM",
+            "MJSOYIEECJEA",
+            "GLUECJEREJPT",
+            "GEMTNENNSSAE",
+            "ACPCZSPIDKPF",
+            "BQEVHZCRNSFF"
+          ],
+          "words": [
+            "CLASSMATE",
+            "FRIEND",
+            "STICKERS",
+            "CRAYONS",
+            "MAILBOX",
+            "PAPERHEART",
+            "GLUE",
+            "MARKERS",
+            "BAG",
+            "EXCHANGE"
+          ],
+          "placements": [
+            {
+              "word": "CLASSMATE",
+              "row": 1,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "FRIEND",
+              "row": 5,
+              "column": 3,
+              "direction": "SE"
+            },
+            {
+              "word": "STICKERS",
+              "row": 2,
+              "column": 1,
+              "direction": "SE"
+            },
+            {
+              "word": "CRAYONS",
+              "row": 7,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "MAILBOX",
+              "row": 7,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "PAPERHEART",
+              "row": 10,
+              "column": 10,
+              "direction": "N"
+            },
+            {
+              "word": "GLUE",
+              "row": 8,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "MARKERS",
+              "row": 0,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "BAG",
+              "row": 11,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "EXCHANGE",
+              "row": 7,
+              "column": 7,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-valentines-crafts",
+        "title": "Valentine's Crafts",
+        "description": "Find ten words including felt, ribbon, stencil.",
+        "puzzle": {
+          "id": "ws-v1-b42f49584f93726e",
+          "seed": 6227,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "WCILNHUAXBFE",
+            "EFBIGNQHQUMR",
+            "NOBBIRTQETQB",
+            "SBLACELZHTAY",
+            "DSZXRCEWTOYU",
+            "DQVESUFQWNDM",
+            "XUPNTTUJBIQS",
+            "TAPVEOMBEPAT",
+            "PLZHNUICALSR",
+            "SVOVCTJIDYFI",
+            "UZGXIENFSJAN",
+            "CLIHLTPSLFDG"
+          ],
+          "words": [
+            "FELT",
+            "RIBBON",
+            "STENCIL",
+            "BUTTON",
+            "BEADS",
+            "STRING",
+            "PAPER",
+            "LACE",
+            "CUTOUT",
+            "PAINT"
+          ],
+          "placements": [
+            {
+              "word": "FELT",
+              "row": 5,
+              "column": 6,
+              "direction": "N"
+            },
+            {
+              "word": "RIBBON",
+              "row": 2,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "STENCIL",
+              "row": 5,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "BUTTON",
+              "row": 0,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "BEADS",
+              "row": 6,
+              "column": 8,
+              "direction": "S"
+            },
+            {
+              "word": "STRING",
+              "row": 6,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "PAPER",
+              "row": 8,
+              "column": 0,
+              "direction": "NE"
+            },
+            {
+              "word": "LACE",
+              "row": 3,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "CUTOUT",
+              "row": 4,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "PAINT",
+              "row": 7,
+              "column": 9,
+              "direction": "SW"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-valentines-picnic",
+        "title": "Valentine's Picnic",
+        "description": "Find ten words including basket, blanket, berries.",
+        "puzzle": {
+          "id": "ws-v1-dfd076594a4b0b75",
+          "seed": 6228,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "GMJIYLYKCXWN",
+            "NYUDBFYBRIAS",
+            "BLANKETGVAYC",
+            "RTQHRIIHQWPH",
+            "NABEDANOMELE",
+            "UVENIHSNUSKE",
+            "PIRXSEIKOOCS",
+            "DXRQJXIXWEDE",
+            "CHISANDWICHY",
+            "JAEGTSUHBGLW",
+            "IHSBASKETMQU",
+            "IYSREKCARCQV"
+          ],
+          "words": [
+            "BASKET",
+            "BLANKET",
+            "BERRIES",
+            "SANDWICH",
+            "LEMONADE",
+            "CHEESE",
+            "CRACKERS",
+            "PARK",
+            "SUNSHINE",
+            "COOKIES"
+          ],
+          "placements": [
+            {
+              "word": "BASKET",
+              "row": 10,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "BLANKET",
+              "row": 2,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "BERRIES",
+              "row": 4,
+              "column": 2,
+              "direction": "S"
+            },
+            {
+              "word": "SANDWICH",
+              "row": 8,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "LEMONADE",
+              "row": 4,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "CHEESE",
+              "row": 2,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "CRACKERS",
+              "row": 11,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "PARK",
+              "row": 3,
+              "column": 10,
+              "direction": "NW"
+            },
+            {
+              "word": "SUNSHINE",
+              "row": 5,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "COOKIES",
+              "row": 6,
+              "column": 10,
+              "direction": "W"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "valentines-day-love-songs",
+        "title": "Love Songs",
+        "description": "Find ten words including ballad, serenade, melody.",
+        "puzzle": {
+          "id": "ws-v1-2c0c4e90aa91a516",
+          "seed": 6229,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "MFZNUHARMONY",
+            "XXTDWIITTGDA",
+            "NGDRPTSLEUMZ",
+            "MPMADIWMUIMT",
+            "DEKSLCZHDTAK",
+            "MBLYSERENADE",
+            "EZAORKDGXRUI",
+            "XLPLDSGSBCNI",
+            "PUISLYGVIXMQ",
+            "WMAPZASUROHC",
+            "DQNAYTDOFVBS",
+            "LLOOSCIRYLUW"
+          ],
+          "words": [
+            "BALLAD",
+            "SERENADE",
+            "MELODY",
+            "GUITAR",
+            "PIANO",
+            "LYRICS",
+            "DUET",
+            "CHORUS",
+            "HARMONY",
+            "PLAYLIST"
+          ],
+          "placements": [
+            {
+              "word": "BALLAD",
+              "row": 5,
+              "column": 1,
+              "direction": "SE"
+            },
+            {
+              "word": "SERENADE",
+              "row": 5,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "MELODY",
+              "row": 3,
+              "column": 0,
+              "direction": "SE"
+            },
+            {
+              "word": "GUITAR",
+              "row": 1,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "PIANO",
+              "row": 7,
+              "column": 2,
+              "direction": "S"
+            },
+            {
+              "word": "LYRICS",
+              "row": 11,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "DUET",
+              "row": 4,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "CHORUS",
+              "row": 9,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "HARMONY",
+              "row": 0,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "PLAYLIST",
+              "row": 8,
+              "column": 0,
+              "direction": "NE"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "insects",
+    "title": "Insects Collection",
+    "description": "Two 12×12 printable word searches about insects, each with ten words and an answer sheet.",
+    "puzzles": [
+      {
+        "slug": "insects-backyard-insects",
+        "title": "Backyard Insects",
+        "description": "Find ten words including beetle, cricket, earwig.",
+        "puzzle": {
+          "id": "ws-v1-1b9792b220a16627",
+          "seed": 6300,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "XBFACFODQSNP",
+            "FUIXRAVTLSPI",
+            "YMUEIVKISCEM",
+            "IAWICGVZIQLO",
+            "YSUZKESSTUTT",
+            "LAKTEYJBNHEH",
+            "FBWWTVBUAIEB",
+            "ELADYBUGMVBU",
+            "REPTDWXKCWYJ",
+            "IWSWFLDEQQSJ",
+            "FYACICADARND",
+            "MIWJLTEARWIG"
+          ],
+          "words": [
+            "BEETLE",
+            "CRICKET",
+            "EARWIG",
+            "FIREFLY",
+            "LADYBUG",
+            "MANTIS",
+            "MOTH",
+            "WASP",
+            "WEEVIL",
+            "CICADA"
+          ],
+          "placements": [
+            {
+              "word": "BEETLE",
+              "row": 7,
+              "column": 10,
+              "direction": "N"
+            },
+            {
+              "word": "CRICKET",
+              "row": 0,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "EARWIG",
+              "row": 11,
+              "column": 6,
+              "direction": "E"
+            },
+            {
+              "word": "FIREFLY",
+              "row": 10,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "LADYBUG",
+              "row": 7,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "MANTIS",
+              "row": 7,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "MOTH",
+              "row": 2,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "WASP",
+              "row": 11,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "WEEVIL",
+              "row": 6,
+              "column": 3,
+              "direction": "NE"
+            },
+            {
+              "word": "CICADA",
+              "row": 10,
+              "column": 3,
+              "direction": "E"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "insects-butterfly-life",
+        "title": "Butterfly Life",
+        "description": "Find ten words including egg, larva, chrysalis.",
+        "puzzle": {
+          "id": "ws-v1-b55ddf0b928ca599",
+          "seed": 6301,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "ACCVYFGKFREK",
+            "VHGESXBKSAVL",
+            "RRNRWIVYITDG",
+            "AYSDAMJGCCHR",
+            "LSECLISCSETM",
+            "ZAGSLLVAONXO",
+            "KLSGOKDNBDSN",
+            "QIRNWWKNOKWA",
+            "RSXITEFERVQR",
+            "GGEWAETTPTNC",
+            "TFPAIDLNWMNH",
+            "OVGBLXBACAMR"
+          ],
+          "words": [
+            "EGG",
+            "LARVA",
+            "CHRYSALIS",
+            "MONARCH",
+            "SWALLOWTAIL",
+            "NECTAR",
+            "MILKWEED",
+            "WINGS",
+            "PROBOSCIS",
+            "ANTENNA"
+          ],
+          "placements": [
+            {
+              "word": "EGG",
+              "row": 9,
+              "column": 2,
+              "direction": "W"
+            },
+            {
+              "word": "LARVA",
+              "row": 4,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "CHRYSALIS",
+              "row": 0,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "MONARCH",
+              "row": 4,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "SWALLOWTAIL",
+              "row": 1,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "NECTAR",
+              "row": 5,
+              "column": 9,
+              "direction": "N"
+            },
+            {
+              "word": "MILKWEED",
+              "row": 3,
+              "column": 5,
+              "direction": "S"
+            },
+            {
+              "word": "WINGS",
+              "row": 9,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "PROBOSCIS",
+              "row": 9,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "ANTENNA",
+              "row": 11,
+              "column": 7,
+              "direction": "N"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "art",
+    "title": "Art Collection",
+    "description": "Two 12×12 printable word searches about art, each with ten words and an answer sheet.",
+    "puzzles": [
+      {
+        "slug": "art-painting-studio",
+        "title": "Painting Studio",
+        "description": "Find ten words including canvas, easel, palette.",
+        "puzzle": {
+          "id": "ws-v1-94fd9a2ef4bb8bdb",
+          "seed": 6302,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "LABRUSHHEYTC",
+            "RZYXNYIFCMOE",
+            "OEHCAUOGHVSA",
+            "LHXSWXTNMPSS",
+            "OXZEIBTVVTEE",
+            "CHSAVNACNXGL",
+            "RFXXJLREPSAH",
+            "ETEQMEMALMLY",
+            "TYXCFGLDVOLE",
+            "AVGQIGVDMCIS",
+            "WJWPSVOTOKOL",
+            "GZTETTELAPHL"
+          ],
+          "words": [
+            "CANVAS",
+            "EASEL",
+            "PALETTE",
+            "BRUSH",
+            "GESSO",
+            "PIGMENT",
+            "WATERCOLOR",
+            "GOUACHE",
+            "VARNISH",
+            "SMOCK"
+          ],
+          "placements": [
+            {
+              "word": "CANVAS",
+              "row": 5,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "EASEL",
+              "row": 1,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "PALETTE",
+              "row": 11,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "BRUSH",
+              "row": 0,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "GESSO",
+              "row": 5,
+              "column": 10,
+              "direction": "N"
+            },
+            {
+              "word": "PIGMENT",
+              "row": 10,
+              "column": 3,
+              "direction": "NE"
+            },
+            {
+              "word": "WATERCOLOR",
+              "row": 10,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "GOUACHE",
+              "row": 2,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "VARNISH",
+              "row": 8,
+              "column": 8,
+              "direction": "NW"
+            },
+            {
+              "word": "SMOCK",
+              "row": 6,
+              "column": 9,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "art-pottery-workshop",
+        "title": "Pottery Workshop",
+        "description": "Find ten words including clay, kiln, glaze.",
+        "puzzle": {
+          "id": "ws-v1-77aa1ec98ceac8a7",
+          "seed": 6303,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "KSBYWBLDKMVJ",
+            "DBZBYHHPSHTP",
+            "EYCARREBJLRT",
+            "BKLPORCELAIN",
+            "DCOYOXNGLZMP",
+            "NIAYCOQCJBMJ",
+            "LERAWENOTSIR",
+            "IEZALGRBSINH",
+            "KGNIRIFARIGG",
+            "EWGTJKSFMMFR",
+            "TCUNYBLZQIDY",
+            "HDDBFQNGLACO"
+          ],
+          "words": [
+            "CLAY",
+            "KILN",
+            "GLAZE",
+            "WHEEL",
+            "SLIP",
+            "TRIMMING",
+            "FIRING",
+            "CERAMIC",
+            "STONEWARE",
+            "PORCELAIN"
+          ],
+          "placements": [
+            {
+              "word": "CLAY",
+              "row": 4,
+              "column": 1,
+              "direction": "NE"
+            },
+            {
+              "word": "KILN",
+              "row": 8,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "GLAZE",
+              "row": 7,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "WHEEL",
+              "row": 0,
+              "column": 4,
+              "direction": "SE"
+            },
+            {
+              "word": "SLIP",
+              "row": 1,
+              "column": 8,
+              "direction": "SE"
+            },
+            {
+              "word": "TRIMMING",
+              "row": 1,
+              "column": 10,
+              "direction": "S"
+            },
+            {
+              "word": "FIRING",
+              "row": 8,
+              "column": 6,
+              "direction": "W"
+            },
+            {
+              "word": "CERAMIC",
+              "row": 5,
+              "column": 4,
+              "direction": "SE"
+            },
+            {
+              "word": "STONEWARE",
+              "row": 6,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "PORCELAIN",
+              "row": 3,
+              "column": 3,
+              "direction": "E"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "trains",
+    "title": "Trains Collection",
+    "description": "Two 12×12 printable word searches about trains, each with ten words and an answer sheet.",
+    "puzzles": [
+      {
+        "slug": "trains-railway-station",
+        "title": "Railway Station",
+        "description": "Find ten words including platform, ticket, conductor.",
+        "puzzle": {
+          "id": "ws-v1-091b41a73d5922e1",
+          "seed": 6304,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "NCPLZBXQBEWM",
+            "NBDTIMETABLE",
+            "TVEPLWRDAFWH",
+            "TUTRSALEPWDF",
+            "ETRPOHNLTEMT",
+            "RPPNKTAGPREY",
+            "MWHNSTCAIKOY",
+            "IMUQFTRUCSVP",
+            "NDUOQTIIDMEA",
+            "AJREUGTLRNJS",
+            "LMARMEMOEIOG",
+            "NTEXLUGGAGEC"
+          ],
+          "words": [
+            "PLATFORM",
+            "TICKET",
+            "CONDUCTOR",
+            "LUGGAGE",
+            "TIMETABLE",
+            "SIGNAL",
+            "TURNSTILE",
+            "TERMINAL",
+            "PORTER",
+            "DEPARTURE"
+          ],
+          "placements": [
+            {
+              "word": "PLATFORM",
+              "row": 3,
+              "column": 8,
+              "direction": "SW"
+            },
+            {
+              "word": "TICKET",
+              "row": 9,
+              "column": 6,
+              "direction": "NE"
+            },
+            {
+              "word": "CONDUCTOR",
+              "row": 11,
+              "column": 11,
+              "direction": "NW"
+            },
+            {
+              "word": "LUGGAGE",
+              "row": 11,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "TIMETABLE",
+              "row": 1,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "SIGNAL",
+              "row": 7,
+              "column": 9,
+              "direction": "NW"
+            },
+            {
+              "word": "TURNSTILE",
+              "row": 2,
+              "column": 0,
+              "direction": "SE"
+            },
+            {
+              "word": "TERMINAL",
+              "row": 3,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "PORTER",
+              "row": 7,
+              "column": 11,
+              "direction": "NW"
+            },
+            {
+              "word": "DEPARTURE",
+              "row": 3,
+              "column": 10,
+              "direction": "SW"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "trains-steam-locomotive",
+        "title": "Steam Locomotive",
+        "description": "Find ten words including boiler, piston, whistle.",
+        "puzzle": {
+          "id": "ws-v1-0ad5e82beaec672f",
+          "seed": 6305,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "JSBXFKSZXUBY",
+            "OTMPYAJVLAOC",
+            "WDCOXOPISTON",
+            "YMAWKFGSVIVR",
+            "HXBKWEIZRARF",
+            "RBIVLHSRTBZP",
+            "TENDERITEPLF",
+            "PCHOAOKSABFB",
+            "IXBOILERTCOL",
+            "TDIHEYAKQLKX",
+            "QGNILPUOCNED",
+            "XWTBMEVLAVFA"
+          ],
+          "words": [
+            "BOILER",
+            "PISTON",
+            "WHISTLE",
+            "FIREBOX",
+            "TENDER",
+            "COAL",
+            "CAB",
+            "COUPLING",
+            "VALVE",
+            "SMOKESTACK"
+          ],
+          "placements": [
+            {
+              "word": "BOILER",
+              "row": 8,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "PISTON",
+              "row": 2,
+              "column": 6,
+              "direction": "E"
+            },
+            {
+              "word": "WHISTLE",
+              "row": 4,
+              "column": 4,
+              "direction": "SE"
+            },
+            {
+              "word": "FIREBOX",
+              "row": 3,
+              "column": 5,
+              "direction": "SE"
+            },
+            {
+              "word": "TENDER",
+              "row": 6,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "COAL",
+              "row": 1,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "CAB",
+              "row": 2,
+              "column": 2,
+              "direction": "S"
+            },
+            {
+              "word": "COUPLING",
+              "row": 10,
+              "column": 8,
+              "direction": "W"
+            },
+            {
+              "word": "VALVE",
+              "row": 11,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "SMOKESTACK",
+              "row": 0,
+              "column": 1,
+              "direction": "SE"
+            }
+          ]
+        }
+      }
+    ]
   }
 ]

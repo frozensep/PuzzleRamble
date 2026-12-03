@@ -1,0 +1,75 @@
+---
+import '../styles/refresh.css';
+import { PRINTABLE_CATALOG_COLLECTIONS } from '../content/printable-catalog';
+import { THEMED_WORD_SEARCHES } from '../content/themed-word-search';
+
+const collections = PRINTABLE_CATALOG_COLLECTIONS.flatMap(({ id, name }) => {
+  const puzzles = THEMED_WORD_SEARCHES.filter(({ collectionId }) => collectionId === id);
+  return puzzles.length ? [{ id, name, puzzles }] : [];
+});
+const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browse Word Searches | PuzzleRamble</title>
+    <meta name="description" content="Choose a themed 12×12 word search to play online." />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+  </head>
+  <body>
+    <main class="browse">
+      <header>
+        <a class="inline-link" href="/">PuzzleRamble home</a>
+        <h1>Browse Word Searches</h1>
+        <p>Each puzzle has a 12×12 grid and 10 words to find.</p>
+      </header>
+
+      <div class="collections">
+        {collections.map(({ id, name, puzzles }) => (
+          <section class="card" aria-labelledby={`theme-${id}`}>
+            <h2 id={`theme-${id}`}>{name}</h2>
+            <ul>
+              {puzzles.map(({ entry, playHref }) => (
+                <li><a class="inline-link" href={playHref}>{entry.title}</a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .browse {
+    width: min(70rem, calc(100% - 2rem));
+    margin: 2rem auto;
+  }
+  header {
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    margin-top: 0.7rem;
+  }
+  .collections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+  .card {
+    padding: 1rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+  }
+  li a {
+    display: block;
+    padding-block: 0.45rem;
+  }
+</style>

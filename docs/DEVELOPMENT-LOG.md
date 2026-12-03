@@ -110,3 +110,36 @@
 - Antigravity produced the two scoped TypeScript files in job `c34f96d2f6204fe29ec67c366a1bcf10`. Codex reviewed file scope and source and ran the submitted and independent tests. One of 15 tests failed because an empty word list passed validation.
 - Antigravity fixed the empty-word-list bug in correction job `84e67a20f2784545bf91dfdc02e79944`. Codex retested the managed checkout and then the integrated checkout. Both passed 15 tests with zero failures under Node 24.22.3. This included four independent test groups and 256 seeded grids checked against a separate occurrence oracle. The repo retains Antigravity's 11-test suite. The supervisor-only fixtures ran from a local temporary file.
 - Antigravity checked its edits by reading them. Codex ran the automated tests because the bridge disallows agent shell commands. The next task is the deterministic generator.
+## 2026-12-03 · Holiday word searches
+
+- Added 30 deterministic 12×12 word searches to `apps/site/src/content/expansion-prepared.json`, with ten puzzles each for Christmas, New Year, and Valentine's Day. Each puzzle has ten words.
+- Validated all 30 grids and the printable catalog. The static build completed and produced all three collection pages and 180 holiday PDFs. Verified the PDF signature on all 180 files. The initial build exposed the PDF renderer's ASCII title requirement. Straight apostrophes resolved it.
+
+## 2026-12-03 · Insects, Art, and Trains word searches
+
+- Added six deterministic 12×12 puzzles with ten words each to `apps/site/src/content/expansion-prepared.json`. The puzzle validator and static build passed. Verified three collection pages and PDF signatures on all 36 downloads.
+
+## 2026-12-03 · Backyard Insects play pilot
+
+- Added the Backyard Insects play and PDF options pages and linked the game from the Insects collection. Corrected the expansion collection copy for catalogs with larger boards.
+- Chromium solved all ten words at 1440 px and 320 px with touch emulation. Checked all six PDF routes, two pages per file, and identical puzzle data for play and print.
+
+## 2026-12-03 · Playable themed word searches
+
+- Added the themed route registry, shared play and PDF options routes, and per-puzzle links in the printable collections. Preserved the pilot play URL and redirected its original PDF options URL.
+- The static build passed. Chromium verified all 36 catalog-to-game-to-print flows at desktop or mobile width and all 216 PDF responses. Each PDF had two pages, and every download used the same puzzle data as the playable board.
+
+## 2026-12-03 · Homepage discovery for themed word searches
+
+- Added the Browse Word Searches page, homepage link, and sitemap route. The browse page groups all 36 playable puzzles into six collections. Integrated the verified 12×12, ten-word Woodland fixture and matching print routes into the main workspace.
+- The static build passed. Chromium verified the homepage and browse layout at 320 px and 1440 px, all 36 direct game links, the Backyard Insects print options, and the six featured Woodland PDF responses.
+
+## 2026-12-03 · Play Woodland on the homepage
+
+- Replaced the homepage sample with the shared playable Woodland board and kept Browse Word Searches below it. Added a Woodland PDF options page used by both play routes and reused the featured print entry in the studio renderer.
+- The static build passed. Chromium solved the homepage at 320 px with touch emulation and at 1440 px with mouse clicks. Progress restored after the round trip to print options. All six two-page PDFs matched the board ID, and the browse page still listed 36 games.
+
+## 2026-12-03 · Private Cloudflare staging
+
+- Added wrangler.jsonc and uploaded the static build to the puzzleramble-private Worker with workers.dev and preview URLs disabled. Verified both settings in the Cloudflare API, no custom domain, and HTTP 404 for anonymous homepage and browse requests.
+- The Wrangler OAuth session can deploy Workers but Cloudflare rejected Access API requests. A Cloudflare Access application is required before enabling the authenticated URL.

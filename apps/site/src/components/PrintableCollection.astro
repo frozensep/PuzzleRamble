@@ -15,6 +15,7 @@ export interface Props {
   readonly navLinks: readonly CollectionNavLink[];
   readonly collectionAriaLabel: string;
   readonly entries: readonly WoodlandCollectionPrintEntry[];
+  readonly playLinks?: Readonly<Record<string, string | undefined>>;
 }
 
 const {
@@ -26,6 +27,7 @@ const {
   navLinks,
   collectionAriaLabel,
   entries,
+  playLinks,
 } = Astro.props;
 ---
 
@@ -64,6 +66,15 @@ const {
               <header class="puzzle-header">
                 <h2 id={`heading-${entry.slug}`}>{entry.title}</h2>
                 <p class="puzzle-description">{entry.description}</p>
+                {playLinks?.[entry.puzzleId] && (
+                  <a
+                    class="nav-link"
+                    href={playLinks[entry.puzzleId]}
+                    aria-label={`Play ${entry.title} online`}
+                  >
+                    Play online
+                  </a>
+                )}
               </header>
 
               <div class="printables-groups">

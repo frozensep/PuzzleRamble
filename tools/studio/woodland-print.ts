@@ -7,7 +7,10 @@ import {
   WOODLAND_COLLECTION,
   type WoodlandCollectionEntry,
 } from '../../apps/site/src/content/woodland-collection.ts';
-import { WOODLAND_PUZZLE } from '../../apps/site/src/content/woodland.ts';
+import {
+  WOODLAND_FEATURED_PUZZLE,
+  WOODLAND_PUZZLE,
+} from '../../apps/site/src/content/woodland.ts';
 import {
   renderWordSearchPdf,
   type WordSearchPdfPaper,
@@ -118,8 +121,25 @@ if (!ORIGINAL_PRINT_ENTRY) {
 
 export const WOODLAND_PRINT_GROUPS: readonly WoodlandPrintGroup[] = ORIGINAL_PRINT_ENTRY.groups;
 
-export const WOODLAND_PRINT_VARIANTS: readonly WoodlandPrintVariant[] =
-  WOODLAND_COLLECTION_PRINT_ENTRIES.flatMap((entry) => entry.variants);
+const FEATURED_PRINT_ENTRY_SOURCE: WoodlandCollectionEntry = {
+  slug: 'woodland-word-search-12x12',
+  title: 'Woodland Word Search',
+  description: 'A quiet 12×12 forest-floor puzzle featuring MAPLE, FERN, ASPEN, ELM, and MOSS.',
+  puzzle: WOODLAND_FEATURED_PUZZLE,
+};
+
+export const WOODLAND_FEATURED_PRINT_ENTRY =
+  buildCollectionPrintEntries([FEATURED_PRINT_ENTRY_SOURCE], '/downloads/woodland')[0]!;
+
+export const WOODLAND_FEATURED_PRINT_GROUPS = WOODLAND_FEATURED_PRINT_ENTRY.groups;
+
+export const WOODLAND_FEATURED_PRINT_VARIANTS: readonly WoodlandPrintVariant[] =
+  WOODLAND_FEATURED_PRINT_GROUPS.flatMap((group) => group.variants);
+
+export const WOODLAND_PRINT_VARIANTS: readonly WoodlandPrintVariant[] = [
+  ...WOODLAND_COLLECTION_PRINT_ENTRIES.flatMap((entry) => entry.variants),
+  ...WOODLAND_FEATURED_PRINT_VARIANTS,
+];
 
 export const GARDEN_PRINT_VARIANTS: readonly WoodlandPrintVariant[] =
   GARDEN_COLLECTION_PRINT_ENTRIES.flatMap((entry) => entry.variants);
@@ -133,7 +153,11 @@ const GARDEN_VARIANT_BY_ID = new Map<string, WoodlandPrintVariant>(
 );
 
 const COLLECTION_ENTRY_BY_PUZZLE_ID = new Map<string, WoodlandCollectionEntry>();
-for (const entry of [...WOODLAND_COLLECTION, ...GARDEN_COLLECTION]) {
+for (const entry of [
+  ...WOODLAND_COLLECTION,
+  FEATURED_PRINT_ENTRY_SOURCE,
+  ...GARDEN_COLLECTION,
+]) {
   if (COLLECTION_ENTRY_BY_PUZZLE_ID.has(entry.puzzle.id)) {
     throw new Error(`Duplicate puzzle id "${entry.puzzle.id}" across published collections.`);
   }

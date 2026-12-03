@@ -1,0 +1,84 @@
+---
+import WordSearchBoard from '../../../components/WordSearchBoard.astro';
+import { THEMED_WORD_SEARCHES } from '../../../content/themed-word-search';
+
+export function getStaticPaths() {
+  return THEMED_WORD_SEARCHES.map(({ slug, entry, printHref }) => ({
+    params: { puzzle: slug },
+    props: { entry, printHref },
+  }));
+}
+
+const { entry, printHref } = Astro.props;
+const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{entry.title} Word Search | PuzzleRamble</title>
+    <meta name="description" content={`Play ${entry.title}, a 12×12 word search with ten words to find.`} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>{entry.title} Word Search</h1>
+        <a class="download" href={printHref}>Download PDF</a>
+      </header>
+      <WordSearchBoard puzzle={entry.puzzle} />
+    </main>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg-card: #fbf9f3;
+    --bg-cell: #fffdf8;
+    --ink-primary: #1b3022;
+    --ink-muted: #4b5d50;
+    --border-stone: #d5ccb9;
+    --border-strong: #6e7d6c;
+    --accent-moss: #2f5a3d;
+    --accent-moss-soft: #e0ece2;
+    --accent-ochre: #8c5319;
+    --accent-ochre-soft: #f5e8d4;
+    --focus-ring: #1d4e89;
+  }
+  body {
+    margin: 0;
+    background: #f6f2e9;
+    color: var(--ink-primary);
+    font-family: system-ui, sans-serif;
+  }
+  main {
+    max-width: 64rem;
+    margin: auto;
+    padding: 1rem;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-end: 1rem;
+  }
+  h1 {
+    margin: 0;
+    font: 700 clamp(1.65rem, 4vw, 2.5rem) Georgia, serif;
+  }
+  .download {
+    border-radius: 0.45rem;
+    background: var(--accent-moss);
+    color: white;
+    padding: 0.7rem 1rem;
+    font-weight: 650;
+  }
+  .download:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+</style>

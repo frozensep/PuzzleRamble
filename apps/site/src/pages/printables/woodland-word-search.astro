@@ -1,0 +1,17 @@
+---
+import PrintableCollection from '../../components/PrintableCollection.astro';
+import { WOODLAND_FEATURED_PRINT_ENTRY } from '../../../../../tools/studio/woodland-print.ts';
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+---
+
+<PrintableCollection
+  pageTitle="Woodland Word Search PDF | PuzzleRamble"
+  pageDescription="Download the 12×12 Woodland Word Search and its answer sheet."
+  canonicalUrl={canonicalUrl}
+  heading="Download Woodland Word Search"
+  intro="Choose a paper size and print size. Each PDF includes the puzzle and its answer sheet."
+  navLinks={[{ href: '/', label: 'Back to the game' }]}
+  collectionAriaLabel="Woodland Word Search PDF options"
+  entries={[WOODLAND_FEATURED_PRINT_ENTRY]}
+/>
