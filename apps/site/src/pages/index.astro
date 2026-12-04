@@ -1,6 +1,7 @@
 ---
 import '../styles/refresh.css';
 import WordSearchBoard from '../components/WordSearchBoard.astro';
+import SiteInformationLinks from '../components/SiteInformationLinks.astro';
 import {
   formatCollectionNameList,
   getPrintableCollectionById,
@@ -52,6 +53,7 @@ const pageDescription =
         <nav class="header-nav" aria-label="Primary">
           <a class="nav-link" href="/daily/word-search/">Today’s Challenge</a>
           <a class="nav-link" href="/play/word-search/">Online Word Search</a>
+          <a class="nav-link" href="/play/crossword/">Crosswords</a>
           <a class="nav-link" href="/printables/">Printable Catalog</a>
           <a class="nav-link" href="/generators/puzzle-pack/">Custom Pack Generator</a>
         </nav>
@@ -188,6 +190,7 @@ const pageDescription =
       </main>
 
       <footer class="site-footer">
+        <SiteInformationLinks />
         <p>
           Published puzzles are independently validated. Custom word lists and generated PDFs stay
           on your device.

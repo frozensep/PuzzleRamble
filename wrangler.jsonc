@@ -1,8 +1,11 @@
 {
   "name": "puzzleramble-private",
   "compatibility_date": "2026-12-03",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "wordpuzzlegames.online", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./apps/site/dist",
     "html_handling": "force-trailing-slash"

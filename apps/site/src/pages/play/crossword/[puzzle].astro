@@ -1,0 +1,502 @@
+---
+import '../../../styles/refresh.css';
+import { CROSSWORD_CATALOG } from '../../../content/crossword-catalog.ts';
+
+export function getStaticPaths() {
+  return CROSSWORD_CATALOG.map(({ difficulty, puzzle }) => ({
+    params: { puzzle: puzzle.id },
+    props: { difficulty, puzzle },
+  }));
+}
+
+const { difficulty, puzzle } = Astro.props;
+
+const gridRows: string[][] = puzzle.grid.map((row) => Array.from(row));
+const rowCount = gridRows.length;
+const colCount = gridRows[0]?.length ?? 9;
+
+const startNumberByCell = new Map<number, number>();
+for (const entry of puzzle.entries) {
+  const firstCell = entry.cells[0];
+  if (firstCell !== undefined) startNumberByCell.set(firstCell, entry.number);
+}
+
+let firstOpenCellIndex = -1;
+for (let r = 0; r < rowCount && firstOpenCellIndex === -1; r += 1) {
+  for (let c = 0; c < colCount; c += 1) {
+    if (gridRows[r]?.[c] !== '#') {
+      firstOpenCellIndex = r * colCount + c;
+      break;
+    }
+  }
+}
+
+const acrossEntries = puzzle.entries
+  .filter((entry) => entry.direction === 'across')
+  .sort((a, b) => a.number - b.number);
+
+const downEntries = puzzle.entries
+  .filter((entry) => entry.direction === 'down')
+  .sort((a, b) => a.number - b.number);
+
+const serializedPuzzle = JSON.stringify(puzzle);
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
+const pageTitle = `${puzzle.title} Crossword — PuzzleRamble`;
+const pageDescription = `Solve ${puzzle.title}, a ${rowCount}×${colCount} ${difficulty.toLowerCase()} crossword puzzle right in your browser with keyboard or touch controls, or print the US Letter and A4 PDF editions.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+  </head>
+  <body>
+    <div class="page">
+      <main id="main-content">
+        <header class="cw-game-heading">
+          <div><p><a class="inline-link" href="/play/crossword/">Browse Crosswords</a> · {difficulty}</p><h1>{puzzle.title}</h1></div>
+          <a class="inline-btn cw-pdf-button" href={`/printables/crossword/${puzzle.id}/`}>Download PDF</a>
+        </header>
+
+        <section
+          class="cw-workspace"
+          aria-label={`${puzzle.title} puzzle`}
+          data-crossword
+          data-crossword-puzzle={serializedPuzzle}
+        >
+          <div class="card cw-board-panel">
+            <div class="cw-toolbar">
+              <div class="cw-controls">
+                <button
+                  type="button"
+                  class="cw-control-btn"
+                  data-cw-direction
+                  disabled
+                  aria-label="Change typing direction between Across and Down"
+                >
+                  Direction: Across
+                </button>
+                <button type="button" class="cw-control-btn" data-cw-restart disabled>
+                  Restart
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="cw-grid"
+              role="grid"
+              aria-label={`${rowCount} by ${colCount} crossword grid`}
+              data-cw-grid
+              style={`--cw-cols: ${colCount};`}
+            >
+              {
+                gridRows.map((rowCells, rowIndex) => (
+                  <div class="cw-row" role="row">
+                    {rowCells.map((cellChar, colIndex) => {
+                      const cellIndex = rowIndex * colCount + colIndex;
+                      if (cellChar === '#') {
+                        return <div class="cw-cell cw-block" aria-hidden="true" />;
+                      }
+                      const startNumber = startNumberByCell.get(cellIndex);
+                      const cellLabel =
+                        startNumber !== undefined
+                          ? `Row ${rowIndex + 1}, column ${colIndex + 1}, clue ${startNumber}`
+                          : `Row ${rowIndex + 1}, column ${colIndex + 1}`;
+                      return (
+                        <div class="cw-cell cw-open" role="gridcell">
+                          {startNumber !== undefined && (
+                            <span class="cw-num" aria-hidden="true">
+                              {startNumber}
+                            </span>
+                          )}
+                          <input
+                            type="text"
+                            class="cw-input"
+                            readonly
+                            tabindex={cellIndex === firstOpenCellIndex ? 0 : -1}
+                            maxlength={1}
+                            autocapitalize="characters"
+                            autocomplete="off"
+                            spellcheck="false"
+                            inputmode="text"
+                            aria-label={cellLabel}
+                            data-cw-cell={cellIndex}
+                            data-cw-active="false"
+                            data-cw-highlight="false"
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))
+              }
+            </div>
+
+            <p class="cw-status" role="status" aria-live="polite" data-cw-status>
+              Select a square or clue to begin.
+            </p>
+          </div>
+
+          <aside class="cw-clues-panel" aria-label="Crossword clues">
+            <section class="card cw-clue-card" aria-labelledby="cw-across-heading">
+              <h2 id="cw-across-heading">Across</h2>
+              <ol class="cw-clue-list" aria-labelledby="cw-across-heading">
+                {
+                  acrossEntries.map((entry) => (
+                    <li class="cw-clue-item">
+                      <button
+                        type="button"
+                        class="cw-clue-btn"
+                        data-cw-clue={`${entry.direction}-${entry.number}`}
+                        disabled
+                      >
+                        <span class="cw-clue-num">{entry.number}.</span>
+                        <span class="cw-clue-text">{entry.text}</span>
+                      </button>
+                    </li>
+                  ))
+                }
+              </ol>
+            </section>
+
+            <section class="card cw-clue-card" aria-labelledby="cw-down-heading">
+              <h2 id="cw-down-heading">Down</h2>
+              <ol class="cw-clue-list" aria-labelledby="cw-down-heading">
+                {
+                  downEntries.map((entry) => (
+                    <li class="cw-clue-item">
+                      <button
+                        type="button"
+                        class="cw-clue-btn"
+                        data-cw-clue={`${entry.direction}-${entry.number}`}
+                        disabled
+                      >
+                        <span class="cw-clue-num">{entry.number}.</span>
+                        <span class="cw-clue-text">{entry.text}</span>
+                      </button>
+                    </li>
+                  ))
+                }
+              </ol>
+            </section>
+          </aside>
+        </section>
+
+      </main>
+    </div>
+
+    <script>
+      import { initCrossword } from '../../../scripts/crossword.ts';
+
+      for (const root of document.querySelectorAll<HTMLElement>('[data-crossword]')) {
+        initCrossword(root);
+      }
+    </script>
+
+    <style>
+      .cw-game-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+
+      .cw-game-heading h1 { margin: 0; }
+      .cw-pdf-button { min-height: 44px; }
+
+      .cw-workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+      }
+
+      .cw-board-panel {
+        padding: 0.55rem;
+        border-top: 3px solid var(--pine-dark);
+      }
+
+      .cw-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .cw-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        width: 100%;
+      }
+
+      .cw-control-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.9rem;
+        background: var(--bg-sheet);
+        color: var(--pine-dark);
+        border: 1.5px solid var(--border-strong);
+        border-radius: 0.375rem;
+        font: inherit;
+        font-size: 0.94rem;
+        font-weight: 600;
+        cursor: pointer;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .cw-control-btn:disabled {
+        background: var(--bg-ivory);
+        color: var(--ink-muted);
+        border-color: var(--border-stone);
+        cursor: default;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .cw-control-btn:not(:disabled):hover {
+          background: var(--pine-tint);
+          border-color: var(--pine-mid);
+        }
+      }
+
+      .cw-control-btn:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .cw-grid {
+        display: grid;
+        gap: 1px;
+        width: 100%;
+        max-width: 29rem;
+        margin: 0 auto;
+        padding: 1px;
+        background: var(--pine-dark);
+        border: 2px solid var(--pine-dark);
+        border-radius: 0.3rem;
+        box-shadow: var(--shadow-sheet);
+      }
+
+      .cw-row {
+        display: grid;
+        grid-template-columns: repeat(var(--cw-cols, 9), minmax(0, 1fr));
+        gap: 1px;
+        min-width: 0;
+      }
+
+      .cw-cell {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        min-width: 0;
+        min-height: 0;
+      }
+
+      .cw-block {
+        background: var(--pine-dark);
+      }
+
+      .cw-open {
+        background: var(--bg-sheet);
+      }
+
+      .cw-num {
+        position: absolute;
+        top: 1px;
+        left: 2px;
+        z-index: 1;
+        font-size: clamp(0.54rem, 1.75vw, 0.72rem);
+        font-weight: 700;
+        line-height: 1;
+        color: var(--ink-muted);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .cw-input {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0.25rem 0 0;
+        border: 0;
+        border-radius: 0;
+        background: var(--bg-sheet);
+        color: var(--pine-dark);
+        font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
+        font-size: clamp(1rem, 3.6vw, 1.35rem);
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        text-transform: uppercase;
+        caret-color: var(--pine-dark);
+      }
+
+      .cw-input[data-cw-highlight='true'],
+      .cw-input[data-cw-highlight=''] {
+        background: var(--pine-tint);
+      }
+
+      .cw-input[data-cw-active='true'],
+      .cw-input[data-cw-active=''] {
+        background: var(--ochre-soft);
+        box-shadow: inset 0 0 0 2.5px var(--ochre);
+        color: var(--pine-dark);
+      }
+
+      .cw-input:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: -2px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .cw-status {
+        margin: 0.85rem 0 0;
+        min-height: 1.5em;
+        font-size: 0.94rem;
+        color: var(--ink-muted);
+        overflow-wrap: break-word;
+      }
+
+      .cw-clues-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        min-width: 0;
+      }
+
+      .cw-clue-card {
+        border-top: 3px solid var(--ochre);
+      }
+
+      .cw-clue-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .cw-clue-item {
+        min-width: 0;
+      }
+
+      .cw-clue-btn {
+        appearance: none;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.45rem;
+        width: 100%;
+        min-width: 0;
+        min-height: 2.75rem;
+        padding: 0.55rem 0.7rem;
+        background: var(--bg-sheet);
+        color: var(--ink-primary);
+        border: 1.5px solid var(--border-stone);
+        border-radius: 0.375rem;
+        font: inherit;
+        font-size: 0.95rem;
+        line-height: 1.35;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: break-word;
+        cursor: pointer;
+      }
+
+      .cw-clue-btn:disabled {
+        background: var(--bg-sheet);
+        color: var(--ink-primary);
+        border-color: var(--border-stone);
+        cursor: default;
+        opacity: 1;
+      }
+
+      .cw-clue-btn[data-cw-active='true'],
+      .cw-clue-btn[data-cw-active=''],
+      .cw-clue-btn[aria-pressed='true'],
+      .cw-clue-btn[aria-current='true'] {
+        background: var(--ochre-soft);
+        border-color: var(--ochre);
+        box-shadow: inset 3px 0 0 0 var(--ochre);
+        color: var(--pine-dark);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .cw-clue-btn:not(:disabled):hover {
+          background: var(--pine-tint);
+          border-color: var(--pine-mid);
+        }
+      }
+
+      .cw-clue-btn:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .cw-clue-num {
+        flex: 0 0 auto;
+        min-width: 1.5rem;
+        font-weight: 700;
+        color: var(--ochre-text);
+      }
+
+      .cw-clue-text {
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      @media (min-width: 480px) {
+        .cw-board-panel {
+          padding: 1rem;
+        }
+
+        .cw-controls {
+          width: auto;
+        }
+
+        .cw-input {
+          padding-top: 0.35rem;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .cw-board-panel {
+          padding: 1.25rem;
+        }
+
+        .cw-clues-panel {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+
+      }
+
+      @media (min-width: 1024px) {
+        .cw-workspace {
+          grid-template-columns: minmax(0, 1.1fr) minmax(19rem, 0.95fr);
+          gap: 1.5rem;
+        }
+
+        .cw-clues-panel {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </body>
+</html>

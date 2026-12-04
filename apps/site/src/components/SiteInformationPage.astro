@@ -1,0 +1,49 @@
+---
+import '../styles/refresh.css';
+import SiteInformationLinks from './SiteInformationLinks.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | PuzzleRamble</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <div class="page information-page">
+      <header><a class="inline-link" href="/">PuzzleRamble home</a></header>
+      <main>
+        <h1>{title}</h1>
+        <slot />
+      </main>
+      <footer class="site-footer"><SiteInformationLinks /></footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .information-page {
+    max-width: 48rem;
+    overflow-wrap: anywhere;
+  }
+  main {
+    margin-block-start: 1rem;
+  }
+  main :global(h2) {
+    margin-block-start: 1.5rem;
+  }
+  main :global(p) {
+    line-height: 1.65;
+  }
+</style>

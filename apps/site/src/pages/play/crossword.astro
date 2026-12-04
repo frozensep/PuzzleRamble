@@ -1,0 +1,18 @@
+---
+import SiteInformationPage from '../../components/SiteInformationPage.astro';
+import { CROSSWORD_CATALOG, CROSSWORD_DIFFICULTIES } from '../../content/crossword-catalog.ts';
+---
+
+<SiteInformationPage title="Browse Crosswords" description="Choose an easy, medium, or hard 9×9 crossword to play online.">
+  <p>Choose a 9×9 crossword to play online. Each puzzle has a printable edition and answer sheet.</p>
+  {CROSSWORD_DIFFICULTIES.map((difficulty) => (
+    <section aria-labelledby={difficulty.toLowerCase()}>
+      <h2 id={difficulty.toLowerCase()}>{difficulty}</h2>
+      <ul>
+        {CROSSWORD_CATALOG.filter((entry) => entry.difficulty === difficulty).map(({ puzzle }) => (
+          <li><a class="inline-link" href={`/play/crossword/${puzzle.id}/`}>{puzzle.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</SiteInformationPage>

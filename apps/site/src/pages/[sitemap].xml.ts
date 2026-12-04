@@ -7,6 +7,7 @@ const MAIN_SITEMAP_ROUTES: readonly string[] = [
   '/large-print/word-search/',
   '/printables/woodland-pack/',
   '/play/word-search/',
+  '/play/crossword/',
   '/word-searches/',
   '/daily/word-search/',
   '/generators/puzzle-pack/',

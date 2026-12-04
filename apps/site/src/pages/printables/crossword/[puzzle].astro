@@ -1,0 +1,43 @@
+---
+import '../../../styles/refresh.css';
+import { CROSSWORD_CATALOG } from '../../../content/crossword-catalog.ts';
+
+export function getStaticPaths() {
+  return CROSSWORD_CATALOG.map(({ puzzle }) => ({
+    params: { puzzle: puzzle.id },
+    props: { puzzle },
+  }));
+}
+
+const { puzzle } = Astro.props;
+
+const title = `Download ${puzzle.title} PDF | PuzzleRamble`;
+const description = `Download ${puzzle.title} in US Letter or A4, with a separate answer page.`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <main class="page crossword-downloads">
+      <p><a class="inline-link" href={`/play/crossword/${puzzle.id}/`}>Back to Crossword</a></p>
+      <h1>Download Crossword PDF</h1>
+      <p>{puzzle.title}. Both formats include the puzzle, clues, and answer sheet.</p>
+      <div class="download-options">
+        <a class="inline-btn" href={`/downloads/crossword/${puzzle.id}/letter.pdf`} download>Download US Letter PDF</a>
+        <a class="inline-btn" href={`/downloads/crossword/${puzzle.id}/a4.pdf`} download>Download A4 PDF</a>
+      </div>
+    </main>
+  </body>
+</html>
+<style>
+  .crossword-downloads { max-width: 42rem; }
+  .download-options { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+  .download-options a { min-height: 44px; }
+</style>

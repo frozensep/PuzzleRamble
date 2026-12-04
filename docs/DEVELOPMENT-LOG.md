@@ -143,3 +143,38 @@
 
 - Added wrangler.jsonc and uploaded the static build to the puzzleramble-private Worker with workers.dev and preview URLs disabled. Verified both settings in the Cloudflare API, no custom domain, and HTTP 404 for anonymous homepage and browse requests.
 - The Wrangler OAuth session can deploy Workers but Cloudflare rejected Access API requests. A Cloudflare Access application is required before enabling the authenticated URL.
+
+## 2026-12-03 · Launch information pages
+
+- Added the About, Help and Contact, Privacy Policy, and Terms of Use pages, with shared page and link components and navigation in the homepage footer. Used the owner-provided operator and support address.
+- Confirmed browser storage and custom generation behavior from the application source. The static build and Chromium checks at 320 px and 1440 px passed. The owner confirmed a general audience and classroom printing permission for teachers. The policy and terms reflect both decisions. Final Cloudflare Access configuration is pending.
+
+## 2026-12-03 · Easy, Medium, and Hard crosswords
+
+- Integrated the Woodland pilot engine, tests, and browser controls. Added Garden Days, Night Sky, and Earth in Motion to the 9×9 crossword catalog. Added a homepage link, difficulty-grouped browse page, reusable play and print pages, and static Letter/A4 PDF routes.
+- All four crossword parser tests and the static build passed. Chromium filled and completed all four puzzles at 320 px and 1440 px, verified persisted progress and the print round trip, and checked both two-page PDFs for each puzzle.
+
+## 2026-12-03 · Ten additional crosswords
+
+- Added ten original 9×9 grids and clues to the crossword catalog: three Easy, four Medium, and three Hard. The catalog now contains fourteen games. Reused the existing static play and PDF routes.
+- Validated all ten grids and clue-answer mappings. The crossword test suite and static build passed. Chromium completed all ten games at 320 px and 1440 px, confirmed progress after returning from print options, and checked all twenty two-page PDFs.
+
+## 2026-12-03 · Static site security hardening
+
+- Added an Astro Content Security Policy for generated HTML in astro.config.mjs and Cloudflare static response headers in apps/site/public/_headers. The policy accounts for Astro's hashed inline scripts, grid style attributes, and same-origin PDF generator workers and fonts. The private deployment configuration still has workers.dev and preview routing disabled.
+- Checked configuration syntax, inspected pre-change build asset and script requirements, and ran git diff --check. The security-audit skill requires an isolated execution environment for a post-change build and browser validation. Windows Sandbox and WSL were unavailable, so build/runtime and deployed header behavior remain to be verified. No deployment.
+
+## 2026-12-03 · Public Cloudflare rollout
+
+- Published the current build on puzzleramble-private.frozensep.workers.dev (Worker version 082596b9-7b7b-4c39-9152-57b014e636ce). Enabled that hostname and kept version preview URLs disabled. The owner confirmed wordpuzzlegames.com belongs to someone else. No custom domain was attached.
+- Verified the public home, browse, crossword, daily, legal, and PDF paths. Production Chromium checks exercised the security policy, Crossword initialization, Word Search reveal, and the custom PDF worker. Confirmed live anti-framing, MIME, referrer, and permissions headers. Applied noindex only to the temporary Worker hostname. npm audit reported zero known dependency vulnerabilities.
+
+## 2026-12-03 · wordpuzzlegames.online custom domain
+
+- Attached wordpuzzlegames.online to the public Worker and rebuilt with that canonical origin and sitemap. Kept the Workers URL available with noindex. Cloudflare and Google public resolvers returned the new DNS records. Local DNS retained a negative response, so Chromium verified HTTPS using the publicly resolved address.
+- Prevented automatically injected Cloudflare analytics with Cache-Control: no-transform while preserving the content security policy. Verified the apex canonical URL, sitemap, gameplay, hosted and custom PDFs, and no blocked analytics script after deploying Worker version 99198305-5b1b-476c-90b9-ff01e6fa03a2. HTTP still serves the site. Cloudflare denied the available token permission to enable Always Use HTTPS. The pre-existing www hostname was outside the apex cutover.
+
+## 2026-12-03 · Frontend security best-practices review
+
+- Applied OpenAI's security-best-practices frontend guidance to the Astro site. Traced custom puzzle input through text rendering and dedicated workers, checked validation of saved progress, and inspected navigation, script loading, CSP, and Cloudflare header configuration. No application files changed.
+- Inspected the existing static build offline. Verified CSP on 163 pages, matched all 15 inline script hashes, confirmed that the one redirect page contains no scripts, and compared the bundled _headers with its source. A fresh build could not start because npm was unavailable on PATH. Live HTTPS enforcement and header delivery were outside this check.
