@@ -1,5 +1,4 @@
 import inventory from './content/daily-prepared.json';
-import { HOME_WORD_SEARCH_SLUGS } from './content/home-word-searches.ts';
 import { formatDailyDateLabel, newYorkDate, selectDailyDate } from './lib/daily-date.ts';
 import { collectGameMetric, type GameMetricsDatabase, type GameMetricsRateLimit } from './lib/collect-game-metric.ts';
 import { metricsPath } from './lib/game-metrics.ts';
@@ -49,43 +48,30 @@ const site = {
     if (pathname === '/index.html') return Response.redirect(new URL('/', url), 308);
 
     const today = newYorkDate(new Date());
-    const home = pathname === '/';
-    if (home || pathname === archivePath) {
+    if (pathname === archivePath) {
       const selection = selectDailyDate(dates, today);
       const date = selection.status === 'upcoming' ? null : selection.date;
       const title = date ? schedule.get(date) : undefined;
       const rewriter = new HTMLRewriter();
-      let assetPath = archivePath;
-      if (home) {
-        const slug = HOME_WORD_SEARCH_SLUGS[Math.floor(Math.random() * HOME_WORD_SEARCH_SLUGS.length)];
-        assetPath = `/homepage-editions/${slug}/`;
-        if (date && title && selection.status === 'today') {
-          rewriter
-            .on('[data-daily-kicker]', { element: (el) => { el.setInnerContent('Today’s Challenge'); } })
-            .on('[data-daily-headline]', { element: (el) => { el.setInnerContent(`Daily Word Search: ${title}`); } })
-            .on('[data-daily-play]', { element: (el) => { el.setAttribute('href', `${archivePath}${date}/`); } });
-        }
-      } else {
+      rewriter
+        .on('[data-daily-archive]', { element: (el) => { el.removeAttribute('hidden'); } })
+        .on('[data-daily-archive-date]', { element: (el) => {
+          if ((el.getAttribute('data-daily-archive-date') ?? '') >= today) el.remove();
+        } });
+      if (date && title) {
+        const label = formatDailyDateLabel(date);
+        const current = selection.status === 'today';
         rewriter
-          .on('[data-daily-archive]', { element: (el) => { el.removeAttribute('hidden'); } })
-          .on('[data-daily-archive-date]', { element: (el) => {
-            if ((el.getAttribute('data-daily-archive-date') ?? '') >= today) el.remove();
+          .on('[data-daily-status]', { element: (el) => {
+            el.setInnerContent(current ? `Today’s puzzle (${label}): ${title}.` : 'No puzzle is scheduled today. Play the most recent edition.');
+          } })
+          .on('[data-daily-action-wrap]', { element: (el) => { el.removeAttribute('hidden'); } })
+          .on('[data-daily-action]', { element: (el) => {
+            el.setAttribute('href', `${archivePath}${date}/`);
+            el.setInnerContent(current ? `Play today’s puzzle: ${title}` : `Play the most recent puzzle: ${title}`);
           } });
-        if (date && title) {
-          const label = formatDailyDateLabel(date);
-          const current = selection.status === 'today';
-          rewriter
-            .on('[data-daily-status]', { element: (el) => {
-              el.setInnerContent(current ? `Today’s puzzle (${label}): ${title}.` : 'No puzzle is scheduled today. Play the most recent edition.');
-            } })
-            .on('[data-daily-action-wrap]', { element: (el) => { el.removeAttribute('hidden'); } })
-            .on('[data-daily-action]', { element: (el) => {
-              el.setAttribute('href', `${archivePath}${date}/`);
-              el.setInnerContent(current ? `Play today’s puzzle: ${title}` : `Play the most recent puzzle: ${title}`);
-            } });
-        }
       }
-      const asset = await ASSETS.fetch(new Request(new URL(assetPath, url)));
+      const asset = await ASSETS.fetch(new Request(new URL(archivePath, url)));
       return dynamicResponse(rewriter.transform(asset), request.method);
     }
 

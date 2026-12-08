@@ -1,0 +1,74 @@
+---
+import GameLibraryNav from './GameLibraryNav.astro';
+import SiteInformationLinks from './SiteInformationLinks.astro';
+import BreadcrumbSchema from './BreadcrumbSchema.astro';
+import { gameLibrary, type NewGame } from '../content/game-library.ts';
+import '../styles/game-library.css';
+
+interface Props { game: NewGame }
+const { game } = Astro.props;
+const entry = gameLibrary.find((item) => item.id === game)!;
+const rules = {
+  hangman: 'Pick letters to reveal the word. Six letters that aren’t in the word end the round.',
+  'word-ladder': 'Change exactly one letter per step. Each step must be a real four-letter word. Reach the target within 20 moves.',
+  anagram: 'Use every shown letter once to make a five-letter word. Any valid arrangement other than the displayed scramble counts.',
+  'letter-grid': 'Tap or drag through touching tiles, including diagonals, to make words of three to five letters. Use each tile once per word. Find eight different words to finish.',
+  'daily-guess': 'Find the five-letter word in six guesses. A diamond means the letter is in the right spot, a half circle means it belongs elsewhere, and a cross means it’s absent.',
+}[game];
+const canonical = Astro.site && new URL(entry.href, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{entry.title} | Word Puzzle Games</title>
+    <meta name="description" content={entry.description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <BreadcrumbSchema section={{ name: 'Word Puzzle Games', path: '/' }} page={{ name: entry.title, url: canonical }} />}
+  </head>
+  <body>
+    <GameLibraryNav />
+    <main class="library-shell game-paper" id="main-content" data-library-game={game}>
+      <h1>{entry.title}</h1>
+      <p class="game-rules">{rules}</p>
+      <div class="game-modes" aria-label="Game mode">
+        <button type="button" data-mode="daily" aria-pressed="true">Daily</button>
+        {game !== 'daily-guess' && <button type="button" data-mode="practice" aria-pressed="false">Practice</button>}
+        <button type="button" data-new-round hidden>New practice puzzle</button>
+      </div>
+      <p data-streak>Daily progress is saved in this browser.</p>
+      <section class="game-board" aria-label="Puzzle">
+        <p class="game-word" data-prompt></p>
+        <p data-round-details></p>
+        <ol data-history class="guess-history" hidden></ol>
+        <div class="letter-tiles" data-tiles hidden></div>
+        <div class="game-actions" data-grid-actions hidden>
+          <button type="button" class="primary" data-submit-path>Check word</button>
+          <button type="button" data-clear-path>Clear tiles</button>
+        </div>
+        {game !== 'hangman' && game !== 'letter-grid' && (
+          <form class="game-form" data-answer-form>
+            <label for="game-answer">{game === 'word-ladder' ? 'Next word' : 'Your word'}</label>
+            <input id="game-answer" type="text" maxlength={game === 'word-ladder' ? 4 : 5} autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <button class="primary" type="submit">Submit word</button>
+            {game === 'word-ladder' && <button type="button" data-undo>Undo step</button>}
+          </form>
+        )}
+        <p class="game-status" data-status role="status">Loading puzzle…</p>
+        <button type="button" data-retry hidden>Retry loading</button>
+        <noscript><p>Enable JavaScript to play this game.</p></noscript>
+      </section>
+      {(game === 'hangman' || game === 'daily-guess') && (
+        <div class="game-keys" data-keys aria-label="On-screen keyboard">
+          {Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ', (letter) => <button type="button" data-letter={letter}>{letter}</button>)}
+          {game === 'daily-guess' && <button type="button" data-delete aria-label="Delete last letter">⌫</button>}
+        </div>
+      )}
+    </main>
+    <footer class="library-shell library-footer"><SiteInformationLinks /></footer>
+    <script>
+      import '../scripts/library-word-game.ts';
+    </script>
+  </body>
+</html>

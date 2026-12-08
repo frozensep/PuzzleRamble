@@ -39,7 +39,7 @@ const pageDescription = `Daily Word Search for ${dateLabel}: ${entry.description
   </head>
   <body>
     <DailyEditionHeader />
-    <main class="page">
+    <main class="page" data-daily-word-search-date={entry.date}>
       <header class="page-header">
 
         <p class="daily-date">
@@ -52,6 +52,7 @@ const pageDescription = `Daily Word Search for ${dateLabel}: ${entry.description
         </p>
       </header>
 
+      <p data-daily-word-search-streak hidden></p>
       <WordSearchBoard puzzle={entry.puzzle} progressId={entry.progressId} />
     </main>
 

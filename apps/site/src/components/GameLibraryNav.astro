@@ -1,0 +1,22 @@
+---
+import { gameLibrary } from '../content/game-library.ts';
+---
+<a class="library-skip" href="#main-content">Skip to content</a>
+<header class="library-header">
+  <div class="library-shell library-nav">
+    <a class="library-brand" href="/">Word Puzzle Games</a>
+    <nav class="library-desktop-nav" aria-label="Primary">
+      <a href="/#main-content">All games</a>
+      <a href="/word-searches/">Word searches</a>
+      <a href="/printables/">Printables</a>
+    </nav>
+    <details class="library-mobile-nav">
+      <summary aria-label="Game menu"><span aria-hidden="true">☰</span> Menu</summary>
+      <nav aria-label="Primary">
+        <a href="/">All games</a>
+        {gameLibrary.map((game) => <a href={game.href}>{game.title}</a>)}
+        <a href="/printables/">Printables</a>
+      </nav>
+    </details>
+  </div>
+</header>

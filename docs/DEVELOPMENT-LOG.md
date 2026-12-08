@@ -277,3 +277,9 @@
 - Deployed Cloudflare Worker version `8425e39e-4656-4e67-98a2-d2a9308bd2a2` to wordpuzzlegames.online. The release includes the rebrand, SEO metadata and structured data, policy and support page updates, game statistics opt-out, and Worker security and retention settings.
 - Verified all 36 sitemap URLs returned 200 with matching canonicals, updated titles, and HSTS. Verified the sitemap reference in robots.txt, the new support link on the privacy, terms, and help pages, and HTTP 404 on the former workers.dev URL.
 - Wrangler confirmed the metrics rate-limit binding and the daily retention schedule. The first live cleanup and Gmail delivery have not been verified. The sitemap has not been submitted to Google.
+
+## Word Puzzle Games card library and daily games
+
+- Replaced the rotating homepage with a static seven-game card grid. Preserved the Daily Word Search archive, crossword routes, and links to printables and the existing headline game.
+- Added daily and practice Hangman, Word Ladder, Anagram Challenge, and Letter Grid, plus Daily Guess. The new games use a public-domain ENABLE subset. Current rounds and streak dates stay in browser storage.
+- Verified the production build, 62 tests, and the Wrangler dry run. Exercised all five games in Chromium across desktop and a 320 px touch viewport, including grid drag and tap, daily save and restore, and links to the existing daily word search and crossword routes. This change has not been deployed.

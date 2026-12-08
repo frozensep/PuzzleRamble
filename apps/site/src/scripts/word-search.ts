@@ -5,6 +5,8 @@ import {
   type Cell,
 } from '../../../../packages/puzzle-engine/src/word-search/gameplay.ts';
 import { trackGameRound } from './game-metrics.ts';
+import { dailyStreak } from '../lib/daily-progress.ts';
+import { newYorkDate } from '../lib/daily-date.ts';
 
 const STORAGE_VERSION = 1 as const;
 const STORAGE_PREFIX = 'puzzleramble:word-search:v1:';
@@ -159,6 +161,16 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
 
   let found: readonly string[] = loadFoundWords(puzzle);
   const metrics = trackGameRound(() => ({ game: 'word-search', puzzle: puzzle.id }));
+  const dailyPage = root.closest<HTMLElement>('[data-daily-word-search-date]');
+  const streakLabel = dailyPage?.querySelector<HTMLElement>('[data-daily-word-search-streak]');
+
+  function updateDailyStreak(completed: boolean): void {
+    if (!streakLabel || !dailyPage) return;
+    const today = newYorkDate(new Date());
+    const count = dailyStreak('daily-word-search', today, completed ? dailyPage.dataset.dailyWordSearchDate : undefined);
+    streakLabel.textContent = `${count}-day Daily Word Search streak`;
+    streakLabel.hidden = false;
+  }
   let revealOpen = false;
   let revealedWord = '';
   let pendingStart: Cell | null = null;
@@ -268,6 +280,7 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
       const newlyFound = found.find((word) => !previousFound.has(word)) ?? 'Word';
       if (result.complete) {
         metrics.finish('solve');
+        updateDailyStreak(true);
         announce(`Found ${newlyFound}. Puzzle complete! All ${puzzle.words.length} words found.`);
       } else {
         announce(`Found ${newlyFound}. ${found.length} of ${puzzle.words.length} words found.`);
@@ -493,6 +506,7 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
   }
 
   // Initialize roving focus and state.
+  updateDailyStreak(found.length === puzzle.words.length);
   for (const [key, button] of cellButtons) {
     button.tabIndex = key === cellKey(0, 0) ? 0 : -1;
   }

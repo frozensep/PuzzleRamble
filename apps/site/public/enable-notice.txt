@@ -1,0 +1,9 @@
+The Enhanced North American Benchmark Lexicon (ENABLE)
+Compiled by Alan Beale and M. Cooper and released into the public domain.
+
+enable-3-5.txt contains the three-, four-, and five-letter ASCII words from
+the ENABLE master list, converted to uppercase. Puzzle answers and ladder
+steps were selected from the same list.
+
+Source mirror: https://github.com/dolph/dictionary/blob/master/enable1.txt
+Source SHA-256: 3f16130220645692ed49c7134e24a18504c2ca55b3c012f7290e3e77c63b1a89

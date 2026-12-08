@@ -26,7 +26,7 @@
   "assets": {
     "directory": "./apps/site/dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.html", "/daily/word-search", "/daily/word-search/*", "/homepage-editions", "/homepage-editions/*", "/api/game-metrics"],
+    "run_worker_first": ["/index.html", "/daily/word-search", "/daily/word-search/*", "/homepage-editions", "/homepage-editions/*", "/api/game-metrics"],
     "html_handling": "force-trailing-slash"
   }
 }

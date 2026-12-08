@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro';
+import LibraryWordGame from '../../components/LibraryWordGame.astro';
+import type { NewGame } from '../../content/game-library.ts';
+
+export const getStaticPaths = (() => {
+  const games = ['word-ladder', 'anagram', 'letter-grid', 'daily-guess'] as const satisfies readonly NewGame[];
+  return games.map((game) => ({ params: { game }, props: { game } }));
+}) satisfies GetStaticPaths;
+const { game } = Astro.props;
+---
+<LibraryWordGame game={game} />

@@ -1,10 +1,46 @@
 ---
-import DailyEditionHome from '../components/DailyEditionHome.astro';
-import { WOODLAND_FEATURED_PUZZLE } from '../content/woodland.ts';
----
+import SiteInformationLinks from '../components/SiteInformationLinks.astro';
+import GameLibraryNav from '../components/GameLibraryNav.astro';
+import { gameLibrary } from '../content/game-library.ts';
+import '../styles/game-library.css';
 
-<DailyEditionHome
-  puzzle={WOODLAND_FEATURED_PUZZLE}
-  title="Woodland Word Search"
-  printHref="/printables/woodland-word-search/"
-/>
+const canonical = Astro.site && new URL('/', Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Word Puzzle Games | Word Searches, Crosswords &amp; More</title>
+    <meta name="description" content="Play free word puzzles in your browser, from Daily Word Search and crosswords to Hangman, anagrams, and five-letter guessing games." />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'WebSite', name: 'Word Puzzle Games', url: canonical,
+    }).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <GameLibraryNav />
+    <main id="main-content" class="library-shell">
+      <header class="library-intro">
+        <h1>Word Puzzle Games</h1>
+        <p>Pick a word game for your next break.</p>
+      </header>
+      <div class="library-grid">
+        {gameLibrary.map((game) => (
+          <a class:list={['library-card', `tone-${game.tone}`, { featured: game.id === 'daily-word-search' }]} href={game.href}>
+            <span class="card-motif" aria-hidden="true">{game.motif}</span>
+            <h2>{game.title}</h2>
+            <p>{game.description}</p>
+            <span class="card-action" aria-hidden="true">Play <span>→</span></span>
+          </a>
+        ))}
+      </div>
+      <aside class="library-extras">
+        <a href="/printables/">Printable puzzles</a>
+        <a href="/generators/puzzle-pack/">Make a puzzle pack</a>
+        <a href="/play/stop-the-press/">Stop the Press</a>
+      </aside>
+    </main>
+    <footer class="library-shell library-footer"><SiteInformationLinks /></footer>
+  </body>
+</html>
