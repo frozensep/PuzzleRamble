@@ -1,4 +1,6 @@
 ---
+import SiteInformationLinks from '../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../components/DailyEditionHeader.astro';
 import '../styles/refresh.css';
 import { PRINTABLE_CATALOG_COLLECTIONS } from '../content/printable-catalog';
 import { THEMED_WORD_SEARCHES } from '../content/themed-word-search';
@@ -15,14 +17,15 @@ const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Browse Word Searches | PuzzleRamble</title>
+    <title>Browse Word Searches | Word Puzzle Games</title>
     <meta name="description" content="Choose a themed 12×12 word search to play online." />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <main class="browse">
       <header>
-        <a class="inline-link" href="/">PuzzleRamble home</a>
+        <a class="inline-link" href="/">Word Puzzle Games home</a>
         <h1>Browse Word Searches</h1>
         <p>Each puzzle has a 12×12 grid and 10 words to find.</p>
       </header>
@@ -40,6 +43,7 @@ const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
         ))}
       </div>
     </main>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>
 

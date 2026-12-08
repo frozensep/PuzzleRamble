@@ -41,6 +41,7 @@ export interface WoodlandCollectionPrintEntry {
   readonly title: string;
   readonly description: string;
   readonly puzzleId: string;
+  readonly puzzle: WoodlandCollectionEntry['puzzle'];
   readonly groups: readonly WoodlandPrintGroup[];
   readonly variants: readonly WoodlandPrintVariant[];
 }
@@ -97,6 +98,7 @@ export function buildCollectionPrintEntries(
       title: entry.title,
       description: entry.description,
       puzzleId: entry.puzzle.id,
+      puzzle: entry.puzzle,
       groups,
       variants: groups.flatMap((group) => group.variants),
     };

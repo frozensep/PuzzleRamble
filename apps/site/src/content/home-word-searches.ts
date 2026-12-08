@@ -1,0 +1,15 @@
+export const HOME_WORD_SEARCH_SLUGS = [
+  'woodland',
+  'christmas-classics',
+  'new-year-countdown',
+  'valentines-day-classics',
+  'backyard-insects',
+  'art-painting-studio',
+  'trains-railway-station',
+  'camping-pitching-camp',
+  'photography-inside-the-camera',
+  'board-games-game-night',
+  'road-vehicles-city-traffic',
+  'aircraft-parts-of-a-plane',
+  'watercraft-boats-of-the-harbor',
+] as const;

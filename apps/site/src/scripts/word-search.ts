@@ -3,8 +3,8 @@ import {
   revealSolution,
   selectWord,
   type Cell,
-  type SolutionPath,
 } from '../../../../packages/puzzle-engine/src/word-search/gameplay.ts';
+import { trackGameRound } from './game-metrics.ts';
 
 const STORAGE_VERSION = 1 as const;
 const STORAGE_PREFIX = 'puzzleramble:word-search:v1:';
@@ -126,7 +126,7 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
   const progressEl = root.querySelector<HTMLElement>('[data-ws-progress]');
   const revealBtn = root.querySelector<HTMLButtonElement>('[data-ws-reveal]');
   const restartBtn = root.querySelector<HTMLButtonElement>('[data-ws-restart]');
-  const solutionSection = root.querySelector<HTMLElement>('[data-ws-solution]');
+  const wordList = root.querySelector<HTMLElement>('[data-ws-word-list]');
 
   if (!gridEl) {
     return;
@@ -141,21 +141,26 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
   }
 
   const wordItems = new Map<string, HTMLElement>();
+  const wordChoices = new Map<string, HTMLButtonElement>();
   for (const item of root.querySelectorAll<HTMLElement>('[data-ws-word]')) {
     const word = item.dataset.wsWord;
     if (word) {
       wordItems.set(word, item);
+      const choice = item.querySelector<HTMLButtonElement>('[data-ws-word-choice]');
+      if (choice) wordChoices.set(word, choice);
     }
   }
 
-  const solutionPaths: SolutionPath[] = revealSolution(puzzle);
+  const solutionPaths = revealSolution(puzzle);
   const solutionByWord = new Map<string, Cell[]>();
   for (const entry of solutionPaths) {
     solutionByWord.set(entry.word, entry.cells);
   }
 
   let found: readonly string[] = loadFoundWords(puzzle);
-  let revealed = false;
+  const metrics = trackGameRound(() => ({ game: 'word-search', puzzle: puzzle.id }));
+  let revealOpen = false;
+  let revealedWord = '';
   let pendingStart: Cell | null = null;
   let activeCell: Cell = { row: 0, column: 0 };
 
@@ -199,14 +204,9 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
       }
     }
 
-    const revealedCellKeys = new Set<string>();
-    if (revealed) {
-      for (const entry of solutionPaths) {
-        for (const cell of entry.cells) {
-          revealedCellKeys.add(cellKey(cell.row, cell.column));
-        }
-      }
-    }
+    const revealedCellKeys = new Set(
+      (solutionByWord.get(revealedWord) ?? []).map(({ row, column }) => cellKey(row, column)),
+    );
 
     const previewCellKeys = new Set<string>();
     if (didDrag && dragStartCell && dragCurrentCell) {
@@ -237,6 +237,12 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
       if (badge) {
         badge.textContent = isFound ? '✓ Found' : '';
       }
+      const choice = wordChoices.get(word);
+      if (choice) {
+        choice.hidden = !revealOpen;
+        choice.setAttribute('aria-pressed', String(word === revealedWord));
+        item.querySelector('[data-ws-word-label]')?.setAttribute('aria-hidden', String(revealOpen));
+      }
     }
 
     if (progressEl) {
@@ -244,16 +250,15 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
     }
 
     if (revealBtn) {
-      revealBtn.setAttribute('aria-expanded', revealed ? 'true' : 'false');
-      revealBtn.textContent = revealed ? 'Hide solution' : 'Reveal solution';
+      revealBtn.setAttribute('aria-expanded', revealOpen ? 'true' : 'false');
+      revealBtn.textContent = revealOpen ? 'Hide solution' : 'Reveal solution';
     }
 
-    if (solutionSection) {
-      solutionSection.hidden = !revealed;
-    }
+    if (wordList) wordList.dataset.revealActive = String(revealOpen);
   }
 
   function commitSelection(start: Cell, end: Cell): void {
+    if (found.length < puzzle.words.length) metrics.start();
     const previousFound = new Set(found);
     const result = selectWord(puzzle, found, start, end);
     found = result.found;
@@ -262,6 +267,7 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
       saveFoundWords(puzzle, found);
       const newlyFound = found.find((word) => !previousFound.has(word)) ?? 'Word';
       if (result.complete) {
+        metrics.finish('solve');
         announce(`Found ${newlyFound}. Puzzle complete! All ${puzzle.words.length} words found.`);
       } else {
         announce(`Found ${newlyFound}. ${found.length} of ${puzzle.words.length} words found.`);
@@ -448,22 +454,38 @@ export function initWordSearch(root: HTMLElement, puzzle: GeneratedPuzzle): void
   });
 
   if (revealBtn) {
-    revealBtn.addEventListener('click', () => {
-      revealed = !revealed;
-      announce(
-        revealed
-          ? 'Solution revealed. Progress is unchanged.'
-          : 'Solution hidden.',
-      );
+    revealBtn.addEventListener('click', (event) => {
+      revealOpen = !revealOpen;
+      if (revealedWord) announce('Solution hidden.');
+      revealedWord = '';
       render();
+      if (revealOpen && event.detail === 0) wordChoices.values().next().value?.focus();
+    });
+  }
+
+  for (const [word, choice] of wordChoices) {
+    choice.addEventListener('click', () => {
+      if (!revealOpen) return;
+      const cells = solutionByWord.get(word);
+      const start = cells?.[0];
+      const end = cells?.at(-1);
+      if (!start || !end) return;
+      metrics.action('reveal');
+      revealedWord = word;
+      announce(`${word}: row ${start.row + 1}, column ${start.column + 1} to row ${end.row + 1}, column ${end.column + 1}.`);
+      render();
+      gridEl.scrollIntoView({ block: 'nearest' });
     });
   }
 
   if (restartBtn) {
     restartBtn.addEventListener('click', () => {
+      metrics.action('restart');
+      metrics.reset();
       found = [];
       pendingStart = null;
-      revealed = false;
+      revealOpen = false;
+      revealedWord = '';
       clearStoredProgress(puzzle.id);
       announce(`Puzzle restarted. 0 of ${puzzle.words.length} words found.`);
       render();

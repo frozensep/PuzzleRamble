@@ -1,4 +1,6 @@
 ---
+import SiteInformationLinks from '../../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../../components/DailyEditionHeader.astro';
 import {
   WOODLAND_PACK_GROUPS,
   WOODLAND_PACK_ITEMS,
@@ -8,7 +10,7 @@ import {
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 const puzzleCount = WOODLAND_PACK_ITEMS.length;
 const totalPages = puzzleCount * 2;
-const pageTitle = `${WOODLAND_PACK_TITLE} — Printable ${puzzleCount}-Puzzle PDF — PuzzleRamble`;
+const pageTitle = `${WOODLAND_PACK_TITLE} — Printable ${puzzleCount}-Puzzle PDF — Word Puzzle Games`;
 const pageDescription =
   `Download the ${WOODLAND_PACK_TITLE} as a single ${totalPages}-page printable PDF in US Letter and A4 across standard, large, and extra-large print sizes. Puzzles appear on pages 1–${puzzleCount} and matching answer sheets on pages ${puzzleCount + 1}–${totalPages}.`;
 ---
@@ -23,12 +25,12 @@ const pageDescription =
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <main class="page">
       <header class="page-header">
-        <p class="site-name">PuzzleRamble</p>
         <h1>{WOODLAND_PACK_TITLE}</h1>
         <p class="intro">
-          {puzzleCount} 7×7 woodland word search puzzles bundled into one {totalPages}-page
+          {puzzleCount} 12×12 woodland word search puzzles bundled into one {totalPages}-page
           printable PDF. Print the full pack at once: puzzles appear on pages 1–{puzzleCount},
           followed by matching answer sheets on pages {puzzleCount + 1}–{totalPages}.
         </p>
@@ -88,19 +90,6 @@ const pageDescription =
     </main>
 
     <style>
-      :root {
-        --bg-paper: #f6f2e9;
-        --bg-card: #fbf9f3;
-        --bg-cell: #fffdf8;
-        --ink-primary: #1b3022;
-        --ink-muted: #4b5d50;
-        --border-stone: #d5ccb9;
-        --border-strong: #6e7d6c;
-        --accent-moss: #2f5a3d;
-        --accent-moss-soft: #e0ece2;
-        --focus-ring: #1d4e89;
-      }
-
       *,
       *::before,
       *::after {
@@ -290,5 +279,6 @@ const pageDescription =
         }
       }
     </style>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>

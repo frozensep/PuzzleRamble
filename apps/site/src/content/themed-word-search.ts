@@ -1,7 +1,11 @@
 import { EXPANSION_PRINT_COLLECTIONS } from '../../../../tools/studio/expansion-print.ts';
 import { EXPANSION_PRINTABLE_COLLECTIONS } from './printable-catalog.ts';
 
-const themedCollections = new Set(['christmas', 'new-year', 'valentines-day', 'insects', 'art', 'trains']);
+const themedCollections = new Set([
+  'christmas', 'new-year', 'valentines-day', 'insects', 'art', 'trains',
+  'camping', 'photography', 'board-games',
+  'road-vehicles', 'aircraft', 'watercraft',
+]);
 
 export const THEMED_WORD_SEARCHES = EXPANSION_PRINTABLE_COLLECTIONS.flatMap((collection) => {
   if (!themedCollections.has(collection.id)) return [];

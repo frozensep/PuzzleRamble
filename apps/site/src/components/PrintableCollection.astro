@@ -1,4 +1,8 @@
 ---
+import SiteInformationLinks from './SiteInformationLinks.astro';
+import PublishedWordSearchPdf from './PublishedWordSearchPdf.astro';
+import DailyEditionHeader from './DailyEditionHeader.astro';
+import BreadcrumbSchema from './BreadcrumbSchema.astro';
 import type { WoodlandCollectionPrintEntry } from '../../../../tools/studio/woodland-print.ts';
 
 export interface CollectionNavLink {
@@ -39,11 +43,13 @@ const {
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <BreadcrumbSchema section={{ name: 'Printable Puzzles', path: '/printables/' }} page={{ name: heading, url: canonicalUrl }} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <main class="page">
       <header class="page-header">
-        <p class="site-name">PuzzleRamble</p>
+
         <h1>{heading}</h1>
         <p class="intro">{intro}</p>
         {
@@ -77,27 +83,7 @@ const {
                 )}
               </header>
 
-              <div class="printables-groups">
-                {entry.groups.map((group) => (
-                  <div class="printables-group">
-                    <h3>{group.paperLabel}</h3>
-                    <ul class="printables-list">
-                      {group.variants.map((item) => (
-                        <li>
-                          <a
-                            class="printables-link"
-                            href={item.href}
-                            download={item.filename}
-                            aria-label={`${entry.title}, ${item.profileLabel}, ${group.paperLabel} PDF (puzzle on page 1, answer sheet on page 2)`}
-                          >
-                            {item.profileLabel} (PDF)
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              <PublishedWordSearchPdf entry={entry} />
             </article>
           ))
         }
@@ -105,19 +91,6 @@ const {
     </main>
 
     <style>
-      :root {
-        --bg-paper: #f6f2e9;
-        --bg-card: #fbf9f3;
-        --bg-cell: #fffdf8;
-        --ink-primary: #1b3022;
-        --ink-muted: #4b5d50;
-        --border-stone: #d5ccb9;
-        --border-strong: #6e7d6c;
-        --accent-moss: #2f5a3d;
-        --accent-moss-soft: #e0ece2;
-        --focus-ring: #1d4e89;
-      }
-
       *,
       *::before,
       *::after {
@@ -230,45 +203,14 @@ const {
         font-size: 0.95rem;
       }
 
-      .printables-groups {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1rem;
-      }
-
-      .printables-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        gap: 0.5rem;
-      }
-
-      .printables-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 0.5rem 0.75rem;
-        background: var(--bg-cell);
-        color: var(--ink-primary);
-        border: 1.5px solid var(--border-strong);
-        border-radius: 0.375rem;
-        font-size: 0.92rem;
-        font-weight: 600;
-        text-decoration: none;
-      }
-
       @media (hover: hover) and (pointer: fine) {
-        .nav-link:hover,
-        .printables-link:hover {
+        .nav-link:hover {
           background: var(--accent-moss-soft);
           border-color: var(--accent-moss);
         }
       }
 
-      .nav-link:focus-visible,
-      .printables-link:focus-visible {
+      .nav-link:focus-visible {
         outline: 3px solid var(--focus-ring);
         outline-offset: 2px;
       }
@@ -281,12 +223,8 @@ const {
         .card {
           padding: 1.25rem;
         }
-
-        .printables-groups {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1.25rem;
-        }
       }
     </style>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>

@@ -8,6 +8,8 @@ const MAIN_SITEMAP_ROUTES: readonly string[] = [
   '/printables/woodland-pack/',
   '/play/word-search/',
   '/play/crossword/',
+  '/play/stop-the-press/',
+  '/play/hangman/',
   '/word-searches/',
   '/daily/word-search/',
   '/generators/puzzle-pack/',

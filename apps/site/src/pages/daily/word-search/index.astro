@@ -1,11 +1,13 @@
 ---
+import SiteInformationLinks from '../../../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../../../components/DailyEditionHeader.astro';
 import { DAILY_WORD_SEARCH_SCHEDULE } from '../../../content/daily-word-search.ts';
 import { formatDailyDateLabel } from '../../../lib/daily-date.ts';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
-const pageTitle = 'Daily Word Search — PuzzleRamble';
+const pageTitle = 'Daily Word Search — Word Puzzle Games';
 const pageDescription =
-  'Play a scheduled daily 7×7 word search in your browser, or browse the dated word search archive.';
+  'Play a scheduled daily 12×12 word search in your browser, or browse the dated word search archive.';
 ---
 
 <!doctype html>
@@ -18,13 +20,13 @@ const pageDescription =
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <main class="page">
       <header class="page-header">
-        <p class="site-name">PuzzleRamble</p>
+
         <h1>Daily Word Search</h1>
         <p class="intro">
-          A scheduled 7×7 word search updated on New York time. Pick any date from the archive
-          below.
+          Find 10 words in a 12×12 grid. New puzzles unlock at midnight in New York.
         </p>
         <p class="header-links">
           <a class="header-link" href="/play/word-search/">Regular Woodland Word Search</a>
@@ -32,29 +34,29 @@ const pageDescription =
       </header>
 
       <section class="card daily-current" aria-labelledby="daily-current-heading">
-        <h2 id="daily-current-heading">Current Schedule</h2>
+        <h2 id="daily-current-heading">Play the Daily Puzzle</h2>
         <p class="daily-status" role="status" aria-live="polite" data-daily-status>
-          Select any scheduled puzzle below.
+          No daily puzzle is available yet.
         </p>
         <p class="daily-action-wrap" data-daily-action-wrap hidden>
           <a class="daily-action-link" data-daily-action></a>
         </p>
       </section>
 
-      <section class="card daily-archive" aria-labelledby="daily-archive-heading">
-        <h2 id="daily-archive-heading">Scheduled Archive</h2>
+      <section class="card daily-archive" aria-labelledby="daily-archive-heading" data-daily-archive hidden>
+        <h2 id="daily-archive-heading">Past Puzzles</h2>
         <ul class="daily-list">
           {
             DAILY_WORD_SEARCH_SCHEDULE.map((entry) => {
               const dateLabel = formatDailyDateLabel(entry.date);
               return (
-                <li class="daily-item">
+                <li class="daily-item" data-daily-archive-date={entry.date}>
                   <a
                     class="daily-link"
                     href={`/daily/word-search/${entry.date}/`}
-                    data-daily-date={entry.date}
-                    data-daily-title={entry.title}
-                    data-daily-label={dateLabel}
+
+
+
                   >
                     <span class="daily-link-title">{entry.title}</span>
                     <time class="daily-link-date" datetime={entry.date}>
@@ -69,101 +71,7 @@ const pageDescription =
       </section>
     </main>
 
-    <script>
-      import { newYorkDate, selectDailyDate } from '../../../lib/daily-date.ts';
-
-      const statusEl = document.querySelector<HTMLElement>('[data-daily-status]');
-      const actionWrap = document.querySelector<HTMLElement>('[data-daily-action-wrap]');
-      const actionLink = document.querySelector<HTMLAnchorElement>('[data-daily-action]');
-      const dateAnchors = Array.from(
-        document.querySelectorAll<HTMLAnchorElement>('a[data-daily-date]'),
-      );
-      const dates = dateAnchors
-        .map((anchor) => anchor.dataset.dailyDate ?? '')
-        .filter((date) => date.length > 0);
-      const anchorByDate = new Map<string, HTMLAnchorElement>();
-      for (const anchor of dateAnchors) {
-        const date = anchor.dataset.dailyDate;
-        if (date) {
-          anchorByDate.set(date, anchor);
-        }
-      }
-
-      let lastProcessedDate: string | null = null;
-
-      function updateDailySelection(): void {
-        const today = newYorkDate(new Date());
-        if (today === lastProcessedDate) {
-          return;
-        }
-        lastProcessedDate = today;
-
-        const selection = selectDailyDate(dates, today);
-
-        for (const anchor of dateAnchors) {
-          const isSelected = selection.date !== null && anchor.dataset.dailyDate === selection.date;
-          const isExactToday = selection.status === 'today' && isSelected;
-          anchor.dataset.dailySelected = isSelected ? 'true' : 'false';
-          if (isExactToday) {
-            anchor.setAttribute('aria-current', 'date');
-          } else {
-            anchor.removeAttribute('aria-current');
-          }
-        }
-
-        if (!statusEl || !actionWrap || !actionLink) {
-          return;
-        }
-
-        if (selection.status === 'empty' || selection.date === null) {
-          statusEl.textContent = 'No daily puzzles are scheduled.';
-          actionLink.removeAttribute('href');
-          actionLink.textContent = '';
-          actionWrap.hidden = true;
-          return;
-        }
-
-        const targetAnchor = anchorByDate.get(selection.date);
-        const title = targetAnchor?.dataset.dailyTitle ?? selection.date;
-        const label = targetAnchor?.dataset.dailyLabel ?? selection.date;
-        actionLink.href = targetAnchor?.getAttribute('href') ?? `/daily/word-search/${selection.date}/`;
-        actionWrap.hidden = false;
-
-        if (selection.status === 'today') {
-          statusEl.textContent = `Today's puzzle (${label}): ${title}.`;
-          actionLink.textContent = `Play today's puzzle: ${title}`;
-        } else if (selection.status === 'latest') {
-          statusEl.textContent = `No puzzle is scheduled for ${today}. Most recent scheduled puzzle (${label}): ${title}.`;
-          actionLink.textContent = `Play most recent puzzle: ${title} (${label})`;
-        } else {
-          statusEl.textContent = `The next scheduled puzzle starts ${label}: ${title}.`;
-          actionLink.textContent = `Open upcoming puzzle: ${title} (${label})`;
-        }
-      }
-
-      updateDailySelection();
-      window.setInterval(updateDailySelection, 30_000);
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
-          updateDailySelection();
-        }
-      });
-    </script>
-
     <style>
-      :root {
-        --bg-paper: #f6f2e9;
-        --bg-card: #fbf9f3;
-        --bg-cell: #fffdf8;
-        --ink-primary: #1b3022;
-        --ink-muted: #4b5d50;
-        --border-stone: #d5ccb9;
-        --border-strong: #6e7d6c;
-        --accent-moss: #2f5a3d;
-        --accent-moss-soft: #e0ece2;
-        --focus-ring: #1d4e89;
-      }
-
       *,
       *::before,
       *::after {
@@ -295,11 +203,6 @@ const pageDescription =
         text-decoration: none;
       }
 
-      .daily-link[data-daily-selected='true'] {
-        background: var(--accent-moss-soft);
-        border-color: var(--accent-moss);
-      }
-
       .daily-link-title {
         font-weight: 600;
       }
@@ -331,5 +234,6 @@ const pageDescription =
         }
       }
     </style>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>

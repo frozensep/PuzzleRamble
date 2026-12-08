@@ -1,0 +1,79 @@
+---
+import type { WoodlandCollectionPrintEntry } from '../../../../tools/studio/woodland-print.ts';
+
+interface Props {
+  readonly entry: WoodlandCollectionPrintEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<published-word-search-pdf data-puzzle={JSON.stringify(entry.puzzle)} data-title={entry.title}>
+  <div class="printables-groups" hidden>
+    {entry.groups.map((group) => (
+      <div role="group" aria-label={group.paperLabel}>
+        <p class="paper-label">{group.paperLabel}</p>
+        <ul>
+          {group.variants.map((item) => (
+            <li>
+              <button
+                type="button"
+                data-paper={item.paper}
+                data-profile={item.profile}
+                data-filename={item.filename}
+                aria-label={`Prepare ${entry.title}, ${item.profileLabel}, ${group.paperLabel} PDF`}
+              >
+                {item.profileLabel} (PDF)
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <noscript>Enable JavaScript to prepare this PDF in your browser.</noscript>
+  <p class="status" role="status"></p>
+  <div class="pdf-actions" hidden>
+    <a data-save download>Save PDF</a>
+    <a data-open target="_blank" rel="noopener">Open PDF</a>
+  </div>
+</published-word-search-pdf>
+
+<script>
+  import '../scripts/published-word-search-pdf.ts';
+</script>
+
+<style>
+  published-word-search-pdf { display: block; }
+  [hidden] { display: none !important; }
+  .printables-groups { display: grid; gap: 1rem; }
+  .paper-label { margin: 0 0 0.5rem; font-weight: 700; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  button, a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-cell);
+    color: var(--ink-primary);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 0.375rem;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  button { width: 100%; text-align: start; }
+  button:disabled { cursor: wait; }
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:enabled:hover, a:hover { background: var(--accent-moss-soft); }
+  }
+  .status:empty { margin: 0; }
+  .pdf-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  @media (min-width: 768px) {
+    .printables-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

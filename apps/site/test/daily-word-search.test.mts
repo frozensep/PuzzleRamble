@@ -15,7 +15,6 @@ import {
   buildDailyWordSearchSchedule,
   combineDailyWordSearchSchedules,
   DAILY_WORD_SEARCH_SCHEDULE,
-  DAILY_WORD_SEARCH_SCHEDULE_SPECS,
   parsePreparedDailyInventory,
 } from '../src/content/daily-word-search.ts';
 import { GARDEN_COLLECTION } from '../src/content/garden-collection.ts';
@@ -84,7 +83,7 @@ test('selectDailyDate picks exact date, latest fallback, upcoming, or empty', ()
   });
 });
 
-test('DAILY_WORD_SEARCH_SCHEDULE resolves 30 consecutive dates with first six unchanged and unique IDs', () => {
+test('DAILY_WORD_SEARCH_SCHEDULE resolves 30 consecutive dates with ten words and unique IDs', () => {
   assert.equal(DAILY_WORD_SEARCH_SCHEDULE.length, 30);
 
   const expectedDates = Array.from(
@@ -97,57 +96,17 @@ test('DAILY_WORD_SEARCH_SCHEDULE resolves 30 consecutive dates with first six un
   );
 
   assert.deepEqual(
-    DAILY_WORD_SEARCH_SCHEDULE.slice(0, 6).map((entry) => [
-      entry.date,
-      entry.title,
-      entry.puzzle.id,
-      entry.progressId,
-    ]),
-    [
-      [
-        '2026-12-01',
-        'Woodland Word Search',
-        'ws-v1-ed2db320c42b34ed',
-        'daily-2026-12-01-ws-v1-ed2db320c42b34ed',
-      ],
-      [
-        '2026-12-02',
-        'Garden Flowers',
-        'ws-v1-624019121ffda374',
-        'daily-2026-12-02-ws-v1-624019121ffda374',
-      ],
-      [
-        '2026-12-03',
-        'Woodland Trees',
-        'ws-v1-8effbebad96f5aba',
-        'daily-2026-12-03-ws-v1-8effbebad96f5aba',
-      ],
-      [
-        '2026-12-04',
-        'Garden Herbs',
-        'ws-v1-48718f98cd26f52e',
-        'daily-2026-12-04-ws-v1-48718f98cd26f52e',
-      ],
-      [
-        '2026-12-05',
-        'Woodland Birds',
-        'ws-v1-3c7f67a19ba49825',
-        'daily-2026-12-05-ws-v1-3c7f67a19ba49825',
-      ],
-      [
-        '2026-12-06',
-        'Garden Tools',
-        'ws-v1-68187ef5c77d2c33',
-        'daily-2026-12-06-ws-v1-68187ef5c77d2c33',
-      ],
-    ],
+    DAILY_WORD_SEARCH_SCHEDULE.slice(0, 6).map((entry) => entry.title),
+    ['Woodland Word Search', 'Garden Flowers', 'Woodland Trees', 'Garden Herbs', 'Woodland Birds', 'Garden Tools'],
   );
-  assert.equal(DAILY_WORD_SEARCH_SCHEDULE_SPECS.length, 6);
 
   const puzzleIds = new Set<string>();
   const progressIds = new Set<string>();
   const slugs = new Set<string>();
   for (const entry of DAILY_WORD_SEARCH_SCHEDULE) {
+    assert.equal(entry.puzzle.rows, 12);
+    assert.equal(entry.puzzle.columns, 12);
+    assert.equal(entry.puzzle.words.length, 10);
     assert.ok(entry.progressId.includes(entry.date));
     assert.notEqual(entry.progressId, entry.puzzle.id);
     assert.ok(!puzzleIds.has(entry.puzzle.id));
@@ -161,11 +120,11 @@ test('DAILY_WORD_SEARCH_SCHEDULE resolves 30 consecutive dates with first six un
 
 test('daily-prepared.json matches schema version 1 and representative regenerated fixtures', () => {
   assert.equal(preparedDailyInventory.schemaVersion, 1);
-  assert.equal(preparedDailyInventory.entries.length, 24);
-  assert.equal(DAILY_RECIPES.length, 24);
+  assert.equal(preparedDailyInventory.entries.length, 30);
+  assert.equal(DAILY_RECIPES.length, 30);
 
   const byDate = new Map(DAILY_WORD_SEARCH_SCHEDULE.map((entry) => [entry.date, entry]));
-  const representativeIndices = [0, 12, 23];
+  const representativeIndices = [0, 12, 29];
 
   for (const index of representativeIndices) {
     const recipe = DAILY_RECIPES[index];

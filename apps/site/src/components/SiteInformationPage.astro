@@ -1,4 +1,5 @@
 ---
+import DailyEditionHeader from './DailyEditionHeader.astro';
 import '../styles/refresh.css';
 import SiteInformationLinks from './SiteInformationLinks.astro';
 
@@ -16,13 +17,14 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | PuzzleRamble</title>
+    <title>{title} | Word Puzzle Games</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <div class="page information-page">
-      <header><a class="inline-link" href="/">PuzzleRamble home</a></header>
+
       <main>
         <h1>{title}</h1>
         <slot />

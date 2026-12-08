@@ -1,4 +1,6 @@
 ---
+import SiteInformationLinks from '../../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../../components/DailyEditionHeader.astro';
 import '../../styles/refresh.css';
 import {
   formatCollectionNameList,
@@ -11,9 +13,9 @@ const totalPuzzles = PRINTABLE_CATALOG_PUZZLES.length;
 const collectionCount = collections.length;
 const collectionNames = formatCollectionNameList(collections);
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
-const pageTitle = 'Printable Word Search Catalog — PuzzleRamble';
+const pageTitle = 'Printable Word Search Catalog — Word Puzzle Games';
 const pageDescription =
-  `Browse ${totalPuzzles} vetted 7×7 printable word searches across ${collectionCount} themed collections (${collectionNames}), large-print editions for US Letter and A4, and the prepared Woodland pack.`;
+  `Download ${totalPuzzles} printable word searches with answer sheets. Browse ${collectionCount} themed collections and choose US Letter or A4 PDFs.`;
 ---
 
 <!doctype html>
@@ -28,19 +30,7 @@ const pageDescription =
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-      <div class="site-header-inner">
-        <p class="site-brand">
-          <a class="site-name-link" href="/">PuzzleRamble</a>
-        </p>
-        <nav class="header-nav" aria-label="Primary">
-          <a class="nav-link" href="/">Home</a>
-          <a class="nav-link" href="/daily/word-search/">Today’s Challenge</a>
-          <a class="nav-link" href="/play/word-search/">Online Word Search</a>
-          <a class="nav-link" href="/generators/puzzle-pack/">Custom Pack Generator</a>
-        </nav>
-      </div>
-    </header>
+    <DailyEditionHeader />
 
     <div class="page">
       <main id="main-content">
@@ -48,10 +38,11 @@ const pageDescription =
           <p class="eyebrow">Free Printable Sheets</p>
           <h1 id="catalog-heading">Printable Word Search Catalog</h1>
           <p class="intro">
-            {totalPuzzles} reviewed 7×7 word searches across {collectionCount} themed collections
+            {totalPuzzles} reviewed word searches across {collectionCount} themed collections
             ready for home printing in US Letter and A4. Jump directly to any puzzle inside its
             collection, open large-print editions, or download the prepared Woodland pack.
           </p>
+          <a class="inline-link" href="/generators/puzzle-pack/">Create a custom puzzle pack</a>
         </section>
 
         <section class="spotlight-section" aria-labelledby="formats-heading">
@@ -170,7 +161,7 @@ const pageDescription =
           Single-puzzle PDFs include the puzzle on page 1 and the matching answer sheet on page 2.
         </p>
         <p>
-          <a class="inline-link" href="/">Return to the PuzzleRamble homepage</a>
+          <a class="inline-link" href="/">Return to the Word Puzzle Games homepage</a>
         </p>
       </footer>
     </div>
@@ -341,7 +332,7 @@ const pageDescription =
         min-width: 0;
         aspect-ratio: 1 / 1;
         background: var(--bg-card);
-        border: 1px solid #e3dac8;
+        border: 1px solid var(--border-stone);
         border-radius: 2px;
         font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
         font-size: 0.66rem;
@@ -428,5 +419,6 @@ const pageDescription =
         }
       }
     </style>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>

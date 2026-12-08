@@ -13,7 +13,7 @@ import type {
 
 const ALL_DIRECTIONS: readonly Direction[] = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 const ALLOWED_PACK_COUNTS = new Set<number>([2, 3]);
-const ALLOWED_GRID_SIZES = new Set<number>([7, 9, 11]);
+const ALLOWED_GRID_SIZES = new Set<number>([9, 11, 12]);
 const ALLOWED_PAPERS = new Set<WordSearchPdfPaper>(['letter', 'a4']);
 const ALLOWED_PROFILES = new Set<WordSearchPdfProfile>(['standard', 'large', 'extra-large']);
 const MIN_WORDS = 1;
@@ -541,7 +541,7 @@ export function initCustomWordSearchPack(root: HTMLElement): void {
     const gridSize = Number(sizeSelect!.value);
     if (!ALLOWED_GRID_SIZES.has(gridSize)) {
       sizeSelect!.setAttribute('aria-invalid', 'true');
-      setStatus('Choose a shared grid size of 7×7, 9×9, or 11×11.');
+      setStatus('Choose a shared grid size of 9×9, 11×11, or 12×12.');
       return;
     }
 

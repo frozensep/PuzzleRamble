@@ -1,11 +1,8 @@
 import type { GeneratedPuzzle } from '../../../../packages/puzzle-engine/src/word-search/generate.ts';
 import { isValidCalendarDate } from '../lib/daily-date.ts';
 import preparedDailyInventory from './daily-prepared.json' with { type: 'json' };
-import { GARDEN_COLLECTION, validatePublishedCatalog } from './garden-collection.ts';
-import {
-  WOODLAND_COLLECTION,
-  type WoodlandCollectionEntry,
-} from './woodland-collection.ts';
+import { validatePublishedCatalog } from './garden-collection.ts';
+import type { WoodlandCollectionEntry } from './woodland-collection.ts';
 
 export interface DailyScheduleSpec {
   readonly date: string;
@@ -33,15 +30,6 @@ export interface PreparedDailyInventory {
   readonly schemaVersion: 1;
   readonly entries: readonly PreparedDailyEntry[];
 }
-
-export const DAILY_WORD_SEARCH_SCHEDULE_SPECS: readonly DailyScheduleSpec[] = [
-  { date: '2026-12-01', puzzleId: 'ws-v1-ed2db320c42b34ed' },
-  { date: '2026-12-02', puzzleId: 'ws-v1-624019121ffda374' },
-  { date: '2026-12-03', puzzleId: 'ws-v1-8effbebad96f5aba' },
-  { date: '2026-12-04', puzzleId: 'ws-v1-48718f98cd26f52e' },
-  { date: '2026-12-05', puzzleId: 'ws-v1-3c7f67a19ba49825' },
-  { date: '2026-12-06', puzzleId: 'ws-v1-68187ef5c77d2c33' },
-];
 
 export function buildDailyWordSearchSchedule(
   specs: readonly DailyScheduleSpec[],
@@ -233,13 +221,7 @@ export function combineDailyWordSearchSchedules(
   return combined;
 }
 
-const PILOT_DAILY_SCHEDULE = buildDailyWordSearchSchedule(DAILY_WORD_SEARCH_SCHEDULE_SPECS, [
-  ...WOODLAND_COLLECTION,
-  ...GARDEN_COLLECTION,
-]);
-
 export const PREPARED_DAILY_ENTRIES: readonly DailyWordSearchEntry[] =
   parsePreparedDailyInventory(preparedDailyInventory);
 
-export const DAILY_WORD_SEARCH_SCHEDULE: readonly DailyWordSearchEntry[] =
-  combineDailyWordSearchSchedules(PILOT_DAILY_SCHEDULE, PREPARED_DAILY_ENTRIES);
+export const DAILY_WORD_SEARCH_SCHEDULE = PREPARED_DAILY_ENTRIES;

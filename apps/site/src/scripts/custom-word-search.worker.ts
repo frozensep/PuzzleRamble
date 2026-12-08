@@ -9,7 +9,7 @@ import type {
   WordSearchPdfPaper,
   WordSearchPdfProfile,
 } from '../../../../packages/puzzle-engine/src/word-search/pdf.ts';
-import type { Direction } from '../../../../packages/puzzle-engine/src/word-search/types.ts';
+import type { Direction, Puzzle } from '../../../../packages/puzzle-engine/src/word-search/types.ts';
 
 export interface GenerateWorkerRequest {
   readonly type: 'generate';
@@ -27,7 +27,7 @@ export interface PdfWorkerRequest {
   readonly type: 'pdf';
   readonly requestId: number;
   readonly payload: {
-    readonly puzzle: GeneratedPuzzle;
+    readonly puzzle: Puzzle;
     readonly title: string;
     readonly paper: WordSearchPdfPaper;
     readonly profile: WordSearchPdfProfile;

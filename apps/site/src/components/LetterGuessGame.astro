@@ -1,0 +1,181 @@
+---
+import DailyEditionHeader from './DailyEditionHeader.astro';
+import SiteInformationLinks from './SiteInformationLinks.astro';
+import { alphabet, headlines, maximumMisses } from '../content/stop-the-press';
+import { hangmanThemes } from '../content/hangman';
+
+interface Props { variant: 'press' | 'hangman' }
+const { variant } = Astro.props;
+const classic = variant === 'hangman';
+const firstTheme = hangmanThemes[0];
+const [firstClue, firstAnswer] = classic ? [firstTheme.name, firstTheme.words[0]] : headlines[0];
+const title = classic ? 'Classic Hangman' : 'Stop the Press';
+const description = classic
+  ? 'Guess the hidden word before six misses complete the drawing.'
+  : 'Fill in the missing word in each newspaper headline before you miss six letters.';
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Word Puzzle Games</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <DailyEditionHeader />
+    <main class="press-page">
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <section class="press-board" aria-label={classic ? 'Word puzzle' : 'Headline puzzle'} data-press-game={variant}>
+        <div class="headline">
+          {classic && (
+            <label class="theme-picker">
+              Theme
+              <select data-hangman-theme>
+                {hangmanThemes.map(({ name }, index) => <option value={index}>{name}</option>)}
+              </select>
+            </label>
+          )}
+          <h2 data-headline tabindex="-1">{classic ? 'Guess the word' : firstClue}</h2>
+          <div class="slots" role="group" aria-label={Array.from(firstAnswer, () => 'blank').join(', ')} data-slots>
+            <span class="word-slots" aria-hidden="true">
+              {Array.from(firstAnswer, () => <span>_</span>)}
+            </span>
+          </div>
+        </div>
+        <div class="press-meter">
+          {classic ? (
+            <div class="gallows" aria-hidden="true">
+              <span class="base"></span><span class="post"></span><span class="beam"></span><span class="rope"></span>
+              {['head', 'body', 'arm-left', 'arm-right', 'leg-left', 'leg-right'].map((part) => (
+                <span class={part} data-figure-part hidden></span>
+              ))}
+              <span class="sad-face" data-sad-face hidden></span>
+            </div>
+          ) : <img src="/images/stop-the-press.png" alt="Vintage newspaper printing press" width="1536" height="1024" />}
+          <p data-misses>0 of {maximumMisses} misses</p>
+          <div class="meter" aria-hidden="true">
+            {Array.from({ length: maximumMisses }, () => <span data-meter-segment />)}
+          </div>
+        </div>
+        <div class="controls">
+          <div class="keyboard" role="group" aria-label="Guess a letter">
+            {Array.from(alphabet, (letter) => <button type="button" data-letter={letter}>{letter}</button>)}
+          </div>
+          <p class="feedback" data-feedback role="status">Choose a letter to begin.</p>
+          <div class="actions">
+            <button type="button" data-restart>Restart</button>
+            <button type="button" data-next hidden>{classic ? 'Next word' : 'Next headline'}</button>
+          </div>
+        </div>
+      </section>
+      <noscript><p>Enable JavaScript to play {title}.</p></noscript>
+    </main>
+    <footer class="press-page"><SiteInformationLinks /></footer>
+  </body>
+</html>
+
+<script>
+  import '../scripts/letter-guess-game';
+</script>
+
+<style>
+  .press-page { width: min(100% - 2rem, 70rem); margin: 1.5rem auto; }
+  h1, h2 { color: var(--edition-navy); font-family: Georgia, serif; margin: 0; }
+  h1 { font-size: clamp(2rem, 6vw, 4rem); }
+  h2 { font-size: clamp(1.3rem, 3vw, 2rem); }
+  .press-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "headline" "meter" "controls";
+    gap: 1rem;
+    padding: clamp(0.65rem, 3vw, 2rem);
+    border: 1px solid var(--edition-line);
+    background: var(--bg-card);
+  }
+  .headline { grid-area: headline; align-self: end; }
+  .theme-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; font-weight: 700; }
+  .theme-picker select {
+    min-height: 44px;
+    max-width: 100%;
+    padding-inline: 0.5rem;
+    font: inherit;
+    border: 1px solid var(--edition-navy);
+    border-radius: 3px;
+    background: var(--bg-sheet);
+    color: var(--edition-navy);
+  }
+  .slots { display: flex; flex-wrap: wrap; gap: 0.4rem 0.65rem; margin-top: 0.85rem; }
+  .slots :global(.word-slots) { display: flex; gap: clamp(0.125rem, 0.7vw, 0.45rem); min-width: 0; max-width: 100%; }
+  .slots :global(.word-slots > span) {
+    display: grid;
+    place-items: center;
+    width: clamp(1.3rem, 5.6vw, 2.75rem);
+    min-width: 0;
+    aspect-ratio: 1;
+    border: 1px solid var(--edition-line);
+    background: var(--bg-sheet);
+    color: var(--edition-navy);
+    font: 700 clamp(0.9rem, 3.8vw, 1.35rem) monospace;
+  }
+  .press-meter { grid-area: meter; align-self: center; }
+  .press-meter img { display: block; width: min(100%, 12rem); height: auto; margin: 0 auto 0.5rem; }
+  .gallows { position: relative; width: 132px; height: 156px; margin: 0 auto 0.75rem; color: var(--edition-navy); }
+  .gallows span { position: absolute; background: currentColor; border-radius: 2px; }
+  .gallows .base { inset: 150px 12px auto; height: 4px; }
+  .gallows .post { inset: 6px auto 4px 24px; width: 4px; }
+  .gallows .beam { inset: 6px auto auto 24px; width: 68px; height: 4px; }
+  .gallows .rope { inset: 6px auto auto 88px; width: 4px; height: 21px; }
+  .gallows .head { inset: 26px auto auto 77px; width: 26px; height: 26px; border: 3px solid currentColor; border-radius: 50%; background: transparent; }
+  .gallows .sad-face { inset: 26px auto auto 77px; width: 26px; height: 26px; background: transparent; }
+  .sad-face::before, .sad-face::after { content: ''; position: absolute; }
+  .sad-face::before { top: 8px; left: 7px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; box-shadow: 9px 0 currentColor; }
+  .sad-face::after { top: 14px; left: 8px; width: 10px; height: 6px; border: 2px solid currentColor; border-bottom: 0; border-radius: 10px 10px 0 0; }
+  .gallows .body { inset: 51px auto auto 88px; width: 4px; height: 43px; }
+  .gallows .arm-left, .gallows .arm-right, .gallows .leg-left, .gallows .leg-right {
+    left: 88px; width: 4px; height: 29px; transform-origin: top center;
+  }
+  .gallows .arm-left, .gallows .arm-right { top: 58px; }
+  .gallows .leg-left, .gallows .leg-right { top: 91px; }
+  .gallows .arm-left { transform: rotate(50deg); }
+  .gallows .arm-right { transform: rotate(-50deg); }
+  .gallows .leg-left { transform: rotate(27deg); }
+  .gallows .leg-right { transform: rotate(-27deg); }
+  .press-meter p { color: var(--edition-navy); font-weight: 700; margin: 0 0 0.4rem; }
+  .meter { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; }
+  .meter span { height: 0.7rem; background: var(--bg-sheet); border: 1px solid var(--edition-line); }
+  .meter .filled { background: var(--edition-red); border-color: var(--edition-red); }
+  .controls { grid-area: controls; }
+  .keyboard { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; }
+  button {
+    min-height: 44px;
+    border: 1px solid var(--edition-navy);
+    border-radius: 3px;
+    background: var(--bg-sheet);
+    color: var(--edition-navy);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid var(--edition-red); outline-offset: 1px; }
+  .keyboard button { padding: 0; }
+  .keyboard [aria-disabled="true"] { cursor: default; }
+  .keyboard [data-result="hit"] { background: var(--edition-navy); color: white; }
+  .keyboard [data-result="miss"] { color: var(--edition-red); border-color: var(--edition-red); text-decoration: line-through; }
+  .feedback { min-height: 1.5em; margin: 0.75rem 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .actions button { padding-inline: 0.65rem; }
+  @media (min-width: 760px) {
+    .press-board {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      grid-template-areas: "headline meter" "controls meter";
+      column-gap: 2rem;
+    }
+    .keyboard { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    .press-meter img { width: 100%; margin-bottom: 0.75rem; }
+  }
+</style>

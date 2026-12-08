@@ -18,12 +18,11 @@ export interface CrosswordPuzzle {
   readonly entries: readonly CrosswordEntry[];
 }
 
-const GRID_SIZE = 9;
 const MIN_RUN_LENGTH = 3;
 const BLOCK_CHAR = '#';
 const LOWER_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PRINTABLE_ASCII_PATTERN = /^[\x20-\x7E]+$/;
-const GRID_ROW_PATTERN = /^[A-Z#]{9}$/;
+const GRID_ROW_PATTERN = /^[A-Z#]+$/;
 
 interface RawRun {
   readonly cells: readonly number[];
@@ -60,16 +59,17 @@ function parsePrintableAscii(value: unknown, label: string): string {
 }
 
 function parseGrid(value: unknown): readonly string[] {
-  if (!Array.isArray(value) || value.length !== GRID_SIZE) {
-    throw new Error(`Crossword grid must be an array of ${GRID_SIZE} rows.`);
+  if (!Array.isArray(value) || (value.length !== 9 && value.length !== 11)) {
+    throw new Error('Crossword grid must be 9×9 or 11×11.');
   }
+  const size = value.length;
 
   const rows: string[] = [];
-  for (let rowIndex = 0; rowIndex < GRID_SIZE; rowIndex += 1) {
+  for (let rowIndex = 0; rowIndex < size; rowIndex += 1) {
     const row = value[rowIndex];
-    if (typeof row !== 'string' || !GRID_ROW_PATTERN.test(row)) {
+    if (typeof row !== 'string' || row.length !== size || !GRID_ROW_PATTERN.test(row)) {
       throw new Error(
-        `Crossword grid row ${rowIndex} must be ${GRID_SIZE} characters of A-Z or '#'.`,
+        `Crossword grid row ${rowIndex} must be ${size} characters of A-Z or '#'.`,
       );
     }
     rows.push(row);
@@ -78,8 +78,8 @@ function parseGrid(value: unknown): readonly string[] {
   return rows;
 }
 
-function cellIndex(row: number, col: number): number {
-  return row * GRID_SIZE + col;
+function cellIndex(row: number, col: number, size: number): number {
+  return row * size + col;
 }
 
 function charAtCell(grid: readonly string[], row: number, col: number): string {
@@ -91,12 +91,13 @@ function charAtCell(grid: readonly string[], row: number, col: number): string {
 }
 
 function deriveEntries(grid: readonly string[]): readonly DerivedEntry[] {
+  const size = grid.length;
   const acrossByStart = new Map<number, RawRun>();
   const downByStart = new Map<number, RawRun>();
 
-  for (let row = 0; row < GRID_SIZE; row += 1) {
+  for (let row = 0; row < size; row += 1) {
     let col = 0;
-    while (col < GRID_SIZE) {
+    while (col < size) {
       if (charAtCell(grid, row, col) === BLOCK_CHAR) {
         col += 1;
         continue;
@@ -105,8 +106,8 @@ function deriveEntries(grid: readonly string[]): readonly DerivedEntry[] {
       const startCol = col;
       const cells: number[] = [];
       let answer = '';
-      while (col < GRID_SIZE && charAtCell(grid, row, col) !== BLOCK_CHAR) {
-        cells.push(cellIndex(row, col));
+      while (col < size && charAtCell(grid, row, col) !== BLOCK_CHAR) {
+        cells.push(cellIndex(row, col, size));
         answer += charAtCell(grid, row, col);
         col += 1;
       }
@@ -115,14 +116,14 @@ function deriveEntries(grid: readonly string[]): readonly DerivedEntry[] {
         throw new Error(`Invalid 2-letter across run at row ${row}, col ${startCol}.`);
       }
       if (cells.length >= MIN_RUN_LENGTH) {
-        acrossByStart.set(cellIndex(row, startCol), { cells, answer });
+        acrossByStart.set(cellIndex(row, startCol, size), { cells, answer });
       }
     }
   }
 
-  for (let col = 0; col < GRID_SIZE; col += 1) {
+  for (let col = 0; col < size; col += 1) {
     let row = 0;
-    while (row < GRID_SIZE) {
+    while (row < size) {
       if (charAtCell(grid, row, col) === BLOCK_CHAR) {
         row += 1;
         continue;
@@ -131,8 +132,8 @@ function deriveEntries(grid: readonly string[]): readonly DerivedEntry[] {
       const startRow = row;
       const cells: number[] = [];
       let answer = '';
-      while (row < GRID_SIZE && charAtCell(grid, row, col) !== BLOCK_CHAR) {
-        cells.push(cellIndex(row, col));
+      while (row < size && charAtCell(grid, row, col) !== BLOCK_CHAR) {
+        cells.push(cellIndex(row, col, size));
         answer += charAtCell(grid, row, col);
         row += 1;
       }
@@ -141,7 +142,7 @@ function deriveEntries(grid: readonly string[]): readonly DerivedEntry[] {
         throw new Error(`Invalid 2-letter down run at row ${startRow}, col ${col}.`);
       }
       if (cells.length >= MIN_RUN_LENGTH) {
-        downByStart.set(cellIndex(startRow, col), { cells, answer });
+        downByStart.set(cellIndex(startRow, col, size), { cells, answer });
       }
     }
   }
@@ -149,9 +150,9 @@ function deriveEntries(grid: readonly string[]): readonly DerivedEntry[] {
   const entries: DerivedEntry[] = [];
   let nextNumber = 0;
 
-  for (let row = 0; row < GRID_SIZE; row += 1) {
-    for (let col = 0; col < GRID_SIZE; col += 1) {
-      const startCell = cellIndex(row, col);
+  for (let row = 0; row < size; row += 1) {
+    for (let col = 0; col < size; col += 1) {
+      const startCell = cellIndex(row, col, size);
       const acrossRun = acrossByStart.get(startCell);
       const downRun = downByStart.get(startCell);
 
@@ -186,13 +187,14 @@ function validateGridTopology(
   grid: readonly string[],
   entries: readonly DerivedEntry[],
 ): void {
+  const size = grid.length;
   const letterCells: number[] = [];
   const letterCellSet = new Set<number>();
 
-  for (let row = 0; row < GRID_SIZE; row += 1) {
-    for (let col = 0; col < GRID_SIZE; col += 1) {
+  for (let row = 0; row < size; row += 1) {
+    for (let col = 0; col < size; col += 1) {
       if (charAtCell(grid, row, col) !== BLOCK_CHAR) {
-        const index = cellIndex(row, col);
+        const index = cellIndex(row, col, size);
         letterCells.push(index);
         letterCellSet.add(index);
       }
@@ -227,13 +229,13 @@ function validateGridTopology(
   }
 
   for (const index of letterCells) {
-    const row = Math.floor(index / GRID_SIZE);
-    const col = index % GRID_SIZE;
+    const row = Math.floor(index / size);
+    const col = index % size;
     const hasOrthogonalNeighbor =
-      (row > 0 && letterCellSet.has(cellIndex(row - 1, col))) ||
-      (row + 1 < GRID_SIZE && letterCellSet.has(cellIndex(row + 1, col))) ||
-      (col > 0 && letterCellSet.has(cellIndex(row, col - 1))) ||
-      (col + 1 < GRID_SIZE && letterCellSet.has(cellIndex(row, col + 1)));
+      (row > 0 && letterCellSet.has(cellIndex(row - 1, col, size))) ||
+      (row + 1 < size && letterCellSet.has(cellIndex(row + 1, col, size))) ||
+      (col > 0 && letterCellSet.has(cellIndex(row, col - 1, size))) ||
+      (col + 1 < size && letterCellSet.has(cellIndex(row, col + 1, size)));
 
     if (!hasOrthogonalNeighbor || (!acrossCells.has(index) && !downCells.has(index))) {
       throw new Error(`Isolated letter cell at row ${row}, col ${col}.`);
@@ -266,13 +268,13 @@ function validateGridTopology(
       continue;
     }
 
-    const row = Math.floor(current / GRID_SIZE);
-    const col = current % GRID_SIZE;
+    const row = Math.floor(current / size);
+    const col = current % size;
     const neighbors: number[] = [];
-    if (row > 0) neighbors.push(cellIndex(row - 1, col));
-    if (row + 1 < GRID_SIZE) neighbors.push(cellIndex(row + 1, col));
-    if (col > 0) neighbors.push(cellIndex(row, col - 1));
-    if (col + 1 < GRID_SIZE) neighbors.push(cellIndex(row, col + 1));
+    if (row > 0) neighbors.push(cellIndex(row - 1, col, size));
+    if (row + 1 < size) neighbors.push(cellIndex(row + 1, col, size));
+    if (col > 0) neighbors.push(cellIndex(row, col - 1, size));
+    if (col + 1 < size) neighbors.push(cellIndex(row, col + 1, size));
 
     for (const neighbor of neighbors) {
       if (letterCellSet.has(neighbor) && !visited.has(neighbor)) {

@@ -86,7 +86,6 @@ interface ClueTypographyCandidate {
   readonly clueItemGap: number;
 }
 
-const GRID_SIZE = 9;
 const PAGE_MARGIN = 36;
 const TITLE_FONT_SIZE = 18;
 const TITLE_LINE_HEIGHT = 22;
@@ -276,6 +275,7 @@ function computeLayout(
   page1Footer: string,
   page2Footer: string,
 ): CrosswordPdfLayout {
+  const size = puzzle.grid.length;
   const [pageWidth, pageHeight] = PAPER_DIMENSIONS[paper];
   const margin = PAGE_MARGIN;
   const contentWidth = pageWidth - margin * 2;
@@ -362,8 +362,8 @@ function computeLayout(
 
     const clueBlockHeight = Math.max(acrossColumn.height, downColumn.height);
     const maxGridHeight = availableBodyHeight - CLUE_TOP_GAP - clueBlockHeight;
-    const maxCellFromHeight = maxGridHeight / GRID_SIZE;
-    const maxCellFromWidth = contentWidth / GRID_SIZE;
+    const maxCellFromHeight = maxGridHeight / size;
+    const maxCellFromWidth = contentWidth / size;
     const cellSize = Math.min(MAX_CELL_SIZE, maxCellFromHeight, maxCellFromWidth);
 
     if (cellSize >= MIN_CELL_SIZE) {
@@ -385,8 +385,8 @@ function computeLayout(
     );
   }
 
-  const gridWidth = GRID_SIZE * chosenCellSize;
-  const gridHeight = GRID_SIZE * chosenCellSize;
+  const gridWidth = size * chosenCellSize;
+  const gridHeight = size * chosenCellSize;
   const gridLeft = margin + (contentWidth - gridWidth) / 2;
   const gridTop = headerRuleY - GRID_TOP_GAP;
   const cluesTopY = gridTop - gridHeight - CLUE_TOP_GAP;
@@ -511,18 +511,19 @@ function drawCrosswordGrid(
   boldFont: PDFFont,
   showAnswers: boolean,
 ): void {
+  const size = puzzle.grid.length;
   const numberCapHeight = regularFont.heightAtSize(layout.numberFontSize, { descender: false });
   const letterCapHeight = boldFont.heightAtSize(layout.letterFontSize, { descender: false });
   const numPadX = Math.max(2, layout.cellSize * 0.08);
   const numPadTop = Math.max(2, layout.cellSize * 0.08);
 
-  for (let row = 0; row < GRID_SIZE; row += 1) {
+  for (let row = 0; row < size; row += 1) {
     const gridRow = puzzle.grid[row];
     if (gridRow === undefined) {
       continue;
     }
 
-    for (let col = 0; col < GRID_SIZE; col += 1) {
+    for (let col = 0; col < size; col += 1) {
       const char = gridRow.charAt(col);
       const cellX = layout.gridLeft + col * layout.cellSize;
       const cellY = layout.gridTop - (row + 1) * layout.cellSize;
@@ -549,7 +550,7 @@ function drawCrosswordGrid(
         borderWidth: 0.75,
       });
 
-      const cellIndex = row * GRID_SIZE + col;
+      const cellIndex = row * size + col;
       const startNumber = puzzle.startNumbers.get(cellIndex);
       if (startNumber !== undefined) {
         page.drawText(String(startNumber), {

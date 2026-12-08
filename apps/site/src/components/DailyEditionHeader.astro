@@ -1,0 +1,61 @@
+---
+import '../styles/refresh.css';
+
+const { home = false } = Astro.props as { home?: boolean };
+---
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-brand">
+      <a href="/" class="brand" aria-label="Word Puzzle Games home">Word Puzzle Games</a>
+      <p class="edition-label"><time data-edition-date hidden></time><span>Daily Edition</span></p>
+    </div>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href={home ? '#daily-challenge' : '/daily/word-search/'}>Today’s Challenge</a>
+      <a href={home ? '#word-search' : '/word-searches/'}>Word Search</a>
+      <a href={home ? '#crossword' : '/play/crossword/'}>Crosswords</a>
+      <a href="/play/stop-the-press/">Stop the Press</a>
+      <a href="/printables/">Printable Puzzles</a>
+    </nav>
+    <a class="mobile-print" href="/printables/">Print</a>
+  </div>
+</header>
+
+<script>
+  import { formatDailyDateLabel, newYorkDate } from '../lib/daily-date.ts';
+  import { recordGameMetric } from '../scripts/game-metrics.ts';
+
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+    if (!link || link.origin !== location.origin || !link.pathname.startsWith('/downloads/')) return;
+    const pdf = link.pathname.slice('/downloads/'.length).replaceAll('/', '-').match(/^([a-z0-9-]{1,120})\.pdf$/)?.[1];
+    if (pdf) recordGameMetric({ event: 'download', game: 'printables', puzzle: pdf });
+  });
+
+  const date = document.querySelector<HTMLTimeElement>('[data-edition-date]');
+  if (date) {
+    date.dateTime = newYorkDate(new Date());
+    date.textContent = formatDailyDateLabel(date.dateTime);
+    date.hidden = false;
+  }
+</script>
+
+<style>
+  .masthead { background: var(--bg-sheet); border-bottom: 2px solid var(--edition-ink); }
+  .masthead-inner, .masthead-brand, .desktop-nav { display: flex; align-items: center; gap: 1rem; }
+  .masthead-inner { width: min(100% - 2rem, 76rem); margin-inline: auto; justify-content: space-between; padding-block: 0.65rem; }
+  .masthead-brand { flex-wrap: wrap; gap: 0 1rem; }
+  .brand { font: 700 clamp(1.3rem, 4vw, 1.75rem) Georgia, 'Times New Roman', serif; color: var(--edition-navy); text-decoration: none; }
+  .edition-label { color: var(--edition-muted); font-size: 0.75rem; font-weight: 750; letter-spacing: 0.045em; text-transform: uppercase; margin: 0; }
+  .edition-label time:not([hidden])::after { content: ' · '; margin-inline-end: 0.3rem; }
+  .desktop-nav { display: none; }
+  .desktop-nav a { color: var(--edition-navy); font-weight: 700; text-underline-offset: 0.2em; }
+  .desktop-nav a:first-child { color: var(--edition-red); }
+  .mobile-print { min-height: 44px; padding: 0.55rem 0.9rem; display: inline-flex; align-items: center; border: 1px solid var(--edition-navy); border-radius: 3px; color: var(--edition-navy); font-size: 0.92rem; font-weight: 750; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--edition-red); outline-offset: 3px; }
+
+  @media (min-width: 980px) {
+    .desktop-nav { display: flex; }
+    .mobile-print { display: none; }
+  }
+</style>

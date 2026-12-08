@@ -1,18 +1,35 @@
 ---
 import SiteInformationPage from '../../components/SiteInformationPage.astro';
 import { CROSSWORD_CATALOG, CROSSWORD_DIFFICULTIES } from '../../content/crossword-catalog.ts';
+
+const longCrosswords = CROSSWORD_CATALOG.filter(({ puzzle }) => puzzle.grid.length === 11);
+const quickCrosswords = CROSSWORD_CATALOG.filter(({ puzzle }) => puzzle.grid.length === 9);
 ---
 
-<SiteInformationPage title="Browse Crosswords" description="Choose an easy, medium, or hard 9×9 crossword to play online.">
-  <p>Choose a 9×9 crossword to play online. Each puzzle has a printable edition and answer sheet.</p>
-  {CROSSWORD_DIFFICULTIES.map((difficulty) => (
-    <section aria-labelledby={difficulty.toLowerCase()}>
-      <h2 id={difficulty.toLowerCase()}>{difficulty}</h2>
-      <ul>
-        {CROSSWORD_CATALOG.filter((entry) => entry.difficulty === difficulty).map(({ puzzle }) => (
-          <li><a class="inline-link" href={`/play/crossword/${puzzle.id}/`}>{puzzle.title}</a></li>
-        ))}
-      </ul>
-    </section>
-  ))}
+<SiteInformationPage title="Browse Crosswords" description="Choose a quick 9×9 crossword or a longer 11×11 puzzle to play online.">
+  <p>Each crossword has a printable edition and answer sheet.</p>
+  <section aria-labelledby="long-crosswords">
+    <h2 id="long-crosswords">Long Crosswords · 11×11</h2>
+    <ul>
+      {longCrosswords.map(({ difficulty, puzzle }) => (
+        <li>
+          <a class="inline-link" href={`/play/crossword/${puzzle.id}/`}>{puzzle.title}</a>
+          <span> · {difficulty} · {puzzle.entries.length} clues</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section aria-labelledby="quick-crosswords">
+    <h2 id="quick-crosswords">Quick Crosswords · 9×9</h2>
+    {CROSSWORD_DIFFICULTIES.map((difficulty) => (
+      <div>
+        <h3>{difficulty}</h3>
+        <ul>
+          {quickCrosswords.filter((entry) => entry.difficulty === difficulty).map(({ puzzle }) => (
+            <li><a class="inline-link" href={`/play/crossword/${puzzle.id}/`}>{puzzle.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
 </SiteInformationPage>

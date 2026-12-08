@@ -1,0 +1,25 @@
+---
+import DailyEditionHome from '../../components/DailyEditionHome.astro';
+import { HOME_WORD_SEARCH_SLUGS } from '../../content/home-word-searches.ts';
+import { THEMED_WORD_SEARCHES } from '../../content/themed-word-search.ts';
+import { WOODLAND_FEATURED_PUZZLE } from '../../content/woodland.ts';
+
+export function getStaticPaths() {
+  return HOME_WORD_SEARCH_SLUGS.map((slug) => {
+    if (slug === 'woodland') {
+      return {
+        params: { puzzle: slug },
+        props: { puzzle: WOODLAND_FEATURED_PUZZLE, title: 'Woodland Word Search', printHref: '/printables/woodland-word-search/' },
+      };
+    }
+    const match = THEMED_WORD_SEARCHES.find((puzzle) => puzzle.slug === slug);
+    if (!match) throw new Error(`Missing homepage Word Search: ${slug}`);
+    return {
+      params: { puzzle: slug },
+      props: { puzzle: match.entry.puzzle, title: match.entry.title, printHref: match.printHref },
+    };
+  });
+}
+---
+
+<DailyEditionHome {...Astro.props} />

@@ -1,8 +1,10 @@
 ---
+import SiteInformationLinks from '../../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../../components/DailyEditionHeader.astro';
 import '../../styles/refresh.css';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
-const pageTitle = 'Custom Word Search Pack Generator — PuzzleRamble';
+const pageTitle = 'Custom Word Search Pack Generator — Word Puzzle Games';
 const pageDescription =
   'Create a private 2- or 3-puzzle custom word search pack directly in your browser. Enter an independent word list for each puzzle, preview every grid, and prepare a US Letter or A4 printable PDF with optional answer sheets.';
 ---
@@ -19,19 +21,7 @@ const pageDescription =
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-      <div class="site-header-inner site-header-wide">
-        <p class="site-brand">
-          <a class="site-name-link" href="/">PuzzleRamble</a>
-        </p>
-        <nav class="header-nav" aria-label="Primary">
-          <a class="nav-link" href="/">Home</a>
-          <a class="nav-link" href="/daily/word-search/">Today’s Challenge</a>
-          <a class="nav-link" href="/play/word-search/">Online Word Search</a>
-          <a class="nav-link" href="/printables/">Printable Catalog</a>
-        </nav>
-      </div>
-    </header>
+    <DailyEditionHeader />
 
     <div class="page page-wide">
       <main id="main-content">
@@ -58,7 +48,7 @@ const pageDescription =
             </li>
             <li>
               <strong>Two or three independent lists:</strong> Enter 1 to 8 English words (A–Z, at
-              least 2 letters each) per puzzle on a shared 7×7, 9×9, or 11×11 grid.
+              least 2 letters each) per puzzle on a shared 9×9, 11×11, or 12×12 grid.
             </li>
             <li>
               <strong>Distinct repeatable grids:</strong> Each puzzle uses its own deterministic
@@ -122,7 +112,7 @@ const pageDescription =
                     <div class="pack-field">
                       <label for="pack-size">Shared grid size</label>
                       <select id="pack-size" data-pack-size>
-                        <option value="7" selected>7×7</option>
+                        <option value="12" selected>12×12</option>
                         <option value="9">9×9</option>
                         <option value="11">11×11</option>
                       </select>
@@ -854,5 +844,6 @@ const pageDescription =
         }
       }
     </style>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>

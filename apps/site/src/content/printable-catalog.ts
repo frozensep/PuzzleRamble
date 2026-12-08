@@ -76,7 +76,7 @@ export const FIXED_PRINTABLE_COLLECTIONS: readonly PrintableCatalogCollection[] 
     name: 'Woodland',
     title: 'Woodland Collection',
     description:
-      'Calm 7×7 forest word searches in US Letter and A4 across standard, large, and extra-large print sizes.',
+      'Calm 12×12 forest word searches in US Letter and A4 across standard, large, and extra-large print sizes.',
     href: '/printables/woodland/',
     downloadBasePath: '/downloads/woodland',
     source: 'fixed',
@@ -87,7 +87,7 @@ export const FIXED_PRINTABLE_COLLECTIONS: readonly PrintableCatalogCollection[] 
     name: 'Garden',
     title: 'Garden Collection',
     description:
-      'Sunlit 7×7 garden word searches in US Letter and A4 across standard, large, and extra-large print sizes.',
+      'Sunlit 12×12 garden word searches in US Letter and A4 across standard, large, and extra-large print sizes.',
     href: '/printables/garden/',
     downloadBasePath: '/downloads/garden',
     source: 'fixed',

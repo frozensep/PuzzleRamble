@@ -67,3 +67,15 @@ test('rejects malformed, disconnected, and two-letter grids', () => {
     { ...input, grid: ['CA#######', 'O########', 'D########', ...Array<string>(6).fill('#########')] },
   ]) assert.throws(() => parseCrossword(source));
 });
+
+test('uses eleven columns to number and locate entries on a larger crossword', () => {
+  const grid = [...input.grid.map((row) => `${row}##`), '###########', '###########'];
+  const parsed = parseCrossword({ ...input, grid });
+  assert.equal(parsed.grid.length, 11);
+  const original = parseCrossword(input);
+  assert.deepEqual(parsed.entries, original.entries.map((entry) => ({
+    ...entry,
+    cells: entry.cells.map((index) => Math.floor(index / 9) * 11 + index % 9),
+  })));
+  assert.throws(() => parseCrossword({ ...input, grid: grid.slice(0, 10) }));
+});

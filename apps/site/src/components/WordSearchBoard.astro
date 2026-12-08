@@ -1,6 +1,5 @@
 ---
 import type { GeneratedPuzzle } from '../../../../packages/puzzle-engine/src/word-search/generate.ts';
-import { revealSolution } from '../../../../packages/puzzle-engine/src/word-search/gameplay.ts';
 
 interface Props {
   puzzle: GeneratedPuzzle;
@@ -8,9 +7,9 @@ interface Props {
 }
 
 const { puzzle, progressId } = Astro.props;
-const solutionPaths = revealSolution(puzzle);
 const boardPuzzle: GeneratedPuzzle = progressId ? { ...puzzle, id: progressId } : puzzle;
 const serializedPuzzle = JSON.stringify(boardPuzzle);
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 ---
 
 <section
@@ -22,20 +21,6 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
   <div class="board-panel">
     <div class="board-meta">
       <p class="progress" data-ws-progress>0 of {puzzle.words.length} words found</p>
-      <div class="controls">
-        <button
-          type="button"
-          class="control-btn"
-          data-ws-reveal
-          aria-expanded="false"
-          aria-controls="ws-solution"
-        >
-          Reveal solution
-        </button>
-        <button type="button" class="control-btn" data-ws-restart>
-          Restart
-        </button>
-      </div>
     </div>
 
     <div
@@ -61,50 +46,43 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
               aria-pressed="false"
               aria-label={`${letter}, row ${rowIndex + 1}, column ${colIndex + 1}`}
             >
-              {letter}
+              <span class="letter-window" aria-hidden="true">
+                <span class="letter-reel" style={`--roll-row: ${rowIndex};`}>
+                  <span>{letter}</span>
+                  {[1, 2, 3, 4, 5].map((offset) => (
+                    <span>{alphabet[(alphabet.indexOf(letter) + 26 - offset) % 26]}</span>
+                  ))}
+                  <span></span>
+                </span>
+              </span>
             </button>
           )),
         )
       }
     </div>
 
+    <div class="controls board-actions">
+      <button type="button" class="control-btn" data-ws-reveal aria-expanded="false" aria-controls="ws-word-list">
+        Reveal solution
+      </button>
+      <button type="button" class="control-btn" data-ws-restart>Restart</button>
+    </div>
+
     <p class="ws-status" role="status" aria-live="polite" data-ws-status>
       Select the first and last letter of a word, or drag across the grid.
     </p>
 
-    <section
-      id="ws-solution"
-      class="solution-panel"
-      aria-labelledby="ws-solution-heading"
-      data-ws-solution
-      hidden
-    >
-      <h2 id="ws-solution-heading">Solution Paths</h2>
-      <ul class="solution-list" data-ws-solution-list>
-        {
-          solutionPaths.map(({ word, cells }) => {
-            const start = cells[0];
-            const end = cells[cells.length - 1];
-            return (
-              <li>
-                <strong>{word}</strong>: row {start.row + 1}, column {start.column + 1} to row{' '}
-                {end.row + 1}, column {end.column + 1}
-              </li>
-            );
-          })
-        }
-      </ul>
-    </section>
   </div>
 
   <aside class="side-panel" aria-label="Word list and instructions">
     <section class="card">
       <h2>Words to Find</h2>
-      <ul class="word-list">
+      <ul id="ws-word-list" class="word-list" data-ws-word-list>
         {
           puzzle.words.map((word) => (
             <li class="word-item" data-ws-word={word} data-found="false">
-              <span class="word-text">{word}</span>
+              <span class="word-text" data-ws-word-label>{word}</span>
+              <button type="button" class="word-choice" data-ws-word-choice aria-label={word} aria-pressed="false" hidden></button>
               <span class="word-state" data-ws-word-state aria-live="off" />
             </li>
           ))
@@ -142,6 +120,30 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
     try {
       const puzzle = JSON.parse(raw) as GeneratedPuzzle;
       initWordSearch(root, puzzle);
+      const grid = root.querySelector('[data-ws-grid]');
+      if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+
+      let observer: IntersectionObserver | undefined;
+      const finishRoll = () => {
+        root.dataset.wsRollFinished = 'true';
+        observer?.disconnect();
+        root.removeEventListener('pointerdown', finishRoll);
+        root.removeEventListener('focusin', finishRoll);
+      };
+      root.addEventListener('pointerdown', finishRoll, { passive: true });
+      root.addEventListener('focusin', finishRoll);
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(([entry]) => {
+          if (entry && entry.intersectionRatio >= 0.15 && !root.dataset.wsRollFinished) {
+            root.dataset.wsRollStarted = 'true';
+            observer?.disconnect();
+          }
+        }, { threshold: 0.15 });
+        observer.observe(grid);
+      } else {
+        root.dataset.wsRollStarted = 'true';
+      }
     } catch {
       // Ignore malformed puzzle data.
     }
@@ -192,6 +194,9 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
     gap: 0.5rem;
   }
 
+  .board-actions { margin-top: 0.75rem; }
+  .board-actions [data-ws-reveal] { min-inline-size: 9rem; }
+
   .control-btn {
     appearance: none;
     background: var(--bg-cell);
@@ -231,10 +236,11 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
   .ws-grid {
     display: grid;
     grid-template-columns: repeat(var(--ws-cols, 7), minmax(0, 1fr));
-    gap: 0.25rem;
     width: 100%;
     max-width: 28rem;
     margin: 0 auto;
+    border-block-start: 1px solid var(--border-stone);
+    border-inline-start: 1px solid var(--border-stone);
     touch-action: none;
     user-select: none;
   }
@@ -250,8 +256,10 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
     margin: 0;
     background: var(--bg-cell);
     color: var(--ink-primary);
-    border: 1.5px solid var(--border-stone);
-    border-radius: 0.3rem;
+    border: 0;
+    border-block-end: 1px solid var(--border-stone);
+    border-inline-end: 1px solid var(--border-stone);
+    border-radius: 0;
     font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
     font-size: clamp(1rem, 4.5vw, 1.35rem);
     font-weight: 700;
@@ -260,37 +268,63 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
 
   .ws-cell[data-found='true'] {
     background: var(--accent-moss-soft);
-    border-color: var(--accent-moss);
-    border-width: 2px;
-    box-shadow: inset 0 0 0 1px var(--accent-moss);
+  }
+
+  .letter-window {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .letter-reel {
+    display: grid;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    height: 700%;
+  }
+
+  .letter-reel > span {
+    display: grid;
+    place-items: center;
+    line-height: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .workspace:not([data-ws-roll-started]):not([data-ws-roll-finished]) .letter-reel {
+      visibility: hidden;
+    }
+
+    .workspace[data-ws-roll-started]:not([data-ws-roll-finished]) .letter-reel {
+      animation: letter-roll 720ms ease-out calc(var(--roll-row) * 22ms) backwards;
+    }
+  }
+
+  @keyframes letter-roll {
+    from { transform: translateY(-85.714286%); }
+    78% { transform: translateY(2.285714%); }
+    91% { transform: translateY(-0.714286%); }
+    to { transform: translateY(0); }
   }
 
   .ws-cell[data-revealed='true'] {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
-    border-style: dotted;
-    border-color: var(--accent-ochre);
     background: var(--accent-ochre-soft);
   }
 
   .ws-cell[data-found='true'][data-revealed='true'] {
     background: var(--accent-moss-soft);
-    border-style: solid;
-    border-color: var(--accent-moss);
   }
 
   .ws-cell[data-preview='true'] {
     background: var(--accent-ochre-soft);
-    border-color: var(--accent-ochre);
-    border-style: dashed;
   }
 
   .ws-cell[data-selected='true'] {
     background: var(--accent-ochre-soft);
-    border-color: var(--accent-ochre);
-    border-style: dashed;
-    border-width: 2.5px;
+    box-shadow: inset 0 0 0 2px var(--accent-ochre);
   }
 
   .ws-status {
@@ -300,20 +334,6 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
     color: var(--ink-muted);
   }
 
-  .solution-panel {
-    margin-top: 1rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border-stone);
-  }
-
-  .solution-list {
-    margin: 0;
-    padding-left: 1.15rem;
-    display: grid;
-    gap: 0.35rem;
-    font-size: 0.92rem;
-    color: var(--ink-primary);
-  }
 
   .side-panel {
     display: grid;
@@ -336,6 +356,7 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
   }
 
   .word-item {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -355,6 +376,27 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
   .word-item[data-found='true'] .word-text {
     text-decoration: line-through;
   }
+
+  .word-choice {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .word-list[data-reveal-active='true'] .word-text { color: var(--accent-ochre); }
+
+  .word-item:has(.word-choice[aria-pressed='true']) {
+    background: var(--accent-ochre-soft);
+    border-color: var(--accent-ochre);
+  }
+
+  .word-choice:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
   .word-state {
     font-size: 0.82rem;
@@ -381,8 +423,5 @@ const serializedPuzzle = JSON.stringify(boardPuzzle);
       padding: 1.25rem;
     }
 
-    .ws-grid {
-      gap: 0.35rem;
-    }
   }
 </style>

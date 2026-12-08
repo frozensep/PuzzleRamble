@@ -9,11 +9,11 @@
         "title": "Ocean Reef Life",
         "description": "A coral-reef word search featuring CORAL, KELP, CLAM, SPONGE, and URCHIN.",
         "puzzle": {
-          "id": "ws-v1-a313a87b4011d50f",
+          "id": "ws-v1-e7b8f4bd30807028",
           "seed": 201,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -25,13 +25,18 @@
             "NW"
           ],
           "grid": [
-            "CURCHIN",
-            "OEGPLEK",
-            "RGOPQMG",
-            "ANSBTAQ",
-            "LOFJWLR",
-            "IPGZFCV",
-            "RSHXVRT"
+            "GOPQGSBTQFJW",
+            "RIGZFVRHXVRT",
+            "LRDYYSJJPIKP",
+            "HANZKOVXLKMQ",
+            "ZZRSPONGERAD",
+            "YVAOMWQBKIUR",
+            "EHAWCXBSQNWC",
+            "UDESROCQGPTQ",
+            "UXIJPINIHCRU",
+            "IJUOYXVQYPEI",
+            "MHKYNLQIWHEM",
+            "KPYCLAMONEPN"
           ],
           "words": [
             "CORAL",
@@ -43,33 +48,33 @@
           "placements": [
             {
               "word": "CORAL",
-              "row": 0,
-              "column": 0,
-              "direction": "S"
+              "row": 6,
+              "column": 4,
+              "direction": "NW"
             },
             {
               "word": "KELP",
-              "row": 1,
-              "column": 6,
-              "direction": "W"
+              "row": 5,
+              "column": 8,
+              "direction": "N"
             },
             {
               "word": "CLAM",
-              "row": 5,
-              "column": 5,
-              "direction": "N"
+              "row": 11,
+              "column": 3,
+              "direction": "E"
             },
             {
               "word": "SPONGE",
-              "row": 6,
-              "column": 1,
-              "direction": "N"
+              "row": 4,
+              "column": 3,
+              "direction": "E"
             },
             {
               "word": "URCHIN",
-              "row": 0,
-              "column": 1,
-              "direction": "E"
+              "row": 8,
+              "column": 11,
+              "direction": "W"
             }
           ]
         }
@@ -79,11 +84,11 @@
         "title": "Ocean Animals",
         "description": "An open-water marine life word search hiding DOLPHIN, WHALE, SHARK, SEAL, and TURTLE.",
         "puzzle": {
-          "id": "ws-v1-ced2f3da372a8237",
+          "id": "ws-v1-c538a2c4d932cfcc",
           "seed": 202,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -95,13 +100,18 @@
             "NW"
           ],
           "grid": [
-            "HFWDLOS",
-            "QQKHFZE",
-            "ACLNAQA",
-            "KOXOLLL",
-            "TURTLEE",
-            "XVSHARK",
-            "NIHPLOD"
+            "HFDLOQQKFZAC",
+            "LNQKDOXOLXVL",
+            "RXWENOCQEVKR",
+            "VIVMWWLLMKZC",
+            "BLSTHXTPRUGD",
+            "WNXAFRDAHPNL",
+            "TTLOUXHFFIZG",
+            "QEWTISBJHSNN",
+            "MTDHRZEIPFIB",
+            "GJMSXXHARACA",
+            "LJUHVKPDLYFG",
+            "GJKENMSUEAMD"
           ],
           "words": [
             "DOLPHIN",
@@ -113,33 +123,33 @@
           "placements": [
             {
               "word": "DOLPHIN",
-              "row": 6,
-              "column": 6,
-              "direction": "W"
-            },
-            {
-              "word": "WHALE",
-              "row": 0,
-              "column": 2,
+              "row": 1,
+              "column": 4,
               "direction": "SE"
             },
             {
+              "word": "WHALE",
+              "row": 3,
+              "column": 5,
+              "direction": "SW"
+            },
+            {
               "word": "SHARK",
-              "row": 5,
-              "column": 2,
-              "direction": "E"
+              "row": 7,
+              "column": 5,
+              "direction": "NE"
             },
             {
               "word": "SEAL",
-              "row": 0,
-              "column": 6,
-              "direction": "S"
+              "row": 7,
+              "column": 5,
+              "direction": "SE"
             },
             {
               "word": "TURTLE",
-              "row": 4,
-              "column": 0,
-              "direction": "E"
+              "row": 7,
+              "column": 3,
+              "direction": "NE"
             }
           ]
         }
@@ -149,11 +159,11 @@
         "title": "Ocean Shore",
         "description": "A coastal shoreline word search tucked with BEACH, DUNE, SHELL, TIDE, and GULL.",
         "puzzle": {
-          "id": "ws-v1-4044117106621f59",
+          "id": "ws-v1-a09428435f6a084e",
           "seed": 203,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -165,13 +175,18 @@
             "NW"
           ],
           "grid": [
-            "ACPQDYC",
-            "SHELLOP",
-            "BDUNELG",
-            "EEVRHLC",
-            "DVAZWUS",
-            "IDCCXGV",
-            "TGHNHHL"
+            "LLEHSACPQDYC",
+            "OPGTIDEVRHCV",
+            "ZWSDDCXVGHNH",
+            "LEDUYXIDVVNQ",
+            "FQNVNZFXQAWM",
+            "LEBILBLPMEPY",
+            "RZXKEAXUIFDB",
+            "IRHAOYHBSBXP",
+            "HXCAIIWOFVNG",
+            "UHPXUKKPPMBU",
+            "VAZARYAHRLBL",
+            "KSVRXQLTSKQL"
           ],
           "words": [
             "BEACH",
@@ -183,33 +198,33 @@
           "placements": [
             {
               "word": "BEACH",
-              "row": 2,
-              "column": 0,
-              "direction": "SE"
+              "row": 5,
+              "column": 5,
+              "direction": "SW"
             },
             {
               "word": "DUNE",
               "row": 2,
-              "column": 1,
-              "direction": "E"
+              "column": 4,
+              "direction": "SW"
             },
             {
               "word": "SHELL",
-              "row": 1,
-              "column": 0,
-              "direction": "E"
+              "row": 0,
+              "column": 4,
+              "direction": "W"
             },
             {
               "word": "TIDE",
-              "row": 6,
-              "column": 0,
-              "direction": "N"
+              "row": 1,
+              "column": 3,
+              "direction": "E"
             },
             {
               "word": "GULL",
-              "row": 5,
-              "column": 5,
-              "direction": "N"
+              "row": 8,
+              "column": 11,
+              "direction": "S"
             }
           ]
         }
@@ -226,11 +241,11 @@
         "title": "Space Planets",
         "description": "A solar-system word search featuring VENUS, EARTH, MARS, JUPITER, and SATURN.",
         "puzzle": {
-          "id": "ws-v1-8114b7cb84eceac6",
+          "id": "ws-v1-55afccf921e564fd",
           "seed": 204,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -242,13 +257,18 @@
             "NW"
           ],
           "grid": [
-            "JZMMEOA",
-            "UBYBAXY",
-            "PIGHRRN",
-            "INRUTAS",
-            "TRFEHUU",
-            "EAVENUS",
-            "RJIMOBX"
+            "ZMOABYBXYIGH",
+            "NRFNEUUAJIMO",
+            "BXNERDGSHTIC",
+            "FFHXRUTDHFDS",
+            "YEFNBCTDOZLY",
+            "JIPYRYQAIWKE",
+            "CIWFEMGJSESA",
+            "XJRATQNSOCVR",
+            "ACBLIIMZUITT",
+            "GNXUPPAIXNTH",
+            "RLDSUAROENEZ",
+            "MTNXJISRVZAV"
           ],
           "words": [
             "VENUS",
@@ -260,33 +280,33 @@
           "placements": [
             {
               "word": "VENUS",
-              "row": 5,
-              "column": 2,
-              "direction": "E"
+              "row": 11,
+              "column": 11,
+              "direction": "NW"
             },
             {
               "word": "EARTH",
-              "row": 0,
-              "column": 4,
+              "row": 5,
+              "column": 11,
               "direction": "S"
             },
             {
               "word": "MARS",
-              "row": 0,
-              "column": 3,
-              "direction": "SE"
-            },
-            {
-              "word": "JUPITER",
-              "row": 0,
-              "column": 0,
+              "row": 8,
+              "column": 6,
               "direction": "S"
             },
             {
+              "word": "JUPITER",
+              "row": 11,
+              "column": 4,
+              "direction": "N"
+            },
+            {
               "word": "SATURN",
-              "row": 3,
-              "column": 6,
-              "direction": "W"
+              "row": 6,
+              "column": 8,
+              "direction": "NW"
             }
           ]
         }
@@ -296,11 +316,11 @@
         "title": "Space Flight",
         "description": "A mission-control word search hiding ROCKET, LAUNCH, ORBIT, PROBE, and CREW.",
         "puzzle": {
-          "id": "ws-v1-47a768740ad2213c",
+          "id": "ws-v1-5651575e69331223",
           "seed": 205,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -312,13 +332,18 @@
             "NW"
           ],
           "grid": [
-            "CROCKET",
-            "HPWNEIV",
-            "ICPEDPK",
-            "JUNRRVP",
-            "VNJUOCM",
-            "OVZSABU",
-            "TIBROLE"
+            "CPNEIVIDPKJU",
+            "VPVNJMOVZSUJ",
+            "WAEDZQPJCZOK",
+            "YRRZOROCKETC",
+            "NUKKZZWNBNVP",
+            "PTGAUVZOCFNQ",
+            "XILNDERMRCST",
+            "ZKAIGPUAEYYO",
+            "EQUDWZOAWMRL",
+            "XYNEDOINRBQO",
+            "MFCBDSYGIGBJ",
+            "PUHYSAETWSSI"
           ],
           "words": [
             "ROCKET",
@@ -330,33 +355,33 @@
           "placements": [
             {
               "word": "ROCKET",
-              "row": 0,
-              "column": 1,
+              "row": 3,
+              "column": 5,
               "direction": "E"
             },
             {
               "word": "LAUNCH",
               "row": 6,
-              "column": 5,
-              "direction": "NW"
+              "column": 2,
+              "direction": "S"
             },
             {
               "word": "ORBIT",
-              "row": 6,
-              "column": 4,
-              "direction": "W"
+              "row": 7,
+              "column": 11,
+              "direction": "SW"
             },
             {
               "word": "PROBE",
-              "row": 2,
-              "column": 2,
-              "direction": "SE"
+              "row": 7,
+              "column": 5,
+              "direction": "NE"
             },
             {
               "word": "CREW",
-              "row": 4,
-              "column": 5,
-              "direction": "NW"
+              "row": 5,
+              "column": 8,
+              "direction": "S"
             }
           ]
         }
@@ -366,11 +391,11 @@
         "title": "Space Night Sky",
         "description": "A stargazing word search tucked with STAR, MOON, COMET, METEOR, and GALAXY.",
         "puzzle": {
-          "id": "ws-v1-116c66de94d11bf8",
+          "id": "ws-v1-207c20c057a68a73",
           "seed": 206,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -382,13 +407,18 @@
             "NW"
           ],
           "grid": [
-            "XDMQYBT",
-            "OLCXXTJ",
-            "PTYGAED",
-            "NOOMLMV",
-            "DRNAAOQ",
-            "RATSGCC",
-            "UROETEM"
+            "XDMQBTOLRATS",
+            "CTEMOCXMJPTY",
+            "GDVDRNEAQCUO",
+            "HRNOITYCXRUW",
+            "QUDOECSBZFPH",
+            "QCCOIKPVGMVC",
+            "YMRFJTTMATJN",
+            "JXXAJFXOLGLC",
+            "YVJNRHFOAQQQ",
+            "ABKXXXONXJZT",
+            "GJLKEFHBYZFP",
+            "HHIPUTBDMAAS"
           ],
           "words": [
             "STAR",
@@ -400,33 +430,33 @@
           "placements": [
             {
               "word": "STAR",
-              "row": 5,
-              "column": 3,
+              "row": 0,
+              "column": 11,
               "direction": "W"
             },
             {
               "word": "MOON",
-              "row": 3,
-              "column": 3,
-              "direction": "W"
+              "row": 6,
+              "column": 7,
+              "direction": "S"
             },
             {
               "word": "COMET",
-              "row": 5,
+              "row": 1,
               "column": 5,
-              "direction": "N"
+              "direction": "W"
             },
             {
               "word": "METEOR",
-              "row": 6,
-              "column": 6,
-              "direction": "W"
+              "row": 1,
+              "column": 7,
+              "direction": "SW"
             },
             {
               "word": "GALAXY",
               "row": 5,
-              "column": 4,
-              "direction": "N"
+              "column": 8,
+              "direction": "S"
             }
           ]
         }
@@ -443,11 +473,11 @@
         "title": "Weather Clouds",
         "description": "A sky-gazing cloud word search featuring CUMULUS, CIRRUS, NIMBUS, MIST, and FOG.",
         "puzzle": {
-          "id": "ws-v1-c8e4014de0d359ed",
+          "id": "ws-v1-c9e5b1a7dbf7840a",
           "seed": 207,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -459,13 +489,18 @@
             "NW"
           ],
           "grid": [
-            "NUSSCMS",
-            "IYUTUDO",
-            "MMRNMLR",
-            "BIRIUEC",
-            "USIGLAM",
-            "STCMUUF",
-            "LFOGSHJ"
+            "USMSYTDONLRI",
+            "ECGAMMUFLHJC",
+            "IGWMSFFTZRIL",
+            "YUQVUFJUIRDV",
+            "XWYGXLTGRXLL",
+            "XEMMCGZUSRRA",
+            "NGIGPOSYUNMX",
+            "NSOBIFAALISJ",
+            "TVOHFVUKUMKY",
+            "ANYWXUKHMBQN",
+            "ROEENZDUUUTL",
+            "CAYOLIQICSNW"
           ],
           "words": [
             "CUMULUS",
@@ -477,33 +512,33 @@
           "placements": [
             {
               "word": "CUMULUS",
-              "row": 0,
-              "column": 4,
-              "direction": "S"
-            },
-            {
-              "word": "CIRRUS",
-              "row": 5,
-              "column": 2,
+              "row": 11,
+              "column": 8,
               "direction": "N"
             },
             {
+              "word": "CIRRUS",
+              "row": 1,
+              "column": 11,
+              "direction": "SW"
+            },
+            {
               "word": "NIMBUS",
-              "row": 0,
-              "column": 0,
+              "row": 6,
+              "column": 9,
               "direction": "S"
             },
             {
               "word": "MIST",
-              "row": 2,
-              "column": 1,
-              "direction": "S"
+              "row": 5,
+              "column": 3,
+              "direction": "SW"
             },
             {
               "word": "FOG",
-              "row": 6,
-              "column": 1,
-              "direction": "E"
+              "row": 7,
+              "column": 5,
+              "direction": "N"
             }
           ]
         }
@@ -513,11 +548,11 @@
         "title": "Weather Storms",
         "description": "A brisk storm-watching word search hiding THUNDER, GALE, SQUALL, HAIL, and GUST.",
         "puzzle": {
-          "id": "ws-v1-82c099894b0d2083",
+          "id": "ws-v1-5f04da43cc97f548",
           "seed": 208,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -529,13 +564,18 @@
             "NW"
           ],
           "grid": [
-            "RGHAILS",
-            "SEELAGW",
-            "QTDZQHM",
-            "USONHGX",
-            "AUCVUOP",
-            "LGZRQHF",
-            "LFUYXQT"
+            "GSWZQHMOHGXC",
+            "VOPZRQFFUYXQ",
+            "TWAURVTKXYCL",
+            "MQRTLELAGZKP",
+            "NVMHIRCSATCM",
+            "DMYUZKLYFGEW",
+            "HDXNIZHLRXNY",
+            "ADXDOBETADGZ",
+            "IEAESXSZNUDA",
+            "LRFRZUVXMVQF",
+            "DDKFGAZQRGGS",
+            "SMIEREHEFMIT"
           ],
           "words": [
             "THUNDER",
@@ -547,33 +587,33 @@
           "placements": [
             {
               "word": "THUNDER",
-              "row": 6,
-              "column": 6,
-              "direction": "NW"
+              "row": 3,
+              "column": 3,
+              "direction": "S"
             },
             {
               "word": "GALE",
-              "row": 1,
-              "column": 5,
+              "row": 3,
+              "column": 8,
               "direction": "W"
             },
             {
               "word": "SQUALL",
-              "row": 1,
+              "row": 10,
+              "column": 11,
+              "direction": "NW"
+            },
+            {
+              "word": "HAIL",
+              "row": 6,
               "column": 0,
               "direction": "S"
             },
             {
-              "word": "HAIL",
-              "row": 0,
-              "column": 2,
-              "direction": "E"
-            },
-            {
               "word": "GUST",
-              "row": 5,
-              "column": 1,
-              "direction": "N"
+              "row": 10,
+              "column": 4,
+              "direction": "NE"
             }
           ]
         }
@@ -590,11 +630,11 @@
         "title": "Farm Animals",
         "description": "A barnyard word search tucked with HORSE, SHEEP, GOAT, DUCK, and CHICKEN.",
         "puzzle": {
-          "id": "ws-v1-d1153703addfd86f",
+          "id": "ws-v1-ee5f177d153fbe8c",
           "seed": 209,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -606,13 +646,18 @@
             "NW"
           ],
           "grid": [
-            "PEEHSGE",
-            "YEDXVSY",
-            "WRGDRGB",
-            "UCROUUM",
-            "KDHCACX",
-            "WCCUITK",
-            "CHICKEN"
+            "GYEDXVYWRGBU",
+            "CRUMKDCXWCCU",
+            "IFESROHSAMQE",
+            "KXCNTQBZSXBU",
+            "EQHHKTKSSBLV",
+            "CNIQNLHNBMAG",
+            "GCCLAEARNVOS",
+            "KIKAEDLNCAZD",
+            "CQEPFSLWTLBC",
+            "UONERQYCXNQG",
+            "DTRILZRLNBHR",
+            "SZBMPOLUKKRN"
           ],
           "words": [
             "HORSE",
@@ -624,33 +669,33 @@
           "placements": [
             {
               "word": "HORSE",
-              "row": 4,
-              "column": 2,
-              "direction": "NE"
-            },
-            {
-              "word": "SHEEP",
-              "row": 0,
-              "column": 4,
+              "row": 2,
+              "column": 6,
               "direction": "W"
             },
             {
+              "word": "SHEEP",
+              "row": 4,
+              "column": 7,
+              "direction": "SW"
+            },
+            {
               "word": "GOAT",
-              "row": 2,
-              "column": 2,
-              "direction": "SE"
+              "row": 5,
+              "column": 11,
+              "direction": "SW"
             },
             {
               "word": "DUCK",
-              "row": 2,
-              "column": 3,
-              "direction": "SE"
+              "row": 10,
+              "column": 0,
+              "direction": "N"
             },
             {
               "word": "CHICKEN",
-              "row": 6,
-              "column": 0,
-              "direction": "E"
+              "row": 3,
+              "column": 2,
+              "direction": "S"
             }
           ]
         }
@@ -660,11 +705,11 @@
         "title": "Farm Crops",
         "description": "A harvest-field word search featuring WHEAT, BARLEY, CORN, OATS, and RYE.",
         "puzzle": {
-          "id": "ws-v1-0ad32c27bf84a3cd",
+          "id": "ws-v1-8131b8f5b127fdfe",
           "seed": 210,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -676,13 +721,18 @@
             "NW"
           ],
           "grid": [
-            "ILOCVMD",
-            "OILQKES",
-            "ADUXYXZ",
-            "TQJRVCL",
-            "SSENROC",
-            "TBARLEY",
-            "SBWHEAT"
+            "ILOCVMDILQKS",
+            "DUXXZQJYVCLS",
+            "ETSBYEEEBGIH",
+            "JWSPGLMWCIEQ",
+            "XZSURNDEXTYL",
+            "DPVARVXCWORZ",
+            "RPBUIBJSTAOH",
+            "KIBGTWLCVJPE",
+            "NSMAMHEOUCNV",
+            "SDFEREHNPOQA",
+            "CGIUWAXMDRPM",
+            "DDFVATRNYNQQ"
           ],
           "words": [
             "WHEAT",
@@ -694,33 +744,33 @@
           "placements": [
             {
               "word": "WHEAT",
-              "row": 6,
-              "column": 2,
-              "direction": "E"
-            },
-            {
-              "word": "BARLEY",
-              "row": 5,
-              "column": 1,
-              "direction": "E"
-            },
-            {
-              "word": "CORN",
-              "row": 4,
-              "column": 6,
-              "direction": "W"
-            },
-            {
-              "word": "OATS",
-              "row": 1,
-              "column": 0,
+              "row": 7,
+              "column": 5,
               "direction": "S"
             },
             {
-              "word": "RYE",
-              "row": 3,
-              "column": 3,
+              "word": "BARLEY",
+              "row": 6,
+              "column": 2,
               "direction": "NE"
+            },
+            {
+              "word": "CORN",
+              "row": 8,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "OATS",
+              "row": 6,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "RYE",
+              "row": 5,
+              "column": 10,
+              "direction": "N"
             }
           ]
         }
@@ -737,11 +787,11 @@
         "title": "Orchard Fruit",
         "description": "A bright produce-stand word search inspired by crisp orchard harvests and sweet seasonal fruit.",
         "puzzle": {
-          "id": "ws-v1-d2770eb74b35644d",
+          "id": "ws-v1-64346d251a742cce",
           "seed": 211,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -753,13 +803,18 @@
             "NW"
           ],
           "grid": [
-            "HCHERRY",
-            "OCAPPLE",
-            "MSAHCBX",
-            "AUHEHKY",
-            "NFKEPPP",
-            "GISLOOP",
-            "OPLUMVK"
+            "OSHCMBXUHHHK",
+            "YFKEPUPICSLO",
+            "OPVKPYLAMLKS",
+            "IDEKGREPPBFG",
+            "MKFBHPLGEVRJ",
+            "KBOCWMCJBJEO",
+            "GXWNRFMAPPLE",
+            "WLZWPCHERRYV",
+            "NQWVHBFYBLOJ",
+            "PTKPMRMPZCEL",
+            "VSWTTCOYXZSW",
+            "OGNAMQGJOHPD"
           ],
           "words": [
             "APPLE",
@@ -771,32 +826,32 @@
           "placements": [
             {
               "word": "APPLE",
-              "row": 1,
-              "column": 2,
+              "row": 6,
+              "column": 7,
               "direction": "E"
             },
             {
               "word": "PEACH",
               "row": 4,
-              "column": 4,
-              "direction": "NW"
+              "column": 5,
+              "direction": "NE"
             },
             {
               "word": "MANGO",
-              "row": 2,
-              "column": 0,
-              "direction": "S"
+              "row": 11,
+              "column": 4,
+              "direction": "W"
             },
             {
               "word": "PLUM",
-              "row": 6,
-              "column": 1,
-              "direction": "E"
+              "row": 3,
+              "column": 7,
+              "direction": "NW"
             },
             {
               "word": "CHERRY",
-              "row": 0,
-              "column": 1,
+              "row": 7,
+              "column": 5,
               "direction": "E"
             }
           ]
@@ -807,11 +862,11 @@
         "title": "Home Baking",
         "description": "A cozy kitchen word search centered on warm ovens, pantry staples, and fresh-baked loaves.",
         "puzzle": {
-          "id": "ws-v1-0343978bfb47d784",
+          "id": "ws-v1-37762f697a04f0bf",
           "seed": 212,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -823,13 +878,18 @@
             "NW"
           ],
           "grid": [
-            "QTSAEYT",
-            "SLOAFGS",
-            "FBRUOLF",
-            "DOUGHNE",
-            "AFIOSEJ",
-            "JIXJQVW",
-            "PRICGOQ"
+            "QTSGSFBEAFIO",
+            "SJJIXJQWPRIC",
+            "GQVOWRACHUWU",
+            "GDDWAXKIYMOG",
+            "AOBPUQQKMTUZ",
+            "BURTHCRILBCZ",
+            "KGOYCUKWOGIJ",
+            "DHWVOAMRAZHJ",
+            "SUALDKDUFRAV",
+            "CQFZWMMRDDNY",
+            "BTDNEVOOSQSL",
+            "RTHIPYEASTMX"
           ],
           "words": [
             "FLOUR",
@@ -841,33 +901,33 @@
           "placements": [
             {
               "word": "FLOUR",
-              "row": 2,
-              "column": 6,
-              "direction": "W"
+              "row": 9,
+              "column": 2,
+              "direction": "NE"
             },
             {
               "word": "YEAST",
-              "row": 0,
+              "row": 11,
               "column": 5,
-              "direction": "W"
+              "direction": "E"
             },
             {
               "word": "DOUGH",
               "row": 3,
-              "column": 0,
-              "direction": "E"
+              "column": 1,
+              "direction": "S"
             },
             {
               "word": "OVEN",
-              "row": 6,
-              "column": 5,
-              "direction": "N"
+              "row": 10,
+              "column": 6,
+              "direction": "W"
             },
             {
               "word": "LOAF",
-              "row": 1,
-              "column": 1,
-              "direction": "E"
+              "row": 5,
+              "column": 8,
+              "direction": "S"
             }
           ]
         }
@@ -884,11 +944,11 @@
         "title": "Rail Journeys",
         "description": "A classic train-travel word search evoking station platforms, iron tracks, and scenic rail lines.",
         "puzzle": {
-          "id": "ws-v1-1af891386470d702",
+          "id": "ws-v1-65ce98dae6f6b7a5",
           "seed": 213,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -900,13 +960,18 @@
             "NW"
           ],
           "grid": [
-            "NHTRACK",
-            "IFPTTFV",
-            "AGJITCE",
-            "REOCOOV",
-            "TFEKPAP",
-            "TDNEECG",
-            "WDVTDHW"
+            "HFPTNFVGJEEO",
+            "VFEIPTDNGWDV",
+            "WMAOMTKZMHSZ",
+            "LRYKGDERPVAL",
+            "TLVOZQJCBXOC",
+            "CKJNCAEPYWLO",
+            "XCXFLKAUPXOA",
+            "WAHJREFHMNCC",
+            "URXZJGCJLOQH",
+            "ATQJGBTOPEDA",
+            "JTRZCGHWMJRT",
+            "VSVOTICKETDL"
           ],
           "words": [
             "TRAIN",
@@ -920,31 +985,31 @@
               "word": "TRAIN",
               "row": 4,
               "column": 0,
-              "direction": "N"
+              "direction": "NE"
             },
             {
               "word": "TRACK",
-              "row": 0,
-              "column": 2,
-              "direction": "E"
-            },
-            {
-              "word": "DEPOT",
-              "row": 6,
-              "column": 4,
+              "row": 9,
+              "column": 1,
               "direction": "N"
             },
             {
+              "word": "DEPOT",
+              "row": 9,
+              "column": 10,
+              "direction": "W"
+            },
+            {
               "word": "COACH",
-              "row": 2,
-              "column": 5,
+              "row": 4,
+              "column": 11,
               "direction": "S"
             },
             {
               "word": "TICKET",
-              "row": 1,
-              "column": 3,
-              "direction": "S"
+              "row": 11,
+              "column": 4,
+              "direction": "E"
             }
           ]
         }
@@ -954,11 +1019,11 @@
         "title": "Road Trips",
         "description": "An open-highway word search built around roadside stops, paper maps, and long scenic drives.",
         "puzzle": {
-          "id": "ws-v1-7a269dbcd503699e",
+          "id": "ws-v1-1fedc70295f8dedd",
           "seed": 214,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -970,13 +1035,18 @@
             "NW"
           ],
           "grid": [
-            "AZYMPNH",
-            "TEAOPWE",
-            "LTWTYFS",
-            "SUHEMZI",
-            "XOGLAVU",
-            "NRIPPQR",
-            "GVHCAQC"
+            "AZPNHTPWLYFS",
+            "ZXVNPETUORQG",
+            "VCAQJVLETOMR",
+            "BDTHWCABHLTZ",
+            "NVPJOARSXFIR",
+            "EVUNWSWUZFEJ",
+            "OIBXELOWISKL",
+            "PMGCZTRPHSDJ",
+            "LAEWDWNPODEN",
+            "DPIEYDGURTAH",
+            "RWYAWHGIHBMZ",
+            "DRJOCEVKYRGZ"
           ],
           "words": [
             "ROUTE",
@@ -988,33 +1058,33 @@
           "placements": [
             {
               "word": "ROUTE",
-              "row": 5,
-              "column": 1,
-              "direction": "N"
+              "row": 1,
+              "column": 9,
+              "direction": "W"
             },
             {
               "word": "MOTEL",
-              "row": 0,
-              "column": 3,
-              "direction": "S"
+              "row": 2,
+              "column": 10,
+              "direction": "W"
             },
             {
               "word": "HIGHWAY",
-              "row": 6,
-              "column": 2,
-              "direction": "N"
+              "row": 10,
+              "column": 8,
+              "direction": "W"
             },
             {
               "word": "MAP",
-              "row": 3,
-              "column": 4,
+              "row": 7,
+              "column": 1,
               "direction": "S"
             },
             {
               "word": "CRUISE",
-              "row": 6,
-              "column": 6,
-              "direction": "N"
+              "row": 3,
+              "column": 5,
+              "direction": "SE"
             }
           ]
         }
@@ -1031,11 +1101,11 @@
         "title": "Winter Celebrations",
         "description": "A seasonal word search filled with glowing hearthside traditions, evergreen decor, and winter cheer.",
         "puzzle": {
-          "id": "ws-v1-e93c0d4e049051a2",
+          "id": "ws-v1-a75a87781847b3fd",
           "seed": 215,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1047,13 +1117,18 @@
             "NW"
           ],
           "grid": [
-            "GCGLLWL",
-            "LAAUWVT",
-            "ONRHRWS",
-            "RDLJETA",
-            "ALAAANE",
-            "CENKTHF",
-            "TJDGHYE"
+            "GLLWLUVHWJTA",
+            "GARLANDNKHTJ",
+            "GYEOSEMTHGBI",
+            "ZGXTTEGUCFIO",
+            "JGTSAEFAMWTI",
+            "OOCFCANDLEVZ",
+            "HLORACANCPMC",
+            "LCREDLLSEFMY",
+            "RVMFATETWWEK",
+            "PKHRQKRXQBBF",
+            "NHTAERWXHFYO",
+            "YPVCLFCVVAJR"
           ],
           "words": [
             "WREATH",
@@ -1065,33 +1140,33 @@
           "placements": [
             {
               "word": "WREATH",
-              "row": 1,
-              "column": 4,
-              "direction": "S"
+              "row": 10,
+              "column": 6,
+              "direction": "W"
             },
             {
               "word": "CANDLE",
-              "row": 0,
-              "column": 1,
-              "direction": "S"
+              "row": 5,
+              "column": 4,
+              "direction": "E"
             },
             {
               "word": "GARLAND",
-              "row": 0,
-              "column": 2,
-              "direction": "S"
+              "row": 1,
+              "column": 0,
+              "direction": "E"
             },
             {
               "word": "CAROL",
-              "row": 5,
-              "column": 0,
-              "direction": "N"
+              "row": 6,
+              "column": 5,
+              "direction": "W"
             },
             {
               "word": "FEAST",
-              "row": 5,
+              "row": 4,
               "column": 6,
-              "direction": "N"
+              "direction": "W"
             }
           ]
         }
@@ -1101,11 +1176,11 @@
         "title": "New Year Traditions",
         "description": "A midnight-countdown word search highlighting celebratory toasts, bright wishes, and fresh beginnings.",
         "puzzle": {
-          "id": "ws-v1-35b10cdd994ca0f5",
+          "id": "ws-v1-9f879e5f5e63a656",
           "seed": 216,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1117,13 +1192,18 @@
             "NW"
           ],
           "grid": [
-            "NOOLLAB",
-            "XQTOAST",
-            "JXEPCCH",
-            "EXWLHUS",
-            "CJONICI",
-            "SCTRMCW",
-            "KENFEKT"
+            "XQJXEPCEXWUC",
+            "JNCSTTRCLOCK",
+            "NCENSFKTRSSF",
+            "IOMASSCHYIRA",
+            "UEOVRNUHDLYZ",
+            "HTNLAPYXIUPA",
+            "SSCJLULWXMWV",
+            "VHINVATECLEK",
+            "WBHWKTBENWVK",
+            "UZLFVRCSJRME",
+            "TZCGFLADZTJZ",
+            "IZLIBXRZXTCN"
           ],
           "words": [
             "CLOCK",
@@ -1135,33 +1215,33 @@
           "placements": [
             {
               "word": "CLOCK",
-              "row": 2,
-              "column": 4,
-              "direction": "SW"
-            },
-            {
-              "word": "TOAST",
               "row": 1,
-              "column": 2,
+              "column": 7,
               "direction": "E"
             },
             {
+              "word": "TOAST",
+              "row": 5,
+              "column": 1,
+              "direction": "NE"
+            },
+            {
               "word": "CHIME",
-              "row": 2,
-              "column": 4,
-              "direction": "S"
+              "row": 3,
+              "column": 6,
+              "direction": "SE"
             },
             {
               "word": "WISH",
-              "row": 5,
-              "column": 6,
-              "direction": "N"
+              "row": 8,
+              "column": 3,
+              "direction": "NW"
             },
             {
               "word": "BALLOON",
-              "row": 0,
+              "row": 8,
               "column": 6,
-              "direction": "W"
+              "direction": "NW"
             }
           ]
         }
@@ -1178,11 +1258,11 @@
         "title": "Retro Games",
         "description": "A classic-arcade word search recalling glowing cabinets, pixel adventures, and pocketfuls of quarters.",
         "puzzle": {
-          "id": "ws-v1-ba6aaf464544bee4",
+          "id": "ws-v1-9684555c8ee5da53",
           "seed": 217,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1194,13 +1274,18 @@
             "NW"
           ],
           "grid": [
-            "HMSTWAS",
-            "FDNSXAC",
-            "PIXELRO",
-            "BYJUUCR",
-            "WZUQBAE",
-            "KWKPJDA",
-            "TOKENEM"
+            "HMSWAFDNXBYJ",
+            "UWZUBKWKPJAM",
+            "QPYNCGHXPQFQ",
+            "UPIXELOMLGCJ",
+            "EKWNFTYFLMEV",
+            "SNFVOTUYQNJR",
+            "TXUKZEXLYPCN",
+            "FIEUASQYEGWJ",
+            "YNRBCGLFTADR",
+            "OTZOBCCRMFJW",
+            "TWRBWQTIECTC",
+            "FEARCADEQKPN"
           ],
           "words": [
             "ARCADE",
@@ -1212,33 +1297,33 @@
           "placements": [
             {
               "word": "ARCADE",
-              "row": 1,
-              "column": 5,
-              "direction": "S"
+              "row": 11,
+              "column": 2,
+              "direction": "E"
             },
             {
               "word": "PIXEL",
-              "row": 2,
-              "column": 0,
+              "row": 3,
+              "column": 1,
               "direction": "E"
             },
             {
               "word": "TOKEN",
-              "row": 6,
-              "column": 0,
-              "direction": "E"
+              "row": 4,
+              "column": 5,
+              "direction": "SW"
             },
             {
               "word": "SCORE",
-              "row": 0,
-              "column": 6,
-              "direction": "S"
+              "row": 7,
+              "column": 5,
+              "direction": "SW"
             },
             {
               "word": "QUEST",
-              "row": 4,
-              "column": 3,
-              "direction": "N"
+              "row": 2,
+              "column": 0,
+              "direction": "S"
             }
           ]
         }
@@ -1248,11 +1333,11 @@
         "title": "Classic Pastimes",
         "description": "A leisurely throwback word search celebrating parlor tables, backyard hobbies, and timeless afternoon play.",
         "puzzle": {
-          "id": "ws-v1-496328bdd4bf5338",
+          "id": "ws-v1-3419b037dd9fb6d3",
           "seed": 218,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1264,13 +1349,18 @@
             "NW"
           ],
           "grid": [
-            "ALPDHTN",
-            "ZWASGIJ",
-            "MARBLES",
-            "QUILTEJ",
-            "SONIMOD",
-            "NPNKITE",
-            "GJPBKSX"
+            "ALPDTHTNZEJS",
+            "NPNLGJPBKSXA",
+            "ROIWEUHUSCBG",
+            "HUQJWKITEXAT",
+            "QQAINPZGMFEF",
+            "NGSGNTZAGOPS",
+            "BHASGJRZNVVT",
+            "GDXANBBICHIJ",
+            "WKIWLBMHOLEM",
+            "PSTEGODLEVJB",
+            "OVSXDBGVSBCA",
+            "PLASOTWVJBCO"
           ],
           "words": [
             "MARBLES",
@@ -1282,33 +1372,33 @@
           "placements": [
             {
               "word": "MARBLES",
-              "row": 2,
-              "column": 0,
-              "direction": "E"
+              "row": 4,
+              "column": 8,
+              "direction": "SW"
             },
             {
               "word": "JIGSAW",
-              "row": 1,
-              "column": 6,
-              "direction": "W"
+              "row": 3,
+              "column": 3,
+              "direction": "S"
             },
             {
               "word": "QUILT",
-              "row": 3,
+              "row": 4,
               "column": 0,
-              "direction": "E"
+              "direction": "NE"
             },
             {
               "word": "KITE",
-              "row": 5,
-              "column": 3,
+              "row": 3,
+              "column": 5,
               "direction": "E"
             },
             {
               "word": "DOMINO",
-              "row": 4,
-              "column": 6,
-              "direction": "W"
+              "row": 10,
+              "column": 4,
+              "direction": "NE"
             }
           ]
         }
@@ -1325,11 +1415,11 @@
         "title": "Tennis Rally",
         "description": "A baseline-to-net word search capturing crisp serves, long rallies, and match-point tension.",
         "puzzle": {
-          "id": "ws-v1-8fffe6d43ef0cc1d",
+          "id": "ws-v1-97de1ad68cd1b8d2",
           "seed": 219,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1341,13 +1431,18 @@
             "NW"
           ],
           "grid": [
-            "ZEKZDXE",
-            "DKOYTEC",
-            "ETUEEVU",
-            "JRALKRE",
-            "VUZLCED",
-            "TOAOASQ",
-            "MCZVRJA"
+            "ZEKZDXEDKOEU",
+            "RJAVZTACQMZJ",
+            "AADVAACGUUOJ",
+            "CBPSOGBGMETN",
+            "KWOCBLETLQDA",
+            "EXOAYVLSRXBB",
+            "TRLRRGCEEUQE",
+            "MWIEFLIMYNOR",
+            "NGSOTIBZQIMC",
+            "CKFYJOLWVYFP",
+            "VOXRVCVJYHVX",
+            "VUPMVCTQDMMZ"
           ],
           "words": [
             "SERVE",
@@ -1359,33 +1454,33 @@
           "placements": [
             {
               "word": "SERVE",
-              "row": 5,
-              "column": 5,
-              "direction": "N"
+              "row": 8,
+              "column": 2,
+              "direction": "NE"
             },
             {
               "word": "VOLLEY",
-              "row": 6,
+              "row": 2,
               "column": 3,
-              "direction": "N"
+              "direction": "SE"
             },
             {
               "word": "RACKET",
-              "row": 6,
-              "column": 4,
-              "direction": "N"
+              "row": 1,
+              "column": 0,
+              "direction": "S"
             },
             {
               "word": "DEUCE",
               "row": 4,
-              "column": 6,
-              "direction": "N"
+              "column": 10,
+              "direction": "NW"
             },
             {
               "word": "COURT",
-              "row": 6,
-              "column": 1,
-              "direction": "N"
+              "row": 8,
+              "column": 11,
+              "direction": "NW"
             }
           ]
         }
@@ -1395,11 +1490,11 @@
         "title": "Basketball Hoops",
         "description": "A hardwood-court word search built around fast breaks, sharp passes, and swishing jump shots.",
         "puzzle": {
-          "id": "ws-v1-16d04bafdecac754",
+          "id": "ws-v1-22d2d7759e491e33",
           "seed": 220,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1411,13 +1506,18 @@
             "NW"
           ],
           "grid": [
-            "HVUNPDR",
-            "OKZUSRE",
-            "ORYSDIB",
-            "PAQHUBO",
-            "LYMWNBU",
-            "PXGGKLN",
-            "HGWUOED"
+            "VUNKZSRSQHYM",
+            "PWPDRIBBLEXG",
+            "OGHGWUOQRWPL",
+            "OKBDSCAGDJHN",
+            "HRRRHYHDUNKN",
+            "BUOLGTDTLQDL",
+            "ZNCWBNRYFVSA",
+            "CHCEURBKSVDY",
+            "YPROUBISGGKU",
+            "DIBLUDUSRSKP",
+            "XEXRWOFITHJD",
+            "RSFVGTXKWIAC"
           ],
           "words": [
             "DRIBBLE",
@@ -1429,33 +1529,33 @@
           "placements": [
             {
               "word": "DRIBBLE",
-              "row": 0,
-              "column": 5,
-              "direction": "S"
+              "row": 1,
+              "column": 3,
+              "direction": "E"
             },
             {
               "word": "REBOUND",
-              "row": 0,
-              "column": 6,
-              "direction": "S"
-            },
-            {
-              "word": "LAYUP",
-              "row": 4,
+              "row": 11,
               "column": 0,
               "direction": "NE"
             },
             {
-              "word": "HOOP",
-              "row": 0,
-              "column": 0,
+              "word": "LAYUP",
+              "row": 5,
+              "column": 11,
               "direction": "S"
             },
             {
+              "word": "HOOP",
+              "row": 4,
+              "column": 0,
+              "direction": "N"
+            },
+            {
               "word": "DUNK",
-              "row": 2,
-              "column": 4,
-              "direction": "S"
+              "row": 4,
+              "column": 7,
+              "direction": "E"
             }
           ]
         }
@@ -1472,11 +1572,11 @@
         "title": "Musical Rhythm",
         "description": "A tempo-driven word search tuned to steady beats, lively cadences, and keeping time in song.",
         "puzzle": {
-          "id": "ws-v1-204c6b3e7367cb0e",
+          "id": "ws-v1-70cf04d823781849",
           "seed": 221,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1488,13 +1588,18 @@
             "NW"
           ],
           "grid": [
-            "BHOYKHU",
-            "RTHNOAT",
-            "RETEMMA",
-            "EESLUPE",
-            "BKPEKFB",
-            "PETEMPO",
-            "CADENCE"
+            "BHOYKHURTHNO",
+            "AMEBKTPEKFPE",
+            "PULSEQEKASFP",
+            "ZIWMBMSTCREV",
+            "HLPHPQRNICRK",
+            "ZOMNVEYINJOU",
+            "ZZDNTTCEYSUG",
+            "EBREGRDCQTFT",
+            "IPMFCAGZKTCD",
+            "ZPJFCGEUBAAN",
+            "DIWZUMPUKEVI",
+            "BSDAXSUCUBFB"
           ],
           "words": [
             "TEMPO",
@@ -1506,33 +1611,33 @@
           "placements": [
             {
               "word": "TEMPO",
-              "row": 5,
-              "column": 2,
-              "direction": "E"
+              "row": 1,
+              "column": 5,
+              "direction": "SW"
             },
             {
               "word": "CADENCE",
-              "row": 6,
+              "row": 9,
+              "column": 4,
+              "direction": "NE"
+            },
+            {
+              "word": "PULSE",
+              "row": 2,
               "column": 0,
               "direction": "E"
             },
             {
-              "word": "PULSE",
-              "row": 3,
-              "column": 5,
-              "direction": "W"
-            },
-            {
               "word": "BEAT",
-              "row": 4,
-              "column": 6,
+              "row": 11,
+              "column": 9,
               "direction": "N"
             },
             {
               "word": "METER",
-              "row": 2,
-              "column": 4,
-              "direction": "W"
+              "row": 8,
+              "column": 2,
+              "direction": "NE"
             }
           ]
         }
@@ -1542,11 +1647,11 @@
         "title": "Concert Instruments",
         "description": "An ensemble word search spotlighting strings, brass, woodwinds, and percussion heard on stage.",
         "puzzle": {
-          "id": "ws-v1-ab5e5994f2609b69",
+          "id": "ws-v1-82946c3e3844d47a",
           "seed": 222,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1558,13 +1663,18 @@
             "NW"
           ],
           "grid": [
-            "COFTJTD",
-            "NLLRBRO",
-            "ILUUURG",
-            "LETMQBT",
-            "OCEPNGZ",
-            "ISREMFN",
-            "VUZTHPT"
+            "CJTBORGQBTNG",
+            "ZTRUMPETSRMC",
+            "FNUZHPTDAVEW",
+            "WVAYJTSRLLLO",
+            "TFIGFPIVLIWU",
+            "FPFOZNOOWQKG",
+            "JLQTLOVJDRJT",
+            "EIUKLIYDYUCM",
+            "SZRTSONKDDUQ",
+            "UKMWEYHRURCR",
+            "PUDSDTGODSVM",
+            "MYNAAMXTMBFT"
           ],
           "words": [
             "VIOLIN",
@@ -1576,33 +1686,33 @@
           "placements": [
             {
               "word": "VIOLIN",
-              "row": 6,
-              "column": 0,
-              "direction": "N"
+              "row": 3,
+              "column": 1,
+              "direction": "SE"
             },
             {
               "word": "TRUMPET",
-              "row": 0,
-              "column": 3,
-              "direction": "S"
+              "row": 1,
+              "column": 1,
+              "direction": "E"
             },
             {
               "word": "FLUTE",
-              "row": 0,
-              "column": 2,
-              "direction": "S"
+              "row": 5,
+              "column": 0,
+              "direction": "SE"
             },
             {
               "word": "CELLO",
-              "row": 4,
-              "column": 1,
-              "direction": "N"
+              "row": 1,
+              "column": 11,
+              "direction": "SW"
             },
             {
               "word": "DRUM",
-              "row": 0,
-              "column": 6,
-              "direction": "SW"
+              "row": 10,
+              "column": 8,
+              "direction": "NE"
             }
           ]
         }
@@ -1619,11 +1729,11 @@
         "title": "Fossil Discoveries",
         "description": "A field-dig word search exploring ancient stone layers, preserved remains, and paleontology finds.",
         "puzzle": {
-          "id": "ws-v1-5f7b66c09e71a1af",
+          "id": "ws-v1-23bf121ee647325c",
           "seed": 223,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1635,13 +1745,18 @@
             "NW"
           ],
           "grid": [
-            "BONEHXQ",
-            "UAMBERU",
-            "STRATAA",
-            "FOSSILR",
-            "BYIMGQR",
-            "RSJWUEY",
-            "GGSJEGI"
+            "HXUBYIMGQRSJ",
+            "WUEGGSJEGINK",
+            "CYBQEQNPSMSI",
+            "RQAPBUZCHSDA",
+            "EZTMFADFNSFY",
+            "BPABTRVEUROS",
+            "MOROYRZAFLSX",
+            "ADTNOYNKLCSY",
+            "JUSEHGJIJAIB",
+            "DRHEXVGSVYLM",
+            "VROQGPGBZTIJ",
+            "HVZOAFBELSLA"
           ],
           "words": [
             "FOSSIL",
@@ -1653,32 +1768,32 @@
           "placements": [
             {
               "word": "FOSSIL",
-              "row": 3,
-              "column": 0,
-              "direction": "E"
+              "row": 4,
+              "column": 10,
+              "direction": "S"
             },
             {
               "word": "AMBER",
-              "row": 1,
-              "column": 1,
-              "direction": "E"
+              "row": 7,
+              "column": 0,
+              "direction": "N"
             },
             {
               "word": "STRATA",
-              "row": 2,
-              "column": 0,
-              "direction": "E"
+              "row": 8,
+              "column": 2,
+              "direction": "N"
             },
             {
               "word": "BONE",
-              "row": 0,
-              "column": 0,
-              "direction": "E"
+              "row": 5,
+              "column": 3,
+              "direction": "S"
             },
             {
               "word": "QUARRY",
-              "row": 0,
-              "column": 6,
+              "row": 2,
+              "column": 5,
               "direction": "S"
             }
           ]
@@ -1689,11 +1804,11 @@
         "title": "Dinosaur Traits",
         "description": "A prehistoric anatomy word search highlighting armored plates, sharp talons, and towering frames.",
         "puzzle": {
-          "id": "ws-v1-10da6c15bc92a2a3",
+          "id": "ws-v1-45e9f31b58d79210",
           "seed": 224,
           "generatorVersion": 1,
-          "rows": 7,
-          "columns": 7,
+          "rows": 12,
+          "columns": 12,
           "allowedDirections": [
             "N",
             "NE",
@@ -1705,13 +1820,18 @@
             "NW"
           ],
           "grid": [
-            "SZLIPZT",
-            "CQIPWMS",
-            "AIALWEE",
-            "LKTAACR",
-            "ENJTLGC",
-            "SOPECDD",
-            "CLBSYJA"
+            "ZIPZQWSMIEKC",
+            "NJGOSPDEDCLB",
+            "YJAHEARTTBJJ",
+            "BBLOLBWDPAXC",
+            "XWGLAFBVQZLX",
+            "LGVOCLOQUHXP",
+            "CTVRSPEDCSQN",
+            "LAQVFMGRDNEL",
+            "AIMZKOEQSPNW",
+            "WLPWNSAFYSMU",
+            "LGTCTIPZWLAW",
+            "FMGTOUWPICHR"
           ],
           "words": [
             "CLAW",
@@ -1723,33 +1843,33 @@
           "placements": [
             {
               "word": "CLAW",
-              "row": 5,
-              "column": 4,
-              "direction": "N"
-            },
-            {
-              "word": "CREST",
-              "row": 4,
-              "column": 6,
-              "direction": "N"
-            },
-            {
-              "word": "SCALES",
-              "row": 0,
+              "row": 6,
               "column": 0,
               "direction": "S"
             },
             {
+              "word": "CREST",
+              "row": 6,
+              "column": 8,
+              "direction": "SW"
+            },
+            {
+              "word": "SCALES",
+              "row": 6,
+              "column": 4,
+              "direction": "N"
+            },
+            {
               "word": "PLATES",
-              "row": 1,
-              "column": 3,
-              "direction": "S"
+              "row": 5,
+              "column": 11,
+              "direction": "NW"
             },
             {
               "word": "TAIL",
-              "row": 3,
-              "column": 2,
-              "direction": "N"
+              "row": 6,
+              "column": 1,
+              "direction": "S"
             }
           ]
         }
@@ -5752,6 +5872,1368 @@
               "row": 0,
               "column": 1,
               "direction": "SE"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "camping",
+    "title": "Camping Collection",
+    "description": "Two printable camping word searches with 12×12 grids and ten words each.",
+    "puzzles": [
+      {
+        "slug": "camping-pitching-camp",
+        "title": "Pitching Camp",
+        "description": "Find ten words including tent, stakes, mallet.",
+        "puzzle": {
+          "id": "ws-v1-9b0ea49aae9b307b",
+          "seed": 6400,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "DRSXYPQIDGGY",
+            "BLEPHPYEKREM",
+            "VYKQRJPCOJYX",
+            "MAAARMOUWBRJ",
+            "HETRIMNKEORB",
+            "ITSYMDINTENT",
+            "TIHAGFIAUOAI",
+            "ESHKFLSYWOGB",
+            "LPXQYEKLWSNS",
+            "LMXUBACKPACK",
+            "AAGVRYOOLOJL",
+            "MCWDASHELTER"
+          ],
+          "words": [
+            "TENT",
+            "STAKES",
+            "MALLET",
+            "GUYLINE",
+            "TARP",
+            "GROUND",
+            "SHELTER",
+            "HAMMOCK",
+            "BACKPACK",
+            "CAMPSITE"
+          ],
+          "placements": [
+            {
+              "word": "TENT",
+              "row": 5,
+              "column": 8,
+              "direction": "E"
+            },
+            {
+              "word": "STAKES",
+              "row": 5,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "MALLET",
+              "row": 11,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "GUYLINE",
+              "row": 10,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "TARP",
+              "row": 4,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "GROUND",
+              "row": 0,
+              "column": 10,
+              "direction": "SW"
+            },
+            {
+              "word": "SHELTER",
+              "row": 11,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "HAMMOCK",
+              "row": 7,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "BACKPACK",
+              "row": 9,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "CAMPSITE",
+              "row": 11,
+              "column": 1,
+              "direction": "N"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "camping-around-the-campfire",
+        "title": "Around the Campfire",
+        "description": "Find ten words including kindling, firewood, spark.",
+        "puzzle": {
+          "id": "ws-v1-02e93200ef315b15",
+          "seed": 6420,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "HWOMSDSREBME",
+            "LPOYRLRNSDWK",
+            "BZLLSVAUVRFE",
+            "TSBXLEWNXSET",
+            "YGKGSAMVTSUT",
+            "HNBMEMMAREGL",
+            "ZODZYROHLURE",
+            "ASLCJSEKSFKN",
+            "DOOWERIFEROR",
+            "ZSSVNGBELDAJ",
+            "JTKRAPSXHSEM",
+            "KINDLINGNINW"
+          ],
+          "words": [
+            "KINDLING",
+            "FIREWOOD",
+            "SPARK",
+            "EMBERS",
+            "SMOKE",
+            "LANTERN",
+            "FLAMES",
+            "MARSHMALLOW",
+            "KETTLE",
+            "SONGS"
+          ],
+          "placements": [
+            {
+              "word": "KINDLING",
+              "row": 11,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "FIREWOOD",
+              "row": 8,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "SPARK",
+              "row": 10,
+              "column": 6,
+              "direction": "W"
+            },
+            {
+              "word": "EMBERS",
+              "row": 0,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "SMOKE",
+              "row": 4,
+              "column": 4,
+              "direction": "SE"
+            },
+            {
+              "word": "LANTERN",
+              "row": 1,
+              "column": 5,
+              "direction": "SE"
+            },
+            {
+              "word": "FLAMES",
+              "row": 7,
+              "column": 9,
+              "direction": "NW"
+            },
+            {
+              "word": "MARSHMALLOW",
+              "row": 10,
+              "column": 11,
+              "direction": "NW"
+            },
+            {
+              "word": "KETTLE",
+              "row": 1,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "SONGS",
+              "row": 7,
+              "column": 1,
+              "direction": "N"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "photography",
+    "title": "Photography Collection",
+    "description": "Two printable photography word searches with 12×12 grids and ten words each.",
+    "puzzles": [
+      {
+        "slug": "photography-inside-the-camera",
+        "title": "Inside the Camera",
+        "description": "Find ten words including lens, shutter, aperture.",
+        "puzzle": {
+          "id": "ws-v1-bff8d2904567b07d",
+          "seed": 6500,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "IWLMCGDYPDFR",
+            "GZHERUTREPAI",
+            "PWHMDISVGNOO",
+            "JPGIZYRETTAB",
+            "JISRXGTWTRPZ",
+            "VVWRVRQYMOFU",
+            "TZYOSHSXQSOS",
+            "RGFRJQJXANCN",
+            "IESDYXCTDEUE",
+            "POMCVDLYFSSL",
+            "OREDNIFWEIVM",
+            "DIFLASHUTTER"
+          ],
+          "words": [
+            "LENS",
+            "SHUTTER",
+            "APERTURE",
+            "SENSOR",
+            "MIRROR",
+            "VIEWFINDER",
+            "BATTERY",
+            "TRIPOD",
+            "FOCUS",
+            "FLASH"
+          ],
+          "placements": [
+            {
+              "word": "LENS",
+              "row": 9,
+              "column": 11,
+              "direction": "N"
+            },
+            {
+              "word": "SHUTTER",
+              "row": 11,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "APERTURE",
+              "row": 1,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "SENSOR",
+              "row": 9,
+              "column": 9,
+              "direction": "N"
+            },
+            {
+              "word": "MIRROR",
+              "row": 2,
+              "column": 3,
+              "direction": "S"
+            },
+            {
+              "word": "VIEWFINDER",
+              "row": 10,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "BATTERY",
+              "row": 3,
+              "column": 11,
+              "direction": "W"
+            },
+            {
+              "word": "TRIPOD",
+              "row": 6,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "FOCUS",
+              "row": 5,
+              "column": 10,
+              "direction": "S"
+            },
+            {
+              "word": "FLASH",
+              "row": 11,
+              "column": 2,
+              "direction": "E"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "photography-darkroom-prints",
+        "title": "Darkroom Prints",
+        "description": "Find ten words including negative, enlarger, developer.",
+        "puzzle": {
+          "id": "ws-v1-d5d65c92c12f030e",
+          "seed": 6520,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "NKTKIRMWCBPT",
+            "TCGIZCGAPSTT",
+            "ALFRMSMWNHDO",
+            "TWDENEMIGEOQ",
+            "SEFPVBRIVRTB",
+            "AVIAEILEETVP",
+            "RIXPPELGJOYR",
+            "TTEDFORWKNAF",
+            "NARAPAZXNGRO",
+            "OGSELFOLBSTY",
+            "CERNENQVUIGY",
+            "FNEWMQPUQBCP"
+          ],
+          "words": [
+            "NEGATIVE",
+            "ENLARGER",
+            "DEVELOPER",
+            "FIXER",
+            "TRAY",
+            "TONGS",
+            "TIMER",
+            "SAFELIGHT",
+            "PAPER",
+            "CONTRAST"
+          ],
+          "placements": [
+            {
+              "word": "NEGATIVE",
+              "row": 11,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "ENLARGER",
+              "row": 11,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "DEVELOPER",
+              "row": 2,
+              "column": 10,
+              "direction": "SW"
+            },
+            {
+              "word": "FIXER",
+              "row": 4,
+              "column": 2,
+              "direction": "S"
+            },
+            {
+              "word": "TRAY",
+              "row": 9,
+              "column": 10,
+              "direction": "N"
+            },
+            {
+              "word": "TONGS",
+              "row": 5,
+              "column": 9,
+              "direction": "S"
+            },
+            {
+              "word": "TIMER",
+              "row": 0,
+              "column": 2,
+              "direction": "SE"
+            },
+            {
+              "word": "SAFELIGHT",
+              "row": 9,
+              "column": 2,
+              "direction": "NE"
+            },
+            {
+              "word": "PAPER",
+              "row": 6,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "CONTRAST",
+              "row": 10,
+              "column": 0,
+              "direction": "N"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "board-games",
+    "title": "Board Games Collection",
+    "description": "Two printable board games word searches with 12×12 grids and ten words each.",
+    "puzzles": [
+      {
+        "slug": "board-games-game-night",
+        "title": "Game Night",
+        "description": "Find ten words including dice, pawn, token.",
+        "puzzle": {
+          "id": "ws-v1-2b62767b5754e76e",
+          "seed": 6600,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "SCOREOSCHQQZ",
+            "BMPAWNLEXCUT",
+            "IPLAYERHIDSM",
+            "KOAWXJBNDETP",
+            "ZDGTUKOEFXRE",
+            "XNNHUKASAOAH",
+            "HUCLRVRGVSTD",
+            "NORCTLDDMMEI",
+            "ERLMQDJSSXGC",
+            "KDKOOBELURYE",
+            "OTCARDSWMADN",
+            "TWDQICLGKJWM"
+          ],
+          "words": [
+            "DICE",
+            "PAWN",
+            "TOKEN",
+            "BOARD",
+            "CARDS",
+            "RULEBOOK",
+            "PLAYER",
+            "ROUND",
+            "SCORE",
+            "STRATEGY"
+          ],
+          "placements": [
+            {
+              "word": "DICE",
+              "row": 6,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "PAWN",
+              "row": 1,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "TOKEN",
+              "row": 11,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "BOARD",
+              "row": 3,
+              "column": 6,
+              "direction": "S"
+            },
+            {
+              "word": "CARDS",
+              "row": 10,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "RULEBOOK",
+              "row": 9,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "PLAYER",
+              "row": 2,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "ROUND",
+              "row": 8,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "SCORE",
+              "row": 0,
+              "column": 0,
+              "direction": "E"
+            },
+            {
+              "word": "STRATEGY",
+              "row": 2,
+              "column": 10,
+              "direction": "S"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "board-games-chess-moves",
+        "title": "Chess Moves",
+        "description": "Find ten words including king, queen, knight.",
+        "puzzle": {
+          "id": "ws-v1-a255a0051ce21082",
+          "seed": 6620,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "GSDUBISHOPOQ",
+            "ZVNNCWITQCYN",
+            "YCTOZAPGHALZ",
+            "TKHPIYSEMGFG",
+            "OEGDYTCTQMTU",
+            "EHIPFKOULXUY",
+            "MHNMMREMBIPG",
+            "AFKAOEBFOKNH",
+            "GFTONMAKERJG",
+            "DEKBJDOCIUPG",
+            "NXTIBMAGMNRJ",
+            "EPEIPVTAHYGT"
+          ],
+          "words": [
+            "KING",
+            "QUEEN",
+            "KNIGHT",
+            "BISHOP",
+            "ROOK",
+            "CASTLING",
+            "CHECKMATE",
+            "GAMBIT",
+            "ENDGAME",
+            "PROMOTION"
+          ],
+          "placements": [
+            {
+              "word": "KING",
+              "row": 8,
+              "column": 7,
+              "direction": "SE"
+            },
+            {
+              "word": "QUEEN",
+              "row": 4,
+              "column": 8,
+              "direction": "SW"
+            },
+            {
+              "word": "KNIGHT",
+              "row": 7,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "BISHOP",
+              "row": 0,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "ROOK",
+              "row": 6,
+              "column": 5,
+              "direction": "SW"
+            },
+            {
+              "word": "CASTLING",
+              "row": 1,
+              "column": 4,
+              "direction": "SE"
+            },
+            {
+              "word": "CHECKMATE",
+              "row": 1,
+              "column": 9,
+              "direction": "SW"
+            },
+            {
+              "word": "GAMBIT",
+              "row": 10,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "ENDGAME",
+              "row": 11,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "PROMOTION",
+              "row": 9,
+              "column": 10,
+              "direction": "NW"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "road-vehicles",
+    "title": "Road Vehicles Collection",
+    "description": "Two printable road vehicles word searches with 12×12 grids and ten words each.",
+    "puzzles": [
+      {
+        "slug": "road-vehicles-city-traffic",
+        "title": "City Traffic",
+        "description": "Find ten words including sedan, taxi, bus.",
+        "puzzle": {
+          "id": "ws-v1-57bd5b19ca3d7d4f",
+          "seed": 6800,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "ZMZIVRIXATRJ",
+            "GEFSQVZNWWEV",
+            "KDENADESDLAC",
+            "UFLZUUYICNDY",
+            "TLCTIUCYBPMK",
+            "ZRYUSNCURUWU",
+            "LOCYAISTEKGV",
+            "HXRMBCRMTCEV",
+            "NXOAGZFEOIPI",
+            "KZTRMYMFOPKN",
+            "DWOTITJFCAEF",
+            "NCMLKMPCSTFD"
+          ],
+          "words": [
+            "SEDAN",
+            "TAXI",
+            "BUS",
+            "VAN",
+            "SCOOTER",
+            "MOTORCYCLE",
+            "BICYCLE",
+            "PICKUP",
+            "TRAM",
+            "MOPED"
+          ],
+          "placements": [
+            {
+              "word": "SEDAN",
+              "row": 2,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "TAXI",
+              "row": 0,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "BUS",
+              "row": 4,
+              "column": 8,
+              "direction": "SW"
+            },
+            {
+              "word": "VAN",
+              "row": 1,
+              "column": 11,
+              "direction": "SW"
+            },
+            {
+              "word": "SCOOTER",
+              "row": 11,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "MOTORCYCLE",
+              "row": 11,
+              "column": 2,
+              "direction": "N"
+            },
+            {
+              "word": "BICYCLE",
+              "row": 7,
+              "column": 4,
+              "direction": "NE"
+            },
+            {
+              "word": "PICKUP",
+              "row": 9,
+              "column": 9,
+              "direction": "N"
+            },
+            {
+              "word": "TRAM",
+              "row": 10,
+              "column": 3,
+              "direction": "N"
+            },
+            {
+              "word": "MOPED",
+              "row": 7,
+              "column": 7,
+              "direction": "SE"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "road-vehicles-under-the-hood",
+        "title": "Under the Hood",
+        "description": "Find ten words including engine, radiator, battery.",
+        "puzzle": {
+          "id": "ws-v1-9ed2b456f0e95907",
+          "seed": 6820,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "YRETTABEBFMU",
+            "RETLIFDNLPBB",
+            "NOTSIPKIDARU",
+            "IRVEADVGFQOD",
+            "CEBKXEFNSMTB",
+            "NTTVGJUEMIAC",
+            "WRPJFVOKFTNO",
+            "QAGMLQSYWARO",
+            "UTFAGASKETEL",
+            "KSRADIATORTA",
+            "POTLEBZVTLLN",
+            "BHHYZLHNTVAT"
+          ],
+          "words": [
+            "ENGINE",
+            "RADIATOR",
+            "BATTERY",
+            "PISTON",
+            "GASKET",
+            "COOLANT",
+            "FILTER",
+            "ALTERNATOR",
+            "STARTER",
+            "BELT"
+          ],
+          "placements": [
+            {
+              "word": "ENGINE",
+              "row": 5,
+              "column": 7,
+              "direction": "N"
+            },
+            {
+              "word": "RADIATOR",
+              "row": 9,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "BATTERY",
+              "row": 0,
+              "column": 6,
+              "direction": "W"
+            },
+            {
+              "word": "PISTON",
+              "row": 2,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "GASKET",
+              "row": 8,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "COOLANT",
+              "row": 5,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "FILTER",
+              "row": 1,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "ALTERNATOR",
+              "row": 11,
+              "column": 10,
+              "direction": "N"
+            },
+            {
+              "word": "STARTER",
+              "row": 9,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "BELT",
+              "row": 10,
+              "column": 5,
+              "direction": "W"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "aircraft",
+    "title": "Aircraft Collection",
+    "description": "Two printable aircraft word searches with 12×12 grids and ten words each.",
+    "puzzles": [
+      {
+        "slug": "aircraft-parts-of-a-plane",
+        "title": "Parts of a Plane",
+        "description": "Find ten words including cockpit, fuselage, wings.",
+        "puzzle": {
+          "id": "ws-v1-943f464acf127240",
+          "seed": 6900,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "IRXYKZAZPQVD",
+            "SPROPELLERCW",
+            "SPEGALESUFMR",
+            "QDCOCKPITUQY",
+            "ULANDINGGEAR",
+            "AWTPOAYABAMY",
+            "THKXCVZYGZJY",
+            "RGCEAILERONO",
+            "BJLQQPJFLAPS",
+            "GLYBOSGNIWFR",
+            "ETROTAVELEKX",
+            "STGMREDDURIZ"
+          ],
+          "words": [
+            "COCKPIT",
+            "FUSELAGE",
+            "WINGS",
+            "RUDDER",
+            "FLAPS",
+            "ELEVATOR",
+            "AILERON",
+            "PROPELLER",
+            "LANDINGGEAR",
+            "NACELLE"
+          ],
+          "placements": [
+            {
+              "word": "COCKPIT",
+              "row": 3,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "FUSELAGE",
+              "row": 2,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "WINGS",
+              "row": 9,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "RUDDER",
+              "row": 11,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "FLAPS",
+              "row": 8,
+              "column": 7,
+              "direction": "E"
+            },
+            {
+              "word": "ELEVATOR",
+              "row": 10,
+              "column": 9,
+              "direction": "W"
+            },
+            {
+              "word": "AILERON",
+              "row": 7,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "PROPELLER",
+              "row": 1,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "LANDINGGEAR",
+              "row": 4,
+              "column": 1,
+              "direction": "E"
+            },
+            {
+              "word": "NACELLE",
+              "row": 4,
+              "column": 6,
+              "direction": "SW"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "aircraft-aircraft-types",
+        "title": "Aircraft Types",
+        "description": "Find ten words including helicopter, glider, biplane.",
+        "puzzle": {
+          "id": "ws-v1-1e177924ca78ab4f",
+          "seed": 6920,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "SUCBTEJNWVNK",
+            "ZNOOLLABKIXE",
+            "TFKAIRSHIPIO",
+            "EIHELICOPTER",
+            "LGHYQAJAPQZY",
+            "LHWWAIRLINER",
+            "STBIPLANEYXW",
+            "DEROTORTLITA",
+            "ORREDILGIEPR",
+            "HDNISEAPLANE",
+            "RUVEXHNHYPUY",
+            "EDXGBKRDLKAQ"
+          ],
+          "words": [
+            "HELICOPTER",
+            "GLIDER",
+            "BIPLANE",
+            "AIRLINER",
+            "SEAPLANE",
+            "AIRSHIP",
+            "FIGHTER",
+            "TILTROTOR",
+            "JET",
+            "BALLOON"
+          ],
+          "placements": [
+            {
+              "word": "HELICOPTER",
+              "row": 3,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "GLIDER",
+              "row": 8,
+              "column": 7,
+              "direction": "W"
+            },
+            {
+              "word": "BIPLANE",
+              "row": 6,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "AIRLINER",
+              "row": 5,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "SEAPLANE",
+              "row": 9,
+              "column": 4,
+              "direction": "E"
+            },
+            {
+              "word": "AIRSHIP",
+              "row": 2,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "FIGHTER",
+              "row": 2,
+              "column": 1,
+              "direction": "S"
+            },
+            {
+              "word": "TILTROTOR",
+              "row": 7,
+              "column": 10,
+              "direction": "W"
+            },
+            {
+              "word": "JET",
+              "row": 0,
+              "column": 6,
+              "direction": "W"
+            },
+            {
+              "word": "BALLOON",
+              "row": 1,
+              "column": 7,
+              "direction": "W"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "watercraft",
+    "title": "Watercraft Collection",
+    "description": "Two printable watercraft word searches with 12×12 grids and ten words each.",
+    "puzzles": [
+      {
+        "slug": "watercraft-boats-of-the-harbor",
+        "title": "Boats of the Harbor",
+        "description": "Find ten words including tugboat, ferry, catamaran.",
+        "puzzle": {
+          "id": "ws-v1-54159f381c1833be",
+          "seed": 7000,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "CHVKAYAKTBVS",
+            "NJTUGBOATTEY",
+            "TNAITTEBLSOA",
+            "AAMUAZOMSRNC",
+            "ORFWJHTHHYAH",
+            "BATRAWLERYCT",
+            "LMEQBFERRYHB",
+            "IACGAQUVSWGL",
+            "ATEXRZDINGHY",
+            "SAUYGIJHJGYC",
+            "NCUMEUCQBMQG",
+            "URXLUSVYSLRR"
+          ],
+          "words": [
+            "TUGBOAT",
+            "FERRY",
+            "CATAMARAN",
+            "SAILBOAT",
+            "YACHT",
+            "DINGHY",
+            "BARGE",
+            "CANOE",
+            "KAYAK",
+            "TRAWLER"
+          ],
+          "placements": [
+            {
+              "word": "TUGBOAT",
+              "row": 1,
+              "column": 2,
+              "direction": "E"
+            },
+            {
+              "word": "FERRY",
+              "row": 6,
+              "column": 5,
+              "direction": "E"
+            },
+            {
+              "word": "CATAMARAN",
+              "row": 10,
+              "column": 1,
+              "direction": "N"
+            },
+            {
+              "word": "SAILBOAT",
+              "row": 9,
+              "column": 0,
+              "direction": "N"
+            },
+            {
+              "word": "YACHT",
+              "row": 1,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "DINGHY",
+              "row": 8,
+              "column": 6,
+              "direction": "E"
+            },
+            {
+              "word": "BARGE",
+              "row": 6,
+              "column": 4,
+              "direction": "S"
+            },
+            {
+              "word": "CANOE",
+              "row": 5,
+              "column": 10,
+              "direction": "N"
+            },
+            {
+              "word": "KAYAK",
+              "row": 0,
+              "column": 3,
+              "direction": "E"
+            },
+            {
+              "word": "TRAWLER",
+              "row": 5,
+              "column": 2,
+              "direction": "E"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "watercraft-parts-of-a-boat",
+        "title": "Parts of a Boat",
+        "description": "Find ten words including anchor, keel, hull.",
+        "puzzle": {
+          "id": "ws-v1-b71367c902af34c8",
+          "seed": 7020,
+          "generatorVersion": 1,
+          "rows": 12,
+          "columns": 12,
+          "allowedDirections": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "grid": [
+            "HJNSTCGPTILG",
+            "HKSPUZBDRYDE",
+            "YKZSUVEREDIH",
+            "AJMLECIODOTK",
+            "NBPLKGWVDBAE",
+            "CHAHGOKYUNEE",
+            "HBOIRTJWRSLL",
+            "ONNWOBSEQLCS",
+            "RGRZUMTALYPX",
+            "WSPQYSHUMNZY",
+            "VPLKXRHDLLSB",
+            "NVCXODEQLVNU"
+          ],
+          "words": [
+            "ANCHOR",
+            "KEEL",
+            "HULL",
+            "STERN",
+            "BOW",
+            "MAST",
+            "RUDDER",
+            "DECK",
+            "RIGGING",
+            "CLEAT"
+          ],
+          "placements": [
+            {
+              "word": "ANCHOR",
+              "row": 3,
+              "column": 0,
+              "direction": "S"
+            },
+            {
+              "word": "KEEL",
+              "row": 3,
+              "column": 11,
+              "direction": "S"
+            },
+            {
+              "word": "HULL",
+              "row": 10,
+              "column": 6,
+              "direction": "NE"
+            },
+            {
+              "word": "STERN",
+              "row": 9,
+              "column": 5,
+              "direction": "NE"
+            },
+            {
+              "word": "BOW",
+              "row": 7,
+              "column": 5,
+              "direction": "W"
+            },
+            {
+              "word": "MAST",
+              "row": 9,
+              "column": 8,
+              "direction": "NW"
+            },
+            {
+              "word": "RUDDER",
+              "row": 6,
+              "column": 8,
+              "direction": "N"
+            },
+            {
+              "word": "DECK",
+              "row": 1,
+              "column": 7,
+              "direction": "SW"
+            },
+            {
+              "word": "RIGGING",
+              "row": 2,
+              "column": 7,
+              "direction": "SW"
+            },
+            {
+              "word": "CLEAT",
+              "row": 7,
+              "column": 10,
+              "direction": "N"
             }
           ]
         }

@@ -10,7 +10,7 @@ import type {
 import { loadApprovedFontBytes, WOODLAND_PRINT_GROUPS } from './woodland-print.ts';
 
 export const WOODLAND_PACK_ID = 'woodland-pack';
-export const WOODLAND_PACK_VERSION = 'v1';
+export const WOODLAND_PACK_VERSION = 'v2';
 export const WOODLAND_PACK_TITLE = 'Woodland Word Search Pack';
 export const WOODLAND_PACK_DOWNLOAD_BASE_PATH = '/downloads/packs';
 
@@ -31,9 +31,9 @@ export interface WoodlandPackGroup {
 }
 
 export const WOODLAND_PACK_PUZZLE_IDS: readonly string[] = [
-  'ws-v1-ed2db320c42b34ed',
-  'ws-v1-8effbebad96f5aba',
-  'ws-v1-3c7f67a19ba49825',
+  'ws-v1-d549468a3cba771a',
+  'ws-v1-4655dd08a86cf219',
+  'ws-v1-dd7761d3fac0f00a',
 ];
 
 const WOODLAND_ENTRY_BY_PUZZLE_ID = new Map(

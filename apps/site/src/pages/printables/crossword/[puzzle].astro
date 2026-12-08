@@ -1,4 +1,7 @@
 ---
+import SiteInformationLinks from '../../../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../../../components/DailyEditionHeader.astro';
+import BreadcrumbSchema from '../../../components/BreadcrumbSchema.astro';
 import '../../../styles/refresh.css';
 import { CROSSWORD_CATALOG } from '../../../content/crossword-catalog.ts';
 
@@ -11,7 +14,7 @@ export function getStaticPaths() {
 
 const { puzzle } = Astro.props;
 
-const title = `Download ${puzzle.title} PDF | PuzzleRamble`;
+const title = `Download ${puzzle.title} PDF | Word Puzzle Games`;
 const description = `Download ${puzzle.title} in US Letter or A4, with a separate answer page.`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 ---
@@ -23,8 +26,10 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : nu
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <BreadcrumbSchema section={{ name: 'Crosswords', path: '/play/crossword/' }} page={{ name: `${puzzle.title} PDF`, url: canonical }} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <main class="page crossword-downloads">
       <p><a class="inline-link" href={`/play/crossword/${puzzle.id}/`}>Back to Crossword</a></p>
       <h1>Download Crossword PDF</h1>
@@ -34,6 +39,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : nu
         <a class="inline-btn" href={`/downloads/crossword/${puzzle.id}/a4.pdf`} download>Download A4 PDF</a>
       </div>
     </main>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>
 <style>

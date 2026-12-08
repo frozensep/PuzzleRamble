@@ -178,3 +178,102 @@
 
 - Applied OpenAI's security-best-practices frontend guidance to the Astro site. Traced custom puzzle input through text rendering and dedicated workers, checked validation of saved progress, and inspected navigation, script loading, CSP, and Cloudflare header configuration. No application files changed.
 - Inspected the existing static build offline. Verified CSP on 163 pages, matched all 15 inline script hashes, confirmed that the one redirect page contains no scripts, and compared the bundled _headers with its source. A fresh build could not start because npm was unavailable on PATH. Live HTTPS enforcement and header delivery were outside this check.
+
+## 2026-12-04 · The Daily Edition homepage
+
+- Adapted both layouts from the PuzzleRamble Homepage Concepts project in Stitch in apps/site/src/pages/index.astro. The homepage uses the existing 12×12 Woodland board, dated challenge schedule, 9×9 crossword, print routes, and information links. Used system fonts and the existing Astro security policy.
+- The production build passed. Chromium verified the local and live homepage at 320, 390, and 1280 px, including daily navigation, word selection, crossword and PDF links, and the no-JavaScript archive link. Deployed to wordpuzzlegames.online as Cloudflare version 96566444-1488-477b-a9f6-bfa3c749101b.
+
+## 2026-12-04 · Camping, Photography, and Board Games word searches
+
+- Added two original 12×12 ten-word puzzles per theme and exposed all six through the existing browse, play, and PDF routes. Validated the catalog and all six grids. The production build passed, and verified links and page counts for all 36 new PDFs. No deployment.
+
+## 2026-12-04 · Vehicle word searches
+
+- Added Road Vehicles, Aircraft, and Watercraft to the prepared catalog and themed play routes. Each collection adds two 12×12 puzzles with ten words each. The production build passed. Verified all six play and print paths and all 36 two-page PDF variants. No deployment.
+
+## 2026-12-04 · Word Search letter roll
+
+- Added an airport-display-style letter roll to the shared Word Search board. Columns settle within 288 ms on a 12×12 grid. Pointer or keyboard interaction settles the board immediately, and reduced-motion settings show the finished letters from the start.
+- The static build passed. Verified animation timing, input cancellation, successful word selection at 320, 390, and 1280 px, and correct letter alignment with reduced motion. No deployment.
+
+## 2026-12-04 · Longer Word Search letter roll
+
+- Extended the roll to 962 ms on 12×12 grids and made it start when the grid enters the viewport, including the homepage. Kept reduced-motion behavior and immediate settling on interaction. The production build passed, and Chromium verified these behaviors locally and live on the homepage and a themed game. Deployed Cloudflare version 53d68348-030a-48bd-a6e6-0dcff5dc7247.
+
+## 2026-12-04 · Daily Edition theme across the site
+
+- Shared the homepage masthead and color palette across 14 page templates and components. Removed legacy palette overrides and retained each page's layout, actions, and downloads.
+- The production build passed. Confirmed one shared header on all 193 rendered pages and verified 19 representative live routes at 320 px and 1280 px. Rechecked the live Word Search animation and controls. Deployed Cloudflare version 1f1b33cd-02f3-4579-90ad-1db30c8ebc0d.
+
+## 2026-12-04 · Word Search grids standardized at 12×12
+
+- Regenerated 30 former 7×7 catalog grids and 24 separately prepared daily grids using the original word lists. Updated the other six daily entries to their new catalog IDs, rebuilt the matching PDFs and Woodland pack, and redirected old PDF URLs. Replaced the 7×7 generator option with the 12×12 default in both tools.
+- All 58 tests and the production build passed. Verified all 78 catalog and 30 daily dimensions locally, an online daily solve, both browser PDF generators, and all 31 redirect rules on the live site. Deployed Cloudflare version 051b4f7e-cde1-4489-8a33-64b37357d0a4.
+
+## 2026-12-04 · Ten words in each daily puzzle
+
+- Expanded all 30 dated Word Searches to ten themed words on 12×12 grids and built them from one prepared inventory. Preserved dates, titles, and the five original words per puzzle. New grids use new progress IDs. Updated homepage and archive copy.
+- All 58 tests and the production build passed. Verified all thirty live daily pages and played a sample at mobile and desktop widths after deploying Cloudflare version 7cb447c0-f9e8-479d-b2fa-a8309ff62295.
+
+## 2026-12-04 · Daily puzzle release dates and rotating homepage
+
+- Added a Cloudflare Worker for the homepage and daily routes. The archive lists past dates, today has a separate play link, and future date URLs return 404 until midnight New York time. The homepage randomly serves one of 13 prepared ten-word boards with its matching PDF link. The featured templates are internal and transformed pages use no-store.
+- Verified in local Wrangler and on the custom domain. Checked future date URL forms, past and current routes, the no-JavaScript archive, repeated homepage loads, board play at 320 and 1280 px, and the matching PDFs. Cloudflare version a6afbbfe-3eb8-4421-bea9-5873b88262e5.
+
+## 2026-12-04 · Six more 9×9 crosswords
+
+- Added Farmyard Friends, School Supplies, Coffee Counter, At the Airport, Botany Lab, and Typography Workshop to the crossword catalog, bringing it to 20 games. Validated each grid and clue-to-answer mapping.
+- Crossword tests and the production build passed. Solved all six additions at 320 px and 1280 px and verified all twelve two-page PDFs locally and on the live domain. Cloudflare version f4de7164-e220-41e0-95fb-3dfe534c1e4a.
+
+## 2026-12-04 · Long Crosswords
+
+- Extended crossword validation, keyboard navigation, and PDF rendering to support 11×11 alongside 9×9. Added an Easy, Medium, and Hard 11×11 puzzle with 18, 18, and 19 clues and grouped them separately in the library.
+- All 59 tests and the production build passed. Solved all three grids and checked keyboard navigation and PDF links at 320 px and 1280 px locally and in production. Verified all six two-page PDF editions. Cloudflare version 24671965-04c1-4af1-8150-bb651c7c761f.
+
+## 2026-12-04 · Three additional long crosswords
+
+- Added At the Park (Easy, 19 clues), At the Theater (Medium, 19), and Reading the Stars (Hard, 18) to the 11×11 crossword catalog. The live library now has 26 games.
+- Validated clue-answer mappings, ran all five crossword tests, and completed the production build. Solved each game and checked the PDFs at 320 px and 1280 px locally and on Cloudflare. One PDF briefly returned 404 during rollout, then returned 200 and passed the full retry. Cloudflare version 35fb0595-d7bd-4063-8549-4b70c94ea59a.
+
+## 2026-12-04 · Rainy Day, Pottery Studio, and Language Lab
+
+- Added three 11×11 crosswords to the catalog, bringing it to 29 games. Verified the clue and grid mappings, all five crossword engine tests, and the production build. Solved all three locally and live at 320 px and 1280 px and checked both two-page PDF editions for each. Cloudflare version 928f0ac1-0574-4d5a-87a0-82bf665f4cc8.
+
+## 2026-12-04 · Stop the Press
+
+- Added the Stop the Press play page, its 12 original headlines, browser gameplay, and printing press illustration. Linked the game from the Daily Edition masthead, homepage, and sitemap.
+- The production build passed. Browser checks at 320 px and 1280 px covered touch and keyboard guesses, wins, six-miss losses, duplicate guesses, restart, headline rotation, layout, artwork loading, and homepage discovery.
+- Added 18 headlines for a total of 30. The play page shows one headline and offers the next only after a win or six misses. The production build and a full 30-round browser run at 320 px and 1280 px passed.
+- Published Stop the Press on wordpuzzlegames.online. Verified the homepage link, illustration, and all 30 rounds at 320 px and 1280 px on the live domain. Cloudflare version 3cf93120-5846-4945-85f0-0e731c17cd23.
+
+## 2026-12-04 · Classic Hangman
+
+- Added 20 categorized words, a six-part Hangman drawing, and homepage and sitemap links. Classic Hangman and Stop the Press share the letter-guessing controls and each shows one puzzle at a time.
+- The production build and full browser runs through both games passed at 320 px and 1280 px.
+- Added Animals, Food, and Nature with 100 unique words per theme and a theme picker. Classic Hangman is browser-only. Verified all 300 rounds, theme changes, restart, and wraparound at 320 px and 1280 px. The build and Stop the Press regression checks passed.
+- Published Classic Hangman on wordpuzzlegames.online and verified homepage and sitemap discovery. An initial browser check failed on the first round during rollout. A full retry passed all 300 rounds at both viewport widths. Cloudflare version b4f15b17-0fb0-42a8-bcb0-3b949fc97418.
+- Added a sad face on the sixth miss. The build passed, and browser checks at 320 px and 1280 px verified the loss, win, restart, and next-word states.
+- Removed counts from the Hangman theme picker. Added 100 entries each for Cars, Hollywood Movies, Rock Bands, Famous Companies, Video Games, and Sports Teams. Multiword answers wrap, and punctuation and numbers are shown automatically. The Stop the Press illustration now displays on mobile.
+- Published both games with the Hangman sad face. The build and live browser checks passed for all 900 Hangman rounds, all 30 Stop the Press rounds, and illustration visibility at 320 px and 1280 px. Cloudflare version 379fc516-a9a4-4046-9fec-835000e7a347.
+
+## 2026-12-04 · Game metrics
+
+- Connected the Word Search, Crosswords, Hangman, and Stop the Press gameplay scripts and site-provided PDF links to the first-party metrics endpoint. Published the privacy policy update alongside collection. Counts begin at deployment.
+- Cloudflare rejected the Analytics Engine binding with code 10089 after activation, so the Worker uses the private D1 database `puzzleramble-game-metrics`. Query `SELECT * FROM game_metrics_report WHERE days = 7 ORDER BY plays_started DESC, game, theme;` in the D1 Console and use 30 for the 30-day view. A blank theme is the game total. Solve rate compares events within the date window and can include rounds started before it.
+- The production build and endpoint validation passed. Verified ten live events across all four games and a PDF click, then confirmed the events in the private 7- and 30-day reports. The initial production totals include these test events. Cloudflare version 6019afd7-2aa8-4eed-b1e9-daa71ee164ba.
+
+## Published Word Search PDFs on demand
+
+- Scope covers individual published Word Search printables and the large-print catalog. The printable pages pass the exact validated puzzle to the existing Word Search PDF worker. Visitors select their paper and print size, then use Save PDF or Open PDF.
+- Changed the shared printable collection and large-print page to use `PublishedWordSearchPdf.astro` and `published-word-search-pdf.ts`. Updated the worker PDF request type and the studio print-entry data. Removed the three individual Word Search PDF endpoints for Woodland, Garden, and themed collections. Added Cloudflare redirects from their former download paths to printable pages. The Woodland bundle and Crossword endpoints remain in the build.
+- Verified the 239-route static build, 51 puzzle-engine tests, and 8 daily Word Search tests. Rendered and parsed all 474 format variants across 79 puzzles, totaling 8,846,973 bytes for the individual PDFs. Verified files saved by Chromium from the featured Woodland, Christmas, and large-print pages, covering Letter and A4 and all three print sizes. Confirmed the build emits no individual Word Search PDFs.
+- Cloudflare redirect behavior on the deployed site and physical mobile Save/Open remain unverified. No deployment was made.
+
+- Deployed the current production build to wordpuzzlegames.online on December 5, 2026, with Cloudflare version a5b6d2ee-dab9-43e9-bf18-2de7d3a4f7ee. Replaced partial-segment wildcard rules with exact rules for featured Woodland and older PDF filenames. Verified featured Woodland, original Woodland, themed Word Search, and Woodland pack redirects live. Used Chromium to save and parse the live two-page US Letter Woodland PDF. Physical mobile verification remains open.
+
+## 2026-12-08 · Word Puzzle Games production release
+
+- Deployed Cloudflare Worker version `8425e39e-4656-4e67-98a2-d2a9308bd2a2` to wordpuzzlegames.online. The release includes the rebrand, SEO metadata and structured data, policy and support page updates, game statistics opt-out, and Worker security and retention settings.
+- Verified all 36 sitemap URLs returned 200 with matching canonicals, updated titles, and HSTS. Verified the sitemap reference in robots.txt, the new support link on the privacy, terms, and help pages, and HTTP 404 on the former workers.dev URL.
+- Wrangler confirmed the metrics rate-limit binding and the daily retention schedule. The first live cleanup and Gmail delivery have not been verified. The sitemap has not been submitted to Google.

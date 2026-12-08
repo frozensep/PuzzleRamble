@@ -1,4 +1,7 @@
 ---
+import SiteInformationLinks from '../../../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../../../components/DailyEditionHeader.astro';
+import BreadcrumbSchema from '../../../components/BreadcrumbSchema.astro';
 import '../../../styles/refresh.css';
 import { CROSSWORD_CATALOG } from '../../../content/crossword-catalog.ts';
 
@@ -42,7 +45,7 @@ const downEntries = puzzle.entries
 const serializedPuzzle = JSON.stringify(puzzle);
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
-const pageTitle = `${puzzle.title} Crossword — PuzzleRamble`;
+const pageTitle = `${puzzle.title} Crossword — Word Puzzle Games`;
 const pageDescription = `Solve ${puzzle.title}, a ${rowCount}×${colCount} ${difficulty.toLowerCase()} crossword puzzle right in your browser with keyboard or touch controls, or print the US Letter and A4 PDF editions.`;
 ---
 
@@ -54,13 +57,14 @@ const pageDescription = `Solve ${puzzle.title}, a ${rowCount}×${colCount} ${dif
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <BreadcrumbSchema section={{ name: 'Crosswords', path: '/play/crossword/' }} page={{ name: puzzle.title, url: canonicalUrl }} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <div class="page">
       <main id="main-content">
         <header class="cw-game-heading">
           <div><p><a class="inline-link" href="/play/crossword/">Browse Crosswords</a> · {difficulty}</p><h1>{puzzle.title}</h1></div>
-          <a class="inline-btn cw-pdf-button" href={`/printables/crossword/${puzzle.id}/`}>Download PDF</a>
         </header>
 
         <section
@@ -80,9 +84,6 @@ const pageDescription = `Solve ${puzzle.title}, a ${rowCount}×${colCount} ${dif
                   aria-label="Change typing direction between Across and Down"
                 >
                   Direction: Across
-                </button>
-                <button type="button" class="cw-control-btn" data-cw-restart disabled>
-                  Restart
                 </button>
               </div>
             </div>
@@ -137,12 +138,20 @@ const pageDescription = `Solve ${puzzle.title}, a ${rowCount}×${colCount} ${dif
               }
             </div>
 
+            <div class="cw-controls cw-board-actions">
+              <button type="button" class="cw-control-btn" data-cw-reveal aria-pressed="false" aria-controls="cw-clues" disabled>
+                Reveal solution
+              </button>
+              <button type="button" class="cw-control-btn" data-cw-restart disabled>Restart</button>
+              <a class="cw-control-btn cw-pdf-button" href={`/printables/crossword/${puzzle.id}/`}>Download PDF</a>
+            </div>
+
             <p class="cw-status" role="status" aria-live="polite" data-cw-status>
               Select a square or clue to begin.
             </p>
           </div>
 
-          <aside class="cw-clues-panel" aria-label="Crossword clues">
+          <aside id="cw-clues" class="cw-clues-panel" aria-label="Crossword clues">
             <section class="card cw-clue-card" aria-labelledby="cw-across-heading">
               <h2 id="cw-across-heading">Across</h2>
               <ol class="cw-clue-list" aria-labelledby="cw-across-heading">
@@ -209,7 +218,7 @@ const pageDescription = `Solve ${puzzle.title}, a ${rowCount}×${colCount} ${dif
       }
 
       .cw-game-heading h1 { margin: 0; }
-      .cw-pdf-button { min-height: 44px; }
+      .cw-pdf-button { display: inline-flex; align-items: center; text-decoration: none; }
 
       .cw-workspace {
         display: grid;
@@ -366,6 +375,20 @@ const pageDescription = `Solve ${puzzle.title}, a ${rowCount}×${colCount} ${dif
         z-index: 2;
       }
 
+      .cw-board-actions {
+        flex-wrap: nowrap;
+        gap: 0.25rem;
+        margin-top: 0.75rem;
+      }
+      .cw-board-actions .cw-control-btn {
+        min-inline-size: 0;
+        padding-inline: 0.3rem;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+      .cw-board-actions [data-cw-reveal][aria-pressed='true'] { background: var(--ochre-soft); }
+      .cw-workspace[data-cw-reveal-active='true'] .cw-clue-btn { color: var(--edition-red); }
+
       .cw-status {
         margin: 0.85rem 0 0;
         min-height: 1.5em;
@@ -498,5 +521,6 @@ const pageDescription = `Solve ${puzzle.title}, a ${rowCount}×${colCount} ${dif
         }
       }
     </style>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>

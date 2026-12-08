@@ -1,4 +1,7 @@
 ---
+import SiteInformationLinks from '../../../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../../../components/DailyEditionHeader.astro';
+import BreadcrumbSchema from '../../../components/BreadcrumbSchema.astro';
 import WordSearchBoard from '../../../components/WordSearchBoard.astro';
 import { THEMED_WORD_SEARCHES } from '../../../content/themed-word-search';
 
@@ -18,11 +21,13 @@ const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{entry.title} Word Search | PuzzleRamble</title>
+    <title>{entry.title} Word Search | Word Puzzle Games</title>
     <meta name="description" content={`Play ${entry.title}, a 12×12 word search with ten words to find.`} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <BreadcrumbSchema section={{ name: 'Word Searches', path: '/word-searches/' }} page={{ name: entry.title, url: canonicalUrl }} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <main>
       <header>
         <h1>{entry.title} Word Search</h1>
@@ -30,26 +35,14 @@ const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
       </header>
       <WordSearchBoard puzzle={entry.puzzle} />
     </main>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>
 
 <style>
-  :root {
-    --bg-card: #fbf9f3;
-    --bg-cell: #fffdf8;
-    --ink-primary: #1b3022;
-    --ink-muted: #4b5d50;
-    --border-stone: #d5ccb9;
-    --border-strong: #6e7d6c;
-    --accent-moss: #2f5a3d;
-    --accent-moss-soft: #e0ece2;
-    --accent-ochre: #8c5319;
-    --accent-ochre-soft: #f5e8d4;
-    --focus-ring: #1d4e89;
-  }
   body {
     margin: 0;
-    background: #f6f2e9;
+    background: var(--bg-paper);
     color: var(--ink-primary);
     font-family: system-ui, sans-serif;
   }

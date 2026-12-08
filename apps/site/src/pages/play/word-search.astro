@@ -1,10 +1,12 @@
 ---
+import SiteInformationLinks from '../../components/SiteInformationLinks.astro';
+import DailyEditionHeader from '../../components/DailyEditionHeader.astro';
 import CustomWordSearch from '../../components/CustomWordSearch.astro';
 import WordSearchBoard from '../../components/WordSearchBoard.astro';
 import { WOODLAND_FEATURED_PUZZLE } from '../../content/woodland';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
-const pageTitle = 'Woodland Word Search — PuzzleRamble';
+const pageTitle = 'Woodland Word Search — Word Puzzle Games';
 const pageDescription =
   'Play a calm 12×12 woodland word search directly in your browser. Find MAPLE, FERN, ASPEN, ELM, and MOSS using keyboard, tap, or drag controls.';
 ---
@@ -19,9 +21,9 @@ const pageDescription =
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
   </head>
   <body>
+    <DailyEditionHeader />
     <main class="page">
       <header class="page-header">
-        <p class="site-name">PuzzleRamble</p>
         <h1>Woodland Word Search</h1>
         <p class="intro">
           A quiet 12×12 forest-themed word search. Find all five woodland words hidden horizontally,
@@ -40,21 +42,6 @@ const pageDescription =
     </main>
 
     <style>
-      :root {
-        --bg-paper: #f6f2e9;
-        --bg-card: #fbf9f3;
-        --bg-cell: #fffdf8;
-        --ink-primary: #1b3022;
-        --ink-muted: #4b5d50;
-        --border-stone: #d5ccb9;
-        --border-strong: #6e7d6c;
-        --accent-moss: #2f5a3d;
-        --accent-moss-soft: #e0ece2;
-        --accent-ochre: #8c5319;
-        --accent-ochre-soft: #f5e8d4;
-        --focus-ring: #1d4e89;
-      }
-
       *,
       *::before,
       *::after {
@@ -153,5 +140,6 @@ const pageDescription =
 
       }
     </style>
+    <footer class="site-footer"><SiteInformationLinks /></footer>
   </body>
 </html>
