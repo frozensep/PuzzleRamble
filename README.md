@@ -1,6 +1,18 @@
 # PuzzleRamble
 
-PuzzleRamble is a static-first puzzle and activity site in development. The first milestone is a word search players can solve online or download with a matching answer sheet.
+PuzzleRamble is a static-first word puzzle site. Play free browser games including Daily Word Search, Crosswords, Hangman, Word Ladder, Anagram Challenge, Letter Grid, and Daily Guess.
+
+All games are licence-safe, client-side, and work offline after first load. Daily puzzles and streaks are saved in your browser (localStorage).
+
+## Games
+
+- **Daily Word Search** — themed grids with 10 words
+- **Crosswords** — classic clue-based puzzles
+- **Hangman** — letter-by-letter reveal (daily or practice)
+- **Word Ladder** — change one letter at a time
+- **Anagram Challenge** — unscramble five-letter words
+- **Letter Grid** — find words by connecting adjacent tiles (Boggle-style)
+- **Daily Guess** — deduce a secret five-letter word
 
 ## Run the local preview
 
@@ -14,16 +26,18 @@ rtk proxy npm.cmd run preview --workspace=apps/site -- --host 127.0.0.1 --port 4
 
 Set `ASTRO_SITE` to the production origin before a release build to generate canonical URLs and `sitemap.xml`. Local builds without this setting omit the sitemap.
 
-Open the [PuzzleRamble homepage](http://127.0.0.1:4327/) or browse the [printable catalog](http://127.0.0.1:4327/printables/). The [Woodland Word Search](http://127.0.0.1:4327/play/word-search/) supports keyboard, touch, mouse, solution reveal, and browser-local progress.
+Open the [PuzzleRamble homepage](http://127.0.0.1:4327/) to see the game library.
 
-The [Woodland Printable Collection](http://127.0.0.1:4327/printables/woodland/) contains three puzzles. The static build validates the catalog and produces six two-page PDFs per puzzle.
+## Deploy
 
-The [printable catalog](http://127.0.0.1:4327/printables/) covers 30 puzzles across 13 themes, including Food, Travel, Holidays, Nostalgia, Sports, Music, and Dinosaurs. [Large-Print Word Searches](http://127.0.0.1:4327/large-print/word-search/) groups the large and extra-large editions from every theme.
+Build and deploy to Cloudflare Workers:
 
-The [Daily Word Search](http://127.0.0.1:4327/daily/word-search/) has 30 puzzles scheduled from December 1–30, 2026. It updates on New York time and offers the latest scheduled puzzle after December 30.
+```bash
+npm ci
+npm run build
+npx wrangler deploy
+```
 
-The [Woodland Word Search Pack](http://127.0.0.1:4327/printables/woodland-pack/) combines three puzzles and their answer sheets in one six-page PDF. Choose US Letter or A4 in standard, large, or extra-large print.
-
-The [Custom Word Search Pack Generator](http://127.0.0.1:4327/generators/puzzle-pack/) previews and prints two or three puzzles using a separate word list for each. It runs in the browser and offers optional answer sheets.
+The site is served from Cloudflare with static assets + a Worker for dynamic daily selection.
 
 Start with the [project status](docs/PROJECT-STATUS.md), [task board](docs/TASK-BOARD.md), and [approved requirements and architecture](docs/superpowers/specs/2026-11-30-static-first-design.md). [Agent instructions](AGENTS.md) describe supervision and handoff. See [testing](docs/TESTING.md) for commands and evidence requirements.
